@@ -1,0 +1,9 @@
+# Candidate future dependencies, not installed/tested in starter.
+# Resolve and pin after official-doc integration spike.
+langgraph
+langgraph-checkpoint-postgres
+psycopg[binary,pool]
+sqlalchemy
+alembic
+redis
+celery

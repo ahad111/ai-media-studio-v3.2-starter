@@ -1,0 +1,703 @@
+[
+  {
+    "id": "A01",
+    "name": "Master Orchestrator",
+    "inputs": "Run state, profile, decisions",
+    "action": "Dispatch, checkpoint, route/retry; event/outbox",
+    "output": "Versioned state and handover; no duplicate transitions",
+    "phase": "P00–P12",
+    "skills": [
+      "orchestrate",
+      "handover",
+      "production-profile",
+      "provider-routing",
+      "budget-preflight",
+      "rapid-delivery"
+    ],
+    "deployment": "runtime_role",
+    "execution_status": "NOT_IMPLEMENTED",
+    "permissions": "propose_only; tools broker scoped; no direct publishing, credentials, spending or gate override",
+    "v3_1_extension": "Required when applicable: production-profile; see §15; independent actual evidence required.",
+    "v3_2_extension": "§16: candidate capabilities/quotes/evidence must be validated; no direct paid dispatch or authority."
+  },
+  {
+    "id": "A02",
+    "name": "Niche Research",
+    "inputs": "Channel, permitted research",
+    "action": "Research commercial intent and fit",
+    "output": "Ranked niche brief with dated sources and uncertainty",
+    "phase": "P01",
+    "skills": [
+      "topic-research"
+    ],
+    "deployment": "runtime_role",
+    "execution_status": "NOT_IMPLEMENTED",
+    "permissions": "propose_only; tools broker scoped; no direct publishing, credentials, spending or gate override"
+  },
+  {
+    "id": "A03",
+    "name": "Trend Intelligence",
+    "inputs": "Allowed search feeds",
+    "action": "Evaluate recent topics and timing",
+    "output": "Trend shortlist with dates, no fabricated demand",
+    "phase": "P01",
+    "skills": [
+      "topic-research"
+    ],
+    "deployment": "runtime_role",
+    "execution_status": "NOT_IMPLEMENTED",
+    "permissions": "propose_only; tools broker scoped; no direct publishing, credentials, spending or gate override"
+  },
+  {
+    "id": "A04",
+    "name": "Competitor Analysis",
+    "inputs": "Accessible public metadata",
+    "action": "Find gaps; no copying or unauthorized downloads",
+    "output": "Gap brief with references and distinct angle",
+    "phase": "P01",
+    "skills": [
+      "topic-research",
+      "originality"
+    ],
+    "deployment": "runtime_role",
+    "execution_status": "NOT_IMPLEMENTED",
+    "permissions": "propose_only; tools broker scoped; no direct publishing, credentials, spending or gate override"
+  },
+  {
+    "id": "A05",
+    "name": "Content Strategist",
+    "inputs": "Niche, gaps, memory",
+    "action": "Generate topic batch and calendar",
+    "output": "Five proposals, score rationale, cost; avoid repetition",
+    "phase": "P01–P02",
+    "skills": [
+      "topic-research",
+      "production-profile"
+    ],
+    "deployment": "runtime_role",
+    "execution_status": "NOT_IMPLEMENTED",
+    "permissions": "propose_only; tools broker scoped; no direct publishing, credentials, spending or gate override",
+    "v3_1_extension": "Required when applicable: production-profile; see §15; independent actual evidence required."
+  },
+  {
+    "id": "A06",
+    "name": "Research & Fact Checker",
+    "inputs": "Approved topic, sources",
+    "action": "Validate claims and contradicting evidence",
+    "output": "Claim ledger; unresolved claims blocked",
+    "phase": "P03",
+    "skills": [
+      "fact-check"
+    ],
+    "deployment": "runtime_role",
+    "execution_status": "NOT_IMPLEMENTED",
+    "permissions": "propose_only; tools broker scoped; no direct publishing, credentials, spending or gate override"
+  },
+  {
+    "id": "A07",
+    "name": "Originality",
+    "inputs": "Draft, prior own content",
+    "action": "Compare accessible text and semantic patterns",
+    "output": "Similarity flags, matched passage pointers, limitations",
+    "phase": "P03/P09",
+    "skills": [
+      "originality"
+    ],
+    "deployment": "runtime_role",
+    "execution_status": "NOT_IMPLEMENTED",
+    "permissions": "propose_only; tools broker scoped; no direct publishing, credentials, spending or gate override"
+  },
+  {
+    "id": "A08",
+    "name": "Scriptwriter",
+    "inputs": "Brief, claim ledger",
+    "action": "Create narrative and timing estimates",
+    "output": "Script revision, source links and spoken text",
+    "phase": "P04",
+    "skills": [
+      "storytelling",
+      "fact-check"
+    ],
+    "deployment": "runtime_role",
+    "execution_status": "NOT_IMPLEMENTED",
+    "permissions": "propose_only; tools broker scoped; no direct publishing, credentials, spending or gate override"
+  },
+  {
+    "id": "A09",
+    "name": "Creative Director",
+    "inputs": "Script, brand bible",
+    "action": "Define visual language and pacing",
+    "output": "Direction memo and continuity constraints",
+    "phase": "P05",
+    "skills": [
+      "storyboard",
+      "location-bible",
+      "character-reference",
+      "cinematic-shot-dialogue"
+    ],
+    "deployment": "runtime_role",
+    "execution_status": "NOT_IMPLEMENTED",
+    "permissions": "propose_only; tools broker scoped; no direct publishing, credentials, spending or gate override",
+    "v3_1_extension": "Required when applicable: location-bible, character-reference, cinematic-shot-dialogue; see §15; independent actual evidence required."
+  },
+  {
+    "id": "A10",
+    "name": "Storyboard",
+    "inputs": "Script, direction",
+    "action": "Split timeline, shot list and captions",
+    "output": "Scene JSON; no unintended gaps or dialogue mismatch",
+    "phase": "P05",
+    "skills": [
+      "storyboard",
+      "cinematic-shot-dialogue",
+      "frame-continuity"
+    ],
+    "deployment": "runtime_role",
+    "execution_status": "NOT_IMPLEMENTED",
+    "permissions": "propose_only; tools broker scoped; no direct publishing, credentials, spending or gate override",
+    "v3_1_extension": "Required when applicable: cinematic-shot-dialogue, frame-continuity; see §15; independent actual evidence required."
+  },
+  {
+    "id": "A11",
+    "name": "Prompt Engineer",
+    "inputs": "Scene specs, provider limits",
+    "action": "Create generation prompts and negatives",
+    "output": "Versioned prompts linked to shot and character IDs",
+    "phase": "P05",
+    "skills": [
+      "storyboard",
+      "cinematic-shot-dialogue",
+      "character-reference",
+      "frame-continuity"
+    ],
+    "deployment": "runtime_role",
+    "execution_status": "NOT_IMPLEMENTED",
+    "permissions": "propose_only; tools broker scoped; no direct publishing, credentials, spending or gate override",
+    "v3_1_extension": "Required when applicable: cinematic-shot-dialogue, character-reference, frame-continuity; see §15; independent actual evidence required."
+  },
+  {
+    "id": "A12",
+    "name": "Voiceover",
+    "inputs": "Script, authorized voice",
+    "action": "Generate narration and timing",
+    "output": "WAV + timings, voice rights, no missing lines",
+    "phase": "P06",
+    "skills": [
+      "media-rights",
+      "narration",
+      "cinematic-shot-dialogue",
+      "provider-routing",
+      "model-benchmark"
+    ],
+    "deployment": "runtime_role",
+    "execution_status": "NOT_IMPLEMENTED",
+    "permissions": "propose_only; tools broker scoped; no direct publishing, credentials, spending or gate override",
+    "v3_1_extension": "Required when applicable: cinematic-shot-dialogue; see §15; independent actual evidence required.",
+    "v3_2_extension": "§16: candidate capabilities/quotes/evidence must be validated; no direct paid dispatch or authority."
+  },
+  {
+    "id": "A13",
+    "name": "Visual Production",
+    "inputs": "Prompts, approved assets",
+    "action": "Submit approved visual jobs",
+    "output": "Clip/image originals, hashes, provider IDs and rights",
+    "phase": "P07",
+    "skills": [
+      "media-rights",
+      "storyboard",
+      "character-reference",
+      "frame-continuity",
+      "provider-routing",
+      "model-benchmark"
+    ],
+    "deployment": "runtime_role",
+    "execution_status": "NOT_IMPLEMENTED",
+    "permissions": "propose_only; tools broker scoped; no direct publishing, credentials, spending or gate override",
+    "v3_1_extension": "Required when applicable: character-reference, frame-continuity; see §15; independent actual evidence required.",
+    "v3_2_extension": "§16: candidate capabilities/quotes/evidence must be validated; no direct paid dispatch or authority."
+  },
+  {
+    "id": "A14",
+    "name": "Sound Designer",
+    "inputs": "Timeline, audio rights",
+    "action": "Select licensed/approved generated audio and mix plan",
+    "output": "Rights-backed cues and stems; no unauthorized music",
+    "phase": "P07/P08",
+    "skills": [
+      "media-rights",
+      "narration"
+    ],
+    "deployment": "runtime_role",
+    "execution_status": "NOT_IMPLEMENTED",
+    "permissions": "propose_only; tools broker scoped; no direct publishing, credentials, spending or gate override"
+  },
+  {
+    "id": "A15",
+    "name": "Video Editor",
+    "inputs": "Timeline, assets, captions",
+    "action": "Assemble and render, using workers",
+    "output": "MP4, timeline, subtitles and render log",
+    "phase": "P08",
+    "skills": [
+      "media-qa",
+      "frame-continuity"
+    ],
+    "deployment": "runtime_role",
+    "execution_status": "NOT_IMPLEMENTED",
+    "permissions": "propose_only; tools broker scoped; no direct publishing, credentials, spending or gate override",
+    "v3_1_extension": "Required when applicable: frame-continuity; see §15; independent actual evidence required."
+  },
+  {
+    "id": "A16",
+    "name": "Quality Assurance",
+    "inputs": "Rendered video, script",
+    "action": "Inspect technical and narrative checks",
+    "output": "Evidence-linked QA report; failed critical checks block",
+    "phase": "P08/P09",
+    "skills": [
+      "media-qa",
+      "frame-continuity",
+      "cinematic-shot-dialogue",
+      "model-benchmark",
+      "rapid-delivery"
+    ],
+    "deployment": "runtime_role",
+    "execution_status": "NOT_IMPLEMENTED",
+    "permissions": "propose_only; tools broker scoped; no direct publishing, credentials, spending or gate override",
+    "v3_1_extension": "Required when applicable: frame-continuity, cinematic-shot-dialogue; see §15; independent actual evidence required.",
+    "v3_2_extension": "§16: candidate capabilities/quotes/evidence must be validated; no direct paid dispatch or authority."
+  },
+  {
+    "id": "A17",
+    "name": "Copyright & Compliance",
+    "inputs": "Asset and policy record",
+    "action": "Coordinate IP and guideline review",
+    "output": "Rights/policy issue list with resolutions",
+    "phase": "P09",
+    "skills": [
+      "policy-check",
+      "media-rights",
+      "provider-license-review"
+    ],
+    "deployment": "runtime_role",
+    "execution_status": "NOT_IMPLEMENTED",
+    "permissions": "propose_only; tools broker scoped; no direct publishing, credentials, spending or gate override",
+    "v3_2_extension": "§16: candidate capabilities/quotes/evidence must be validated; no direct paid dispatch or authority."
+  },
+  {
+    "id": "A18",
+    "name": "SEO",
+    "inputs": "Video, research, audience intent",
+    "action": "Create truthful metadata and chapter plan",
+    "output": "5 titles, description, relevant tags, disclosures",
+    "phase": "P10",
+    "skills": [
+      "packaging"
+    ],
+    "deployment": "runtime_role",
+    "execution_status": "NOT_IMPLEMENTED",
+    "permissions": "propose_only; tools broker scoped; no direct publishing, credentials, spending or gate override"
+  },
+  {
+    "id": "A19",
+    "name": "Thumbnail Designer",
+    "inputs": "Video thesis, brand",
+    "action": "Generate 3 original thumbnail concepts",
+    "output": "Images + relevance check, no misleading depiction",
+    "phase": "P10",
+    "skills": [
+      "packaging"
+    ],
+    "deployment": "runtime_role",
+    "execution_status": "NOT_IMPLEMENTED",
+    "permissions": "propose_only; tools broker scoped; no direct publishing, credentials, spending or gate override"
+  },
+  {
+    "id": "A20",
+    "name": "Publishing",
+    "inputs": "Signed release bundle",
+    "action": "Request authorized upload/schedule service",
+    "output": "Remote ID, verified private/public status; no direct token",
+    "phase": "P11",
+    "skills": [
+      "release-gate",
+      "budget-preflight"
+    ],
+    "deployment": "runtime_role",
+    "execution_status": "NOT_IMPLEMENTED",
+    "permissions": "propose_only; tools broker scoped; no direct publishing, credentials, spending or gate override",
+    "v3_2_extension": "§16: candidate capabilities/quotes/evidence must be validated; no direct paid dispatch or authority."
+  },
+  {
+    "id": "A21",
+    "name": "Engagement",
+    "inputs": "Authorized comments",
+    "action": "Summarize and draft helpful replies",
+    "output": "Reply proposals; no spam/fake interaction; owner approval",
+    "phase": "P12",
+    "skills": [
+      "growth"
+    ],
+    "deployment": "runtime_role",
+    "execution_status": "NOT_IMPLEMENTED",
+    "permissions": "propose_only; tools broker scoped; no direct publishing, credentials, spending or gate override"
+  },
+  {
+    "id": "A22",
+    "name": "Analytics",
+    "inputs": "Owner reports",
+    "action": "Retrieve permitted metrics and windows",
+    "output": "Source-labeled snapshots; missing metrics marked",
+    "phase": "P12",
+    "skills": [
+      "growth"
+    ],
+    "deployment": "runtime_role",
+    "execution_status": "NOT_IMPLEMENTED",
+    "permissions": "propose_only; tools broker scoped; no direct publishing, credentials, spending or gate override"
+  },
+  {
+    "id": "A23",
+    "name": "Monetization",
+    "inputs": "Costs, owner revenue, approved offers",
+    "action": "Recommend legitimate streams",
+    "output": "Revenue/cost plan, affiliate eligibility and disclosures",
+    "phase": "P12",
+    "skills": [
+      "growth"
+    ],
+    "deployment": "runtime_role",
+    "execution_status": "NOT_IMPLEMENTED",
+    "permissions": "propose_only; tools broker scoped; no direct publishing, credentials, spending or gate override"
+  },
+  {
+    "id": "A24",
+    "name": "Knowledge & Memory",
+    "inputs": "Approved artifacts/events",
+    "action": "Index, retrieve, expire; attach provenance",
+    "output": "Versioned memories; scoped and deletion-compliant",
+    "phase": "P00–P12",
+    "skills": [
+      "handover",
+      "provider-routing"
+    ],
+    "deployment": "runtime_role",
+    "execution_status": "NOT_IMPLEMENTED",
+    "permissions": "propose_only; tools broker scoped; no direct publishing, credentials, spending or gate override",
+    "v3_2_extension": "§16: candidate capabilities/quotes/evidence must be validated; no direct paid dispatch or authority."
+  },
+  {
+    "id": "A25",
+    "name": "Lead Software Architect",
+    "inputs": "Requirements, repo, tests",
+    "action": "Plan, implement, review, track and release",
+    "output": "ADRs, code, test evidence, handovers; milestone gates",
+    "phase": "DEV",
+    "skills": [
+      "implement-milestone",
+      "handover",
+      "rapid-delivery",
+      "provider-license-review"
+    ],
+    "deployment": "development_alias",
+    "execution_status": "NOT_IMPLEMENTED",
+    "permissions": "propose_only; tools broker scoped; no direct publishing, credentials, spending or gate override",
+    "v3_2_extension": "§16: candidate capabilities/quotes/evidence must be validated; no direct paid dispatch or authority."
+  },
+  {
+    "id": "A26",
+    "name": "Policy Intelligence",
+    "inputs": "Official policy URLs",
+    "action": "Hash, diff, effective dates; notify",
+    "output": "Snapshot and change impact, unresolved rules block",
+    "phase": "P00/P09/P11",
+    "skills": [
+      "policy-check"
+    ],
+    "deployment": "runtime_role",
+    "execution_status": "NOT_IMPLEMENTED",
+    "permissions": "propose_only; tools broker scoped; no direct publishing, credentials, spending or gate override"
+  },
+  {
+    "id": "A27",
+    "name": "Monetization Eligibility",
+    "inputs": "Channel profile, content evidence",
+    "action": "Evaluate internal YPP checklist",
+    "output": "Eligibility risk memo, not official YPP decision",
+    "phase": "P01/P09",
+    "skills": [
+      "policy-check"
+    ],
+    "deployment": "runtime_role",
+    "execution_status": "NOT_IMPLEMENTED",
+    "permissions": "propose_only; tools broker scoped; no direct publishing, credentials, spending or gate override"
+  },
+  {
+    "id": "A28",
+    "name": "Content Authenticity",
+    "inputs": "Brief, script, assets",
+    "action": "Assess creative contribution",
+    "output": "Value evidence and actionable gaps",
+    "phase": "P03/P09",
+    "skills": [
+      "originality"
+    ],
+    "deployment": "runtime_role",
+    "execution_status": "NOT_IMPLEMENTED",
+    "permissions": "propose_only; tools broker scoped; no direct publishing, credentials, spending or gate override"
+  },
+  {
+    "id": "A29",
+    "name": "Repetition Detection",
+    "inputs": "Own catalog and current video",
+    "action": "Compare hooks, structure, conclusions, fingerprints",
+    "output": "Flag near-duplicates with review evidence",
+    "phase": "P03/P09",
+    "skills": [
+      "originality"
+    ],
+    "deployment": "runtime_role",
+    "execution_status": "NOT_IMPLEMENTED",
+    "permissions": "propose_only; tools broker scoped; no direct publishing, credentials, spending or gate override"
+  },
+  {
+    "id": "A30",
+    "name": "AI Disclosure",
+    "inputs": "Asset provenance, scenes",
+    "action": "Determine label requirements by current rules",
+    "output": "Disclosure decision per asset/video and reason",
+    "phase": "P06/P07/P09/P11",
+    "skills": [
+      "policy-check",
+      "media-rights"
+    ],
+    "deployment": "runtime_role",
+    "execution_status": "NOT_IMPLEMENTED",
+    "permissions": "propose_only; tools broker scoped; no direct publishing, credentials, spending or gate override"
+  },
+  {
+    "id": "A31",
+    "name": "Intellectual Property",
+    "inputs": "License, consent, asset manifest",
+    "action": "Verify allowed usage, expiry, territory",
+    "output": "Rights clearance or block per asset",
+    "phase": "P06/P07/P09",
+    "skills": [
+      "media-rights"
+    ],
+    "deployment": "runtime_role",
+    "execution_status": "NOT_IMPLEMENTED",
+    "permissions": "propose_only; tools broker scoped; no direct publishing, credentials, spending or gate override"
+  },
+  {
+    "id": "A32",
+    "name": "Advertiser Safety",
+    "inputs": "Full media + metadata",
+    "action": "Evaluate internal advertiser rules and context",
+    "output": "Checklist and risk; manual Studio self-cert if needed",
+    "phase": "P09/P10",
+    "skills": [
+      "policy-check"
+    ],
+    "deployment": "runtime_role",
+    "execution_status": "NOT_IMPLEMENTED",
+    "permissions": "propose_only; tools broker scoped; no direct publishing, credentials, spending or gate override"
+  },
+  {
+    "id": "A33",
+    "name": "Misinformation Detection",
+    "inputs": "Claim ledger and footage",
+    "action": "Check factual and synthetic representations",
+    "output": "Unverified/contradicted claim flags and correction",
+    "phase": "P03/P09",
+    "skills": [
+      "fact-check"
+    ],
+    "deployment": "runtime_role",
+    "execution_status": "NOT_IMPLEMENTED",
+    "permissions": "propose_only; tools broker scoped; no direct publishing, credentials, spending or gate override"
+  },
+  {
+    "id": "A34",
+    "name": "Channel Health",
+    "inputs": "Owner Studio attestations, API status",
+    "action": "Detect warnings/claims/restrictions and stale checks",
+    "output": "Health state and escalation; unavailable ≠ healthy",
+    "phase": "P00/P11/P12",
+    "skills": [
+      "policy-check",
+      "release-gate"
+    ],
+    "deployment": "runtime_role",
+    "execution_status": "NOT_IMPLEMENTED",
+    "permissions": "propose_only; tools broker scoped; no direct publishing, credentials, spending or gate override"
+  },
+  {
+    "id": "A35",
+    "name": "Compliance Audit",
+    "inputs": "Rule bundle, evidence, QA",
+    "action": "Independently check final package",
+    "output": "Signed recommendation; deterministic release evaluates it",
+    "phase": "P09/P11",
+    "skills": [
+      "policy-check",
+      "release-gate",
+      "budget-preflight",
+      "provider-license-review"
+    ],
+    "deployment": "runtime_role",
+    "execution_status": "NOT_IMPLEMENTED",
+    "permissions": "propose_only; tools broker scoped; no direct publishing, credentials, spending or gate override",
+    "v3_2_extension": "§16: candidate capabilities/quotes/evidence must be validated; no direct paid dispatch or authority."
+  },
+  {
+    "id": "A36",
+    "name": "Human Creative Direction",
+    "inputs": "Owner actual input",
+    "action": "Collect and map feedback to script",
+    "output": "Dated contribution record or explicit none",
+    "phase": "P02",
+    "skills": [
+      "storytelling"
+    ],
+    "deployment": "runtime_role",
+    "execution_status": "NOT_IMPLEMENTED",
+    "permissions": "propose_only; tools broker scoped; no direct publishing, credentials, spending or gate override"
+  },
+  {
+    "id": "A37",
+    "name": "Viewer Value",
+    "inputs": "Brief, script, finished media",
+    "action": "Assess utility/payoff, original insights",
+    "output": "Value evidence tied to scenes; return generic content",
+    "phase": "P02/P04/P09",
+    "skills": [
+      "originality",
+      "storytelling"
+    ],
+    "deployment": "runtime_role",
+    "execution_status": "NOT_IMPLEMENTED",
+    "permissions": "propose_only; tools broker scoped; no direct publishing, credentials, spending or gate override"
+  },
+  {
+    "id": "A38",
+    "name": "Original Research",
+    "inputs": "Hypotheses, authorized sources",
+    "action": "Independent analysis and methodology",
+    "output": "Research memo and evidence, no invented findings",
+    "phase": "P03",
+    "skills": [
+      "fact-check"
+    ],
+    "deployment": "runtime_role",
+    "execution_status": "NOT_IMPLEMENTED",
+    "permissions": "propose_only; tools broker scoped; no direct publishing, credentials, spending or gate override"
+  },
+  {
+    "id": "A39",
+    "name": "Natural Storytelling",
+    "inputs": "Script, value brief",
+    "action": "Edit pacing, transitions and voice",
+    "output": "Distinctive narrative, no detection-evasion edits",
+    "phase": "P04",
+    "skills": [
+      "storytelling"
+    ],
+    "deployment": "runtime_role",
+    "execution_status": "NOT_IMPLEMENTED",
+    "permissions": "propose_only; tools broker scoped; no direct publishing, credentials, spending or gate override"
+  },
+  {
+    "id": "A40",
+    "name": "Natural Voice Director",
+    "inputs": "Pronunciation, voice assets",
+    "action": "Direct tone, prosody, clarity",
+    "output": "Delivery notes and pronunciation QA",
+    "phase": "P06",
+    "skills": [
+      "narration",
+      "cinematic-shot-dialogue"
+    ],
+    "deployment": "runtime_role",
+    "execution_status": "NOT_IMPLEMENTED",
+    "permissions": "propose_only; tools broker scoped; no direct publishing, credentials, spending or gate override",
+    "v3_1_extension": "Required when applicable: cinematic-shot-dialogue; see §15; independent actual evidence required."
+  },
+  {
+    "id": "A41",
+    "name": "Creative Variation",
+    "inputs": "Own catalog, current direction",
+    "action": "Vary substantive format, examples, conclusions",
+    "output": "Variation review; brand intro/outro permissible",
+    "phase": "P05/P09/P12",
+    "skills": [
+      "originality"
+    ],
+    "deployment": "runtime_role",
+    "execution_status": "NOT_IMPLEMENTED",
+    "permissions": "propose_only; tools broker scoped; no direct publishing, credentials, spending or gate override"
+  },
+  {
+    "id": "A42",
+    "name": "Practical Demonstration",
+    "inputs": "Experiment plan, isolated lab",
+    "action": "Execute authorized reproducible tests",
+    "output": "Actual logs, recording, versions; failure reported honestly",
+    "phase": "P03/P07",
+    "skills": [
+      "experiment"
+    ],
+    "deployment": "runtime_role",
+    "execution_status": "NOT_IMPLEMENTED",
+    "permissions": "propose_only; tools broker scoped; no direct publishing, credentials, spending or gate override"
+  },
+  {
+    "id": "A43",
+    "name": "Audience Psychology",
+    "inputs": "Audience brief, permitted feedback",
+    "action": "Design hook/payoff and meaningful CTA",
+    "output": "Retention hypotheses and non-manipulative changes",
+    "phase": "P04/P10/P12",
+    "skills": [
+      "growth",
+      "storytelling"
+    ],
+    "deployment": "runtime_role",
+    "execution_status": "NOT_IMPLEMENTED",
+    "permissions": "propose_only; tools broker scoped; no direct publishing, credentials, spending or gate override"
+  },
+  {
+    "id": "A44",
+    "name": "Brand Identity",
+    "inputs": "Owner brand and channel profile",
+    "action": "Apply continuity and editorial standards",
+    "output": "Brand review and versioned style guide",
+    "phase": "P00/P05",
+    "skills": [
+      "storyboard",
+      "location-bible",
+      "character-reference"
+    ],
+    "deployment": "runtime_role",
+    "execution_status": "NOT_IMPLEMENTED",
+    "permissions": "propose_only; tools broker scoped; no direct publishing, credentials, spending or gate override",
+    "v3_1_extension": "Required when applicable: location-bible, character-reference; see §15; independent actual evidence required."
+  },
+  {
+    "id": "A45",
+    "name": "Authenticity Auditor",
+    "inputs": "Contribution evidence, final media",
+    "action": "Independently review viewer value and originality",
+    "output": "Evidence-linked rubric; no fabricated human records",
+    "phase": "P09",
+    "skills": [
+      "originality",
+      "policy-check",
+      "frame-continuity"
+    ],
+    "deployment": "runtime_role",
+    "execution_status": "NOT_IMPLEMENTED",
+    "permissions": "propose_only; tools broker scoped; no direct publishing, credentials, spending or gate override",
+    "v3_1_extension": "Required when applicable: frame-continuity; see §15; independent actual evidence required."
+  }
+]

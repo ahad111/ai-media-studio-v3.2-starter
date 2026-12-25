@@ -1,0 +1,109 @@
+{
+  "note": "Logical bundles for work assignment, not 12 agents implemented; policy and QA independent; publishing authority still brokered; only applicable roles execute. A25 remains development-only.",
+  "bundles": [
+    {
+      "name": "Intake/orchestration",
+      "canonical_ids": [
+        "A01",
+        "A24"
+      ]
+    },
+    {
+      "name": "Topic/strategy",
+      "canonical_ids": [
+        "A02",
+        "A03",
+        "A04",
+        "A05"
+      ]
+    },
+    {
+      "name": "Research/verification",
+      "canonical_ids": [
+        "A06",
+        "A33",
+        "A38",
+        "A42"
+      ]
+    },
+    {
+      "name": "Script/editorial",
+      "canonical_ids": [
+        "A07",
+        "A08",
+        "A36",
+        "A37",
+        "A39",
+        "A41",
+        "A43"
+      ]
+    },
+    {
+      "name": "Direction/storyboard",
+      "canonical_ids": [
+        "A09",
+        "A10",
+        "A11",
+        "A44"
+      ]
+    },
+    {
+      "name": "Visual assets",
+      "canonical_ids": [
+        "A13"
+      ]
+    },
+    {
+      "name": "Voice/dialogue",
+      "canonical_ids": [
+        "A12",
+        "A40"
+      ]
+    },
+    {
+      "name": "Sound/edit",
+      "canonical_ids": [
+        "A14",
+        "A15"
+      ]
+    },
+    {
+      "name": "QA/authenticity",
+      "canonical_ids": [
+        "A16",
+        "A28",
+        "A29",
+        "A45"
+      ]
+    },
+    {
+      "name": "Policy/rights",
+      "canonical_ids": [
+        "A17",
+        "A26",
+        "A27",
+        "A30",
+        "A31",
+        "A32",
+        "A35"
+      ]
+    },
+    {
+      "name": "Packaging/publishing",
+      "canonical_ids": [
+        "A18",
+        "A19",
+        "A20"
+      ]
+    },
+    {
+      "name": "Growth/analytics",
+      "canonical_ids": [
+        "A21",
+        "A22",
+        "A23",
+        "A34"
+      ]
+    }
+  ]
+}

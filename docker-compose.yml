@@ -1,0 +1,39 @@
+# Optional local infrastructure for M01 design spike; not needed by the SQLite demo.
+# Start with docker compose --profile infra up -d, after creating .env locally.
+# Image tags and service support must be verified/pinned during M01.
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    profiles: [infra]
+    environment:
+      POSTGRES_DB: media_studio
+      POSTGRES_USER: media_studio
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a local dev password in .env}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U media_studio -d media_studio"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  redis:
+    image: redis:7-alpine
+    profiles: [infra]
+    ports:
+      - "127.0.0.1:6379:6379"
+  n8n:
+    image: n8nio/n8n:latest
+    profiles: [workflow]
+    environment:
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:?Set a separate local key in .env}
+      GENERIC_TIMEZONE: Asia/Riyadh
+      N8N_HOST: localhost
+    ports:
+      - "127.0.0.1:5678:5678"
+    volumes:
+      - n8ndata:/home/node/.n8n
+volumes:
+  pgdata:
+  n8ndata:

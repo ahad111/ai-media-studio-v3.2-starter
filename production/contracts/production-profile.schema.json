@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "run_id",
+    "genre",
+    "format",
+    "target_duration_ms",
+    "preferred_clip_ms",
+    "aspect_ratio",
+    "language",
+    "style_id",
+    "dialogue_mode",
+    "owner_decision_id",
+    "production_mode",
+    "budget_policy_version"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string"
+    },
+    "genre": {
+      "type": "string"
+    },
+    "format": {
+      "type": "string"
+    },
+    "target_duration_ms": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "preferred_clip_ms": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "aspect_ratio": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string"
+    },
+    "style_id": {
+      "type": "string"
+    },
+    "dialogue_mode": {
+      "type": "string"
+    },
+    "owner_decision_id": {
+      "type": "string"
+    },
+    "owner_decision_hash": {
+      "type": "string"
+    },
+    "production_mode": {
+      "enum": [
+        "FREE_ONLY",
+        "HYBRID",
+        "CINEMATIC_PREMIUM",
+        "ADAPTIVE"
+      ]
+    },
+    "budget_policy_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "provider_sequence_pin": {
+      "type": "string"
+    },
+    "quality_profile_id": {
+      "type": "string"
+    },
+    "provider_authorization_id": {
+      "type": "string"
+    }
+  }
+}

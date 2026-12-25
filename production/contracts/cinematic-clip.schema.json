@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "clip_id",
+    "scene_id",
+    "location_id",
+    "location_version",
+    "cast_tags",
+    "global_visual_style",
+    "start_ms",
+    "end_ms",
+    "duration_ms",
+    "shot_ids",
+    "dialogue_ids",
+    "opening_state",
+    "closing_state",
+    "transition"
+  ],
+  "properties": {
+    "clip_id": {
+      "type": "string"
+    },
+    "scene_id": {
+      "type": "string"
+    },
+    "location_id": {
+      "type": "string"
+    },
+    "location_version": {
+      "type": "string"
+    },
+    "cast_tags": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^@"
+      }
+    },
+    "global_visual_style": {
+      "type": "string",
+      "minLength": 1
+    },
+    "start_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "end_ms": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "duration_ms": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "shot_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "dialogue_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "opening_state": {
+      "type": "object"
+    },
+    "closing_state": {
+      "type": "object"
+    },
+    "transition": {
+      "enum": [
+        "start",
+        "continuous",
+        "hard_cut",
+        "match_cut",
+        "dissolve",
+        "time_jump",
+        "location_change"
+      ]
+    },
+    "opening_reference_sha256": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "actual_closing_frame_sha256": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

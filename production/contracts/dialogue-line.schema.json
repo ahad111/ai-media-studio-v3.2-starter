@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "line_id",
+    "speaker_tag",
+    "voice_id",
+    "clip_id",
+    "start_ms",
+    "end_ms",
+    "text",
+    "language",
+    "mode",
+    "lip_sync"
+  ],
+  "properties": {
+    "line_id": {
+      "type": "string"
+    },
+    "speaker_tag": {
+      "type": "string",
+      "pattern": "^@[A-Za-z0-9_]+$"
+    },
+    "voice_id": {
+      "type": "string"
+    },
+    "clip_id": {
+      "type": "string"
+    },
+    "start_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "end_ms": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "language": {
+      "type": "string"
+    },
+    "mode": {
+      "enum": [
+        "on_screen",
+        "off_screen",
+        "voiceover"
+      ]
+    },
+    "lip_sync": {
+      "type": "boolean"
+    },
+    "caption": {
+      "type": "string"
+    },
+    "shot_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,436 @@
+[
+  {
+    "id": "FR-001",
+    "acceptance": "P00 — Channel configuration  |  FR-001; detailed acceptance in MASTER_PRD_SRS.md section 3",
+    "status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "FR-002",
+    "acceptance": "P01 — Demand / niche research  |  FR-002; detailed acceptance in MASTER_PRD_SRS.md section 3",
+    "status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "FR-003",
+    "acceptance": "P02 — Topic + editorial approval  |  FR-003; detailed acceptance in MASTER_PRD_SRS.md section 3",
+    "status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "FR-004",
+    "acceptance": "P03 — Independent research + originality  |  FR-004; detailed acceptance in MASTER_PRD_SRS.md section 3",
+    "status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "FR-005",
+    "acceptance": "P04 — Script and narrative  |  FR-005; detailed acceptance in MASTER_PRD_SRS.md section 3",
+    "status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "FR-006",
+    "acceptance": "P05 — Storyboard and direction  |  FR-006; detailed acceptance in MASTER_PRD_SRS.md section 3",
+    "status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "FR-007",
+    "acceptance": "P06 — Narration  |  FR-007; detailed acceptance in MASTER_PRD_SRS.md section 3",
+    "status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "FR-008",
+    "acceptance": "P07 — Assets and visual production  |  FR-008; detailed acceptance in MASTER_PRD_SRS.md section 3",
+    "status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "FR-009",
+    "acceptance": "P08 — Editing and render  |  FR-009; detailed acceptance in MASTER_PRD_SRS.md section 3",
+    "status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "FR-010",
+    "acceptance": "P09 — Quality + authenticity + compliance  |  FR-010; detailed acceptance in MASTER_PRD_SRS.md section 3",
+    "status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "FR-011",
+    "acceptance": "P10 — SEO and thumbnail  |  FR-011; detailed acceptance in MASTER_PRD_SRS.md section 3",
+    "status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "FR-012",
+    "acceptance": "P11 — Authorization + publication  |  FR-012; detailed acceptance in MASTER_PRD_SRS.md section 3",
+    "status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "FR-013",
+    "acceptance": "P12 — Analytics and feedback  |  FR-013; detailed acceptance in MASTER_PRD_SRS.md section 3",
+    "status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "FR-014",
+    "acceptance": "Policy monitor daily: snapshot canonical pages, content hash, diff and effective date; fail closed on stale/unavailable critical policy or unresolved change.",
+    "status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "FR-015",
+    "acceptance": "Persistent memory: tenant/channel/run scoped retrieval, source provenance and versioned facts; no secrets in memory. Crash recovery starts from durable checkpoint.",
+    "status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "FR-016",
+    "acceptance": "Evidence: complete asset/claim/approval/check manifest with immutable checksum; export dossier without credentials; separate API data retention.",
+    "status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "FR-017",
+    "acceptance": "Budget: reserve worst-case provider cost atomically before submit; retry has separate reservation; reconcile actual cost or release unused amount.",
+    "status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "FR-018",
+    "acceptance": "Human controls: pause/stop cancels pending release, stops new provider jobs and alerts when an external action cannot be undone.",
+    "status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "FR-019",
+    "acceptance": "Provider adapters: capability discovery, rights terms and versioned pricing; reject unsupported or unlicensed generation.",
+    "status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "FR-020",
+    "acceptance": "Channel isolation: no cross-channel retrieval or publication without explicit authorized sharing; reject mismatched channel ID.",
+    "status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "FR-021",
+    "acceptance": "Policy/rights events post-publication: pause affected workflows, prepare corrective proposal; no auto-deletion or unattended appeal.",
+    "status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "FR-022",
+    "acceptance": "Developer memory and test gates: milestone not delivered until requirements linked to verified tests, ADRs and release evidence.",
+    "status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "NFR-01",
+    "acceptance": "TLS, at-rest encryption, vault secrets, tenant-scoped RBAC/RLS; no critical security defects; OWASP baseline tests.",
+    "status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "NFR-02",
+    "acceptance": "99.5% monthly API target excluding planned maintenance; provider availability tracked separately.",
+    "status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "NFR-03",
+    "acceptance": "p95 normal dashboard/read API ≤1s with 10 concurrent pilot users; async writes ≤2s accepted excluding external provider delay.",
+    "status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "NFR-04",
+    "acceptance": "Daily DB backup + point-in-time recovery target RPO ≤15 min, RTO ≤4h; quarterly restore drill; pending uploads reconciled.",
+    "status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "NFR-05",
+    "acceptance": "At-least-once delivery; exactly one logical state transition / publication per key; ambiguous remote effects pause for reconciliation.",
+    "status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "NFR-06",
+    "acceptance": "Test output playback, stream validity, dimensions, audio clipping, caption sync; visual inspection per scene and human sampling.",
+    "status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "NFR-07",
+    "acceptance": "Pilot 1 channel / 1 active render; target 10 channels and 5 simultaneous render jobs after load testing; configurable backpressure.",
+    "status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "NFR-08",
+    "acceptance": "Every run correlated end to end; alerts for blocked gate, stale policy, queue age >30 min, failed upload, spending 80%/100%.",
+    "status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "NFR-09",
+    "acceptance": "Consent, retention, export/delete, signed object URLs, revocation/purge tests; no unnecessary personal data.",
+    "status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "NFR-10",
+    "acceptance": "Dashboard keyboard usable, labeled controls, captions, focus/contrast checks; target WCAG 2.2 AA.",
+    "status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "NFR-11",
+    "acceptance": "Container reproducibility, provider interfaces, version-pinned dependencies and migrations; local mock mode.",
+    "status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "NFR-12",
+    "acceptance": "Every release traceable to evidence, decisions, current rules and immutable hashes; tamper-evident audit, least privilege.",
+    "status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "FR-023",
+    "acceptance": "Intake asks and records explicit total runtime and clip length, units, style, format, language, aspect ratio and profile approval; no production without a complete duration decision.",
+    "status": "NOT_IMPLEMENTED_FULL"
+  },
+  {
+    "id": "FR-024",
+    "acceptance": "Universal profile routes documentary, fictional, instructional, promotional, short/long form and episodic content to applicable role skills; N/A justified; maintain channel/series isolation.",
+    "status": "NOT_IMPLEMENTED_FULL"
+  },
+  {
+    "id": "FR-025",
+    "acceptance": "Versioned location bible defined and approved before video generation; every scene resolves a location/logical environment and version; transitions intentional.",
+    "status": "NOT_IMPLEMENTED_FULL"
+  },
+  {
+    "id": "FR-026",
+    "acceptance": "Versioned character bible, immutable tags, full wardrobe, identity references and voice assignments; profile-specific applicability, rights and consent.",
+    "status": "NOT_IMPLEMENTED_FULL"
+  },
+  {
+    "id": "FR-027",
+    "acceptance": "Preserve exact owner portrait guide for realistic humans, eight headed framing prompts with shared identity and supplementary body/wardrobe references; adapt nonhuman, stylized and age-appropriate profiles without identity drift.",
+    "status": "NOT_IMPLEMENTED_FULL"
+  },
+  {
+    "id": "FR-028",
+    "acceptance": "Every applicable clip includes global style, cast tags, location, theme/vibe, shot list, camera/lens/lighting/movement and approved continuity metadata.",
+    "status": "NOT_IMPLEMENTED_FULL"
+  },
+  {
+    "id": "FR-029",
+    "acceptance": "Every dialogue/narration line resolves exact tag and voice, text, language, timestamp, shot, on/off-screen, caption and lip-sync; no incorrect speaker.",
+    "status": "NOT_IMPLEMENTED_FULL"
+  },
+  {
+    "id": "FR-030",
+    "acceptance": "Exact timeline and clip/shot duration coverage; no unintended gaps/overlaps; approved transitions, provider constraints, intentional dialogue overlap handled explicitly.",
+    "status": "NOT_IMPLEMENTED_FULL"
+  },
+  {
+    "id": "FR-031",
+    "acceptance": "Opening/closing state and actual boundary-frame references propagate through continuous clips; approved cut/scene-change carries persistent state, not forced identical image.",
+    "status": "NOT_IMPLEMENTED_FULL"
+  },
+  {
+    "id": "FR-032",
+    "acceptance": "Continuity QA compares characters, wardrobe, props, location, visual state, voice and adjacent frames with evidence; block unresolved drift.",
+    "status": "NOT_IMPLEMENTED_FULL"
+  },
+  {
+    "id": "FR-033",
+    "acceptance": "Selective regeneration retains unaffected assets, invalidates changed dependent approvals, rechecks downstream boundaries and total runtime.",
+    "status": "NOT_IMPLEMENTED_FULL"
+  },
+  {
+    "id": "FR-034",
+    "acceptance": "Multilingual, aspect-ratio and episodic variants retain character identity, location bible and voice mapping; re-time and approve local variants.",
+    "status": "NOT_IMPLEMENTED_FULL"
+  },
+  {
+    "id": "FR-035",
+    "acceptance": "Generation preflight and final release require immutable approved manifests, provider capability, budget, rights, disclosure, authenticity and recorded continuity checks; no evasion or unsupported claim.",
+    "status": "NOT_IMPLEMENTED_FULL"
+  },
+  {
+    "id": "FR-036",
+    "acceptance": "FR-036 Universal Video Production Profile Engine — Versioned profile per run: content category/genre, duration and clip length, audience, creative angle, visual style, original value plan, language/voice, aspect ratio, pipeline, target channel, budget, approval mode, rights and provider constraints. Ask user for missing required inputs; bind approval to profile hash. Profile library supports documentary, education, fiction, anime, 3D, tutorials, reviews, ads, Shorts, episodes, movies, hybrid.",
+    "status": "NOT_IMPLEMENTED_FULL"
+  },
+  {
+    "id": "FR-037",
+    "acceptance": "FR-037 Genre-specific workflows — Declarative stage templates with applicability rules: documentary = sources/claims; fiction = script/world/characters; tutorial = authorized actual screen/demo; review = test methodology and evidence; promotional = substantiated claims/affiliate disclosure. Explicit N/A reasons, no false footage or invented research. Common mandatory rights, quality, originality and release checks cannot be switched off.",
+    "status": "NOT_IMPLEMENTED_FULL"
+  },
+  {
+    "id": "FR-038",
+    "acceptance": "FR-038 Dynamic agent and skill selection — A01 selects logical roles using approved profile and stage graph, capability registry, permissions, evidence requirements, dependency order, budget and independent review; persist route/version and rationale. Reuse skills across roles, no arbitrary tool escalation; reject missing required role or unsupported capability. No need to deploy a separate model for each role.",
+    "status": "NOT_IMPLEMENTED_FULL"
+  },
+  {
+    "id": "FR-039",
+    "acceptance": "FR-039 Multi-language narration and dubbing — Original script and translation revision per language; maintain canonical @speaker IDs, authorized locale-specific voice mapping and pronunciation glossary, semantic meaning and captions. Time-adjust line delivery without clipping or unauthorized identity swap. Human/qualified language review where necessary; localize metadata/assets, verify audio track/caption sync and disclosure. No live dubbing claim until provider and tests pass.",
+    "status": "NOT_IMPLEMENTED_FULL"
+  },
+  {
+    "id": "FR-040",
+    "acceptance": "FR-040 Character consistency and memory — Series-scoped versioned character/voice/wardrobe references, location/prop state, story timeline and identity locks. Scoped retrieval by channel/series/episode; never mix character identities or borrow unauthorized assets. Changes create new version, documented story reason, dependent reapproval; use actual reference images and visual QA.",
+    "status": "NOT_IMPLEMENTED_FULL"
+  },
+  {
+    "id": "FR-041",
+    "acceptance": "FR-041 Cinematic movies and episodic series — Create production hierarchy channel → series/movie → season/episode or chapter → scene → clip → shot. Series bible, recurring cast, world/location canon, plot arcs, continuity ledger, recap and final assembly; approve episode duration, scene plans and edits independently. Trailers derive from approved footage or permitted original assets, not fabricated material.",
+    "status": "NOT_IMPLEMENTED_FULL"
+  },
+  {
+    "id": "FR-042",
+    "acceptance": "FR-042 Long-duration production — Owner chooses exact target; partition into chapters/scenes/clip jobs with checkpoint/resume, concurrency/queue budget, asset caching and immutable manifests; provider-specific maximums, storage estimates, frame/audio timebase, no unintended duplicate footage. Assemble exact final runtime with credits, validate all chunks and boundaries, permit segment replacement. Features of 30–120 minutes are design targets, not provider promises.",
+    "status": "NOT_IMPLEMENTED_FULL"
+  },
+  {
+    "id": "FR-043",
+    "acceptance": "FR-043 Scene-level regeneration — Select scene/clip/shot and reason; new revision with dependencies, budget reservation and prompt/reference hashes. Keep unrelated approved asset bytes and IDs; invalidate affected boundary/audio/caption/render/release checks, rerun adjacent continuity; no accidental identity/location change; user reviews new revision.",
+    "status": "NOT_IMPLEMENTED_FULL"
+  },
+  {
+    "id": "FR-044",
+    "acceptance": "FR-044 Aspect ratios and exports — Profile defines 16:9, 9:16, 1:1 or cinematic ratio; native reframing/shot and subtitle/title safe areas, avoid distorted crops or missing relevant content. Output MP4 master, approved alternative formats per provider/editor capability, captions SRT/VTT, thumbnails, WAV where available, editable timeline JSON and evidence manifest. Validate actual codec, size, resolution, dimensions, frame/audio sync and current platform limits per export.",
+    "status": "NOT_IMPLEMENTED_FULL"
+  },
+  {
+    "id": "FR-045",
+    "acceptance": "FR-045 Real demonstrations and screen recording — A42 runs authorized sandbox tests or captures genuine screen recording with application version, test fixture, inputs, raw execution logs, outcome, timestamps, equipment and owner permission. Redact private data, use licensed/owned screens; mock/synthetic diagrams explicitly identified, never present invented observations as real. A06/A16 independently validate claims and recording evidence.",
+    "status": "NOT_IMPLEMENTED_FULL"
+  },
+  {
+    "id": "FR-046",
+    "acceptance": "FR-046 Multi-channel production management — Tenant/channel-scoped brand, policy settings, budgets, OAuth token reference, independent knowledge base, character/world memory, calendars, analytics, approval/publishing authorization and queue quotas. Verify channel identity and tenant scope for every read/write/upload; no duplicate content-farm strategy; cross-channel assets only explicitly authorized and rights-cleared.",
+    "status": "NOT_IMPLEMENTED_FULL"
+  },
+  {
+    "id": "FR-047",
+    "acceptance": "Production modes — Version and approve FREE_ONLY (local no paid API), HYBRID (local by default, selectively approved premium), CINEMATIC_PREMIUM (quality-first within cap) and ADAPTIVE (capability/quality/cost/continuity routing). Default FREE_ONLY, not automatic paid adaptive. Changing mode invalidates affected quotes and approval.",
+    "status": "NOT_IMPLEMENTED_FULL",
+    "milestone": "M01/M02"
+  },
+  {
+    "id": "FR-048",
+    "acceptance": "Provider registry — Register provider, adapter, model/checkpoint, exact version, capability, availability, duration/resolution, languages, reference/lip-sync support, data region, API terms, license/rights evidence, benchmark and status. Disabled until independently verified. No vendor credentials in agent context.",
+    "status": "NOT_IMPLEMENTED_FULL",
+    "milestone": "M01/M04"
+  },
+  {
+    "id": "FR-049",
+    "acceptance": "License and supply-chain gate — Record code AND weights/checkpoints, training/data restrictions as applicable, output use, redistribution, commercial scope, attribution, link, review date, dependency SBOM, pinned version and hash. Unknown or noncommercial-only intended use blocks commercial production; GPL/AGPL/SUL obligations assessed independently.",
+    "status": "NOT_IMPLEMENTED_FULL",
+    "milestone": "M00/M04"
+  },
+  {
+    "id": "FR-050",
+    "acceptance": "Hardware inventory — Measure free system RAM, VRAM, disk, driver/CUDA and supported runtime before a local job. Estimate peak, avoid loading concurrent models on constrained laptop, serialize GPU jobs, record actual peak and wall time; if insufficient, offer a supported alternative or block.",
+    "status": "NOT_IMPLEMENTED_FULL",
+    "milestone": "M01/M04"
+  },
+  {
+    "id": "FR-051",
+    "acceptance": "Model capability preflight — Match exact requested type, duration, format, reference/voice identity, language and project restriction to measured supported capability. Unknown capability cannot be advertised; plan approved split or alternate method instead of silently changing creative spec.",
+    "status": "NOT_IMPLEMENTED_FULL",
+    "milestone": "M04"
+  },
+  {
+    "id": "FR-052",
+    "acceptance": "Quality benchmark registry — Representative original test set by genre/task; version fixtures and reference assets, measure actual output/performance, calibration and human review, score only supported dimensions, retain failure samples and environment. Unverified quality stays unknown; no score from price.",
+    "status": "NOT_IMPLEMENTED_FULL",
+    "milestone": "M04/M06"
+  },
+  {
+    "id": "FR-053",
+    "acceptance": "Routing and continuity pin — Filter rights, security, capability, quality floor, hardware and authorized cost; choose cheapest eligible for free/hybrid/adaptive with documented rationale, premium ranks quality within cap. Pin provider/model/settings across continuous sequences; change requires reapproval, boundary QA and new reference versions if affected.",
+    "status": "NOT_IMPLEMENTED_FULL",
+    "milestone": "M04/M05"
+  },
+  {
+    "id": "FR-054",
+    "acceptance": "Bounded cost quote — Server-side quote includes request hash, provider/model, units, attempts, max cost, currency, tariff version, taxes/storage/egress allowance, expiry and provenance. Unknown/unbounded costs fail closed; never mistake subscription or free-tier access for free API. USD integer micro-units, conservative rounding, FX separately observed.",
+    "status": "NOT_IMPLEMENTED_FULL",
+    "milestone": "M01/M04"
+  },
+  {
+    "id": "FR-055",
+    "acceptance": "Budget reservation — Atomic account/channel/day/month/project/run/scene cap checks using authoritative scope and Riyadh-configured date buckets, UTC timestamps. Reserve max exposure before dispatch; use idempotency key scoped to request hash/attempt and lock relevant rows in deterministic order. Default all paid caps zero. Local overhead tracked separately.",
+    "status": "NOT_IMPLEMENTED_FULL",
+    "milestone": "M01/M04"
+  },
+  {
+    "id": "FR-056",
+    "acceptance": "Spending consent — Explicit owner approval binds revision, provider allowlist, quote hash/expiry, maximum per job and aggregate cap; no auto-paid fallback. Reapproval for changed quote/mode/identity or cap. Broker uses scoped token; agents cannot grant spending or publish authority.",
+    "status": "NOT_IMPLEMENTED_FULL",
+    "milestone": "M01/M04"
+  },
+  {
+    "id": "FR-057",
+    "acceptance": "Reconciliation — Persist dispatch intent, external job identity and actual cost/invoice; uncertain submissions retain reservations until provider confirms outcome. Idempotent settlement and cancellation; overrun records actual, freezes further paid work and opens incident. Never hide or erase a real charge. Retry reserves additional exposure.",
+    "status": "NOT_IMPLEMENTED_FULL",
+    "milestone": "M04/M10"
+  },
+  {
+    "id": "FR-058",
+    "acceptance": "Local media adapters — Separate adapters for local LLM, image workflow, clip engine, TTS, transcription and renderer; provider contracts remain stable. Pin validated model/checkpoint and workflow hash. Actual artifact metadata/provenance mandatory. Offline mode disables network-dependent stages or requests authorized evidence.",
+    "status": "NOT_IMPLEMENTED_FULL",
+    "milestone": "M04/M05"
+  },
+  {
+    "id": "FR-059",
+    "acceptance": "Premium adapter capability — Independently enable only approved API/account/model and terms; enforce bounded rate, timeout, idempotency, status/poll/cancel and verified rights. No reverse-engineering consumer subscriptions or unofficial automation to bypass service terms.",
+    "status": "NOT_IMPLEMENTED_FULL",
+    "milestone": "M04"
+  },
+  {
+    "id": "FR-060",
+    "acceptance": "Quality review independent of price — Compare actual artifact to approved script, identity, voice, location, shot, continuity, audio, audience value and rights. Attribute calibrated per-dimension scores/evidence, human overrides only on editorial preferences, never mandatory compliance. Failed output repaired selectively within approved limits.",
+    "status": "NOT_IMPLEMENTED_FULL",
+    "milestone": "M05/M06"
+  },
+  {
+    "id": "FR-061",
+    "acceptance": "Dependency and cache governance — Cache by tenant/channel, input content hash, model/checkpoint, settings, license, profile and reference versions. Reuse only validated and authorized artifacts. Changed inputs invalidate dependents; no cache leakage; preserve original and failed evidence per retention policy.",
+    "status": "NOT_IMPLEMENTED_FULL",
+    "milestone": "M04/M05"
+  },
+  {
+    "id": "FR-062",
+    "acceptance": "Job recovery and queue — Bound concurrency/retries/storage and timeout; checkpoint phase/job/attempt before side effect, reconcile ambiguous submission before retry. Route/cost/capacity failures stop affected stage, preserve approvals, allow explicit alternate provider. Local model download is separate user-approved operation.",
+    "status": "NOT_IMPLEMENTED_FULL",
+    "milestone": "M04/M05"
+  },
+  {
+    "id": "FR-063",
+    "acceptance": "Cost-quality dashboard — Show per run/scene/provider attempted and accepted media, reserved/settled/unknown amount, benchmark quality/latency, GPU resource use and failure reasons. Distinguish free local compute from zero economic cost; no unsupported competitor RPM or revenue guarantees.",
+    "status": "NOT_IMPLEMENTED_FULL",
+    "milestone": "M08"
+  },
+  {
+    "id": "FR-064",
+    "acceptance": "48-hour pilot release scope — One owner, localhost, one channel, one expressly approved 60–120s original hybrid demo. Deliver vertical slice before broad features; fixture and real states clearly labeled. No public release, multi-user or full cinematic claims. Preserve full backlog and fail closed on unavailable prerequisites.",
+    "status": "NOT_IMPLEMENTED_FULL",
+    "milestone": "M00/M01–M06"
+  },
+  {
+    "id": "FR-065",
+    "acceptance": "Development parallelism and contracts — Eight existing development roles share versioned contract freeze and isolated branches/worktrees, no concurrent writes to same file, integration owner merges after tests. Every work packet has inputs, outputs, owner, acceptance IDs, dependencies, timeout, evidence and handover.",
+    "status": "NOT_IMPLEMENTED_FULL",
+    "milestone": "M00–M10"
+  },
+  {
+    "id": "FR-066",
+    "acceptance": "Dependency versions and upgrade process — Repository/model candidates pinned after smoke/license/security checks; generate lockfile, SBOM and checksums; test upgrade against regression and representative visual/voice fixtures; freeze, rollback and invalidate impacted benchmarks. No download or executing unreviewed code automatically.",
+    "status": "NOT_IMPLEMENTED_FULL",
+    "milestone": "M00/M01/M04"
+  },
+  {
+    "id": "NFR-013",
+    "acceptance": "Cost safety — Unknown cost or incomplete authorization blocks paid dispatch; parallel reservations cannot exceed configured caps; unconfirmed outcome held; actual overrun triggers freeze and audit.",
+    "status": "NOT_IMPLEMENTED_FULL",
+    "milestone": "M01/M04"
+  },
+  {
+    "id": "NFR-014",
+    "acceptance": "Reproducibility — Record adapter/model/version/hash, prompt, input references, seeds if supported, parameters and actual artifact hash; do not promise deterministic AI pixels.",
+    "status": "NOT_IMPLEMENTED_FULL",
+    "milestone": "M04/M05"
+  },
+  {
+    "id": "NFR-015",
+    "acceptance": "Resource protection — Local GPU concurrency defaults to one pending measured benchmarks; RAM/disk/timeout guardrails enforced, safe stop/restart preserves state. No throughput guarantee before measured.",
+    "status": "NOT_IMPLEMENTED_FULL",
+    "milestone": "M01/M04"
+  },
+  {
+    "id": "NFR-016",
+    "acceptance": "Pilot isolation — Mock/fixture and real artifacts never conflated; localhost-only single user demo, no production credentials, no public publish. Production authorization/RLS/RBAC remains M01/M09 prerequisite.",
+    "status": "NOT_IMPLEMENTED_FULL",
+    "milestone": "M00/M09"
+  }
+]

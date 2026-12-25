@@ -1,0 +1,110 @@
+[
+  {
+    "id": "M00",
+    "goal": "Review baseline and architecture, confirm decisions with owner",
+    "status": "AWAITING_OWNER_REVIEW",
+    "exit_criteria": "Approve scope, gaps, provider/budget/security decisions and M01 plan",
+    "v3_1_extension": "Review V3.1 scope, profile and continuity approvals, provider capability and budget.",
+    "v3_2_extension": "See §16 FR-047–066/NFR-013–016 and relevant T87–T118. Rapid packets do not mark production milestone delivered."
+  },
+  {
+    "id": "M01",
+    "window": "M01 / W1–2",
+    "goal": "Core platform",
+    "deliverables": "Repo, Docker, DB migrations, auth/RLS, run state, outbox",
+    "exit_criteria": "T01,T34,T39,T40; local mock environment starts",
+    "status": "NOT_STARTED",
+    "v3_1_extension": "Profile schema, versioned references, dialogue/shot/continuity events, approvals.",
+    "v3_2_extension": "See §16 FR-047–066/NFR-013–016 and relevant T87–T118. Rapid packets do not mark production milestone delivered."
+  },
+  {
+    "id": "M02",
+    "window": "M02 / W2–3",
+    "goal": "Daily research and approvals",
+    "deliverables": "n8n, topic scoring, custom input, approval UI",
+    "exit_criteria": "T02–T04; no silent advance",
+    "status": "NOT_STARTED",
+    "v3_1_extension": "Ask exact runtime and clip duration, explicit profile and version approval.",
+    "v3_2_extension": "See §16 FR-047–066/NFR-013–016 and relevant T87–T118. Rapid packets do not mark production milestone delivered."
+  },
+  {
+    "id": "M03",
+    "window": "M03 / W3–4",
+    "goal": "Research, authenticity, script/storyboard",
+    "deliverables": "Claims, experiment evidence, scene schema, revision graph",
+    "exit_criteria": "T05–T09,T47; sample dossier",
+    "status": "NOT_STARTED",
+    "v3_1_extension": "Define/approve location then character bibles, portrait guide and screenplay-linked shot plan.",
+    "v3_2_extension": "See §16 FR-047–066/NFR-013–016 and relevant T87–T118. Rapid packets do not mark production milestone delivered."
+  },
+  {
+    "id": "M04",
+    "window": "M04 / W4–6",
+    "goal": "Voice and visuals",
+    "deliverables": "Adapters, consent, asset rights, provider queue",
+    "exit_criteria": "T10–T12,T31,T48; mock job pipeline",
+    "status": "NOT_STARTED",
+    "v3_1_extension": "Provider capability, identity/voice refs, previous actual frame extraction and conditioning.",
+    "v3_2_extension": "See §16 FR-047–066/NFR-013–016 and relevant T87–T118. Rapid packets do not mark production milestone delivered."
+  },
+  {
+    "id": "M05",
+    "window": "M05 / W6–7",
+    "goal": "Editing/rendering",
+    "deliverables": "FFmpeg timeline, captions and editable artifacts",
+    "exit_criteria": "T13–T14; sample playable output",
+    "status": "NOT_STARTED",
+    "v3_1_extension": "Exact timeline, planned transitions, continuity and selective regeneration.",
+    "v3_2_extension": "See §16 FR-047–066/NFR-013–016 and relevant T87–T118. Rapid packets do not mark production milestone delivered."
+  },
+  {
+    "id": "M06",
+    "window": "M06 / W7–8",
+    "goal": "Independent QA/compliance",
+    "deliverables": "Policy snapshots, rule engine, authenticity gate",
+    "exit_criteria": "T15–T20,T27–T28,T30,T46",
+    "status": "NOT_STARTED",
+    "v3_1_extension": "Independent cinematic QA plus existing authenticity and policy.",
+    "v3_2_extension": "See §16 FR-047–066/NFR-013–016 and relevant T87–T118. Rapid packets do not mark production milestone delivered."
+  },
+  {
+    "id": "M07",
+    "window": "M07 / W8–9",
+    "goal": "SEO and publishing",
+    "deliverables": "Immutable bundle, private-first API, channel health",
+    "exit_criteria": "T21–T26,T33,T35,T49–T50",
+    "status": "NOT_STARTED",
+    "v3_1_extension": "Bind continuity evidence to release manifest.",
+    "v3_2_extension": "See §16 FR-047–066/NFR-013–016 and relevant T87–T118. Rapid packets do not mark production milestone delivered."
+  },
+  {
+    "id": "M08",
+    "window": "M08 / W9–11",
+    "goal": "Analytics and memory",
+    "deliverables": "Permitted owner metrics, TTL, cost, feedback",
+    "exit_criteria": "T29,T32,T36–T38,T43",
+    "status": "NOT_STARTED",
+    "v3_1_extension": "Versioned channel/series character/location memory and translated variants.",
+    "v3_2_extension": "See §16 FR-047–066/NFR-013–016 and relevant T87–T118. Rapid packets do not mark production milestone delivered."
+  },
+  {
+    "id": "M09",
+    "window": "M09 / W11–12",
+    "goal": "E2E / hardening",
+    "deliverables": "Load, recovery, accessibility, security, audit",
+    "exit_criteria": "T39–T45 and full regression",
+    "status": "NOT_STARTED",
+    "v3_1_extension": "T51–T75 plus prior baseline; full media, frame and dialogue verification.",
+    "v3_2_extension": "See §16 FR-047–066/NFR-013–016 and relevant T87–T118. Rapid packets do not mark production milestone delivered."
+  },
+  {
+    "id": "M10",
+    "window": "M10 / W12+",
+    "goal": "Pilot release",
+    "deliverables": "5–10 original videos; owner sign-off and policy check",
+    "exit_criteria": "Private E2E verified; controlled live release only with approval",
+    "status": "NOT_STARTED",
+    "v3_1_extension": "Pilot short then scale to multi-format, series and long-form films.",
+    "v3_2_extension": "See §16 FR-047–066/NFR-013–016 and relevant T87–T118. Rapid packets do not mark production milestone delivered."
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "version": "3.2",
+  "mode": "FREE_ONLY",
+  "currency": "USD",
+  "unit": "microusd",
+  "paid_enabled": false,
+  "caps": {
+    "account_month": 0,
+    "channel_month": 0,
+    "channel_day": 0,
+    "project": 0,
+    "run": 0,
+    "scene": 0
+  },
+  "timezone": "Asia/Riyadh",
+  "gpu_concurrency": 1,
+  "max_attempts_per_scene_proposed": 2,
+  "quote_expiry_seconds_proposed": 900,
+  "requires_owner_quote_approval": true,
+  "on_unknown_cost": "BLOCK",
+  "on_ambiguous_outcome": "RECONCILE_AND_HOLD",
+  "on_overrun": "FREEZE_PAID_AND_INCIDENT",
+  "network_provider_allowlist": [],
+  "note": "Defaults are proposed conservative settings, not owner-spending approval."
+}

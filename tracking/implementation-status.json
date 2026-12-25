@@ -1,0 +1,35 @@
+{
+  "baseline": "3.2",
+  "starter_version": "0.3.0",
+  "current_milestone": "M00",
+  "status": "AWAITING_OWNER_REVIEW",
+  "prototype_scope": "Local SQLite fixture intake with explicit duration and exact clip split; mock location/character bible placeholders; structural continuity/dialogue validation helpers; no actual media or production gates; fixture-only provider selection and SQLite simulated reservation ledger; no live cost or dispatch",
+  "implemented": [
+    "role and skill definitions",
+    "tracking templates",
+    "local demo workflow (see tests)",
+    "duration intake and exact mock timeline planning",
+    "structural speaker/voice and boundary validators",
+    "deterministic fixture mode/provider routing",
+    "fixture ledger day/month/run caps, idempotency, reconciliation and overrun freeze"
+  ],
+  "delivered_milestones": [],
+  "pending": [
+    "all production integrations",
+    "production authentication/tenancy",
+    "graph runtime wiring",
+    "policy registry and release enforcement",
+    "media production",
+    "analytics",
+    "production profile selection and approval",
+    "approved location and character bibles",
+    "actual provider frame anchoring",
+    "independent visual, voice and continuity QA",
+    "all real provider adapters/registry verification",
+    "distributed budget broker and authenticated owner quote consent",
+    "actual GPU benchmark and quality calibration",
+    "48-hour pilot execution"
+  ],
+  "last_owner_approval": null,
+  "rapid_plan_status": "NOT_STARTED"
+}

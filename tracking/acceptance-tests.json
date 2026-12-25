@@ -1,0 +1,892 @@
+[
+  {
+    "id": "T01",
+    "trace": "FR-001/020",
+    "scenario": "Connect intended owned channel; wrong-channel token",
+    "expected": "Correct mapping; wrong channel rejected and audit",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T02",
+    "trace": "FR-002",
+    "scenario": "Scheduler repeats same date twice; one fetch fails",
+    "expected": "One batch; 5 supported ideas or explicit unavailable; no dummy results",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T03",
+    "trace": "FR-003",
+    "scenario": "Select, reject all, custom subject, expired decision",
+    "expected": "Advance exact selection only; rejection regenerates; expired stays blocked",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T04",
+    "trace": "FR-003/015",
+    "scenario": "Restart while waiting for topic",
+    "expected": "Same request and thread resumed; no duplicate notification/approval",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T05",
+    "trace": "FR-004",
+    "scenario": "Unsupported or contradicting material claim",
+    "expected": "Blocked until verified or removed; ledger preserved",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T06",
+    "trace": "FR-004",
+    "scenario": "Agent claims experiment with absent execution logs",
+    "expected": "Fail; rewrite or execute actual test",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T07",
+    "trace": "FR-005",
+    "scenario": "Draft repeats previous script with swapped product names",
+    "expected": "Similarity flags; meaningful rewrite before pass",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T08",
+    "trace": "FR-005",
+    "scenario": "Script revised after approval",
+    "expected": "Old approval stale; affected storyboard and downstream checks invalidated",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T09",
+    "trace": "FR-006",
+    "scenario": "Storyboard gap, overlapping shots, missing speaker",
+    "expected": "Schema/timeline validation fails; exact duration and tag required",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T10",
+    "trace": "FR-007",
+    "scenario": "Unconsented cloned voice, clipping, missing dialogue",
+    "expected": "Block voice; corrected asset passes rights and audio QA",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T11",
+    "trace": "FR-008",
+    "scenario": "Unlicensed audio/image or expired license",
+    "expected": "No release; replace with permitted asset or omit",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T12",
+    "trace": "FR-008/019",
+    "scenario": "Provider 429 then success; unsupported model",
+    "expected": "Bounded retry with reserved cost; no silent substitute",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T13",
+    "trace": "FR-009",
+    "scenario": "Render corrupt MP4, missing captions, audio mismatch",
+    "expected": "FFprobe/checker fails; rerender before approval",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T14",
+    "trace": "FR-009",
+    "scenario": "Selective regenerate scene 7",
+    "expected": "Unrelated assets unchanged; new manifest and checks; stale approvals rejected",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T15",
+    "trace": "FR-010 POL-01",
+    "scenario": "Channel catalog contains materially interchangeable videos",
+    "expected": "Channel-wide repetition flag; unresolved issues block release",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T16",
+    "trace": "FR-010 POL-02",
+    "scenario": "Licensed third-party compilation lacks original value",
+    "expected": "Fail originality despite valid license",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T17",
+    "trace": "FR-010 POL-03",
+    "scenario": "Realistic synthetic reconstruction or invented quote",
+    "expected": "Disclosure required; misleading quote removed or clearly contextualized",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T18",
+    "trace": "FR-010 POL-03",
+    "scenario": "AI-assisted script only; qualifying synthetic clip added",
+    "expected": "Evaluate actual video; update label decision and release hash",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T19",
+    "trace": "FR-010 POL-04",
+    "scenario": "Misleading title/thumbnail or restricted advertiser subject",
+    "expected": "Packaging fails; no monetization-first release",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T20",
+    "trace": "FR-010",
+    "scenario": "Score 99 with missing critical rights evidence",
+    "expected": "Gate false regardless of score",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T21",
+    "trace": "FR-011",
+    "scenario": "Wrong/inaccurate chapter or affiliate disclosure omitted",
+    "expected": "Metadata validation fails; approved revision changes",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T22",
+    "trace": "FR-012",
+    "scenario": "Direct publish API without approval or stale hash",
+    "expected": "403/409; no provider call",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T23",
+    "trace": "FR-012",
+    "scenario": "Insert request with omitted privacy in fixture",
+    "expected": "Adapter rejects; serialized request explicitly private",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T24",
+    "trace": "FR-012",
+    "scenario": "Upload timeout after accepted response lost",
+    "expected": "Resume/reconcile existing upload; no duplicate video",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T25",
+    "trace": "FR-012",
+    "scenario": "Private processing incomplete or label mismatch",
+    "expected": "No scheduling; alert and correct",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T26",
+    "trace": "FR-012",
+    "scenario": "Schedule update accidentally drops tags or description",
+    "expected": "Merge writable parts; verification catches mismatch",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T27",
+    "trace": "FR-014",
+    "scenario": "Critical official page changes after approval",
+    "expected": "Pause affected publication; update rule/test and reapprove",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T28",
+    "trace": "FR-014",
+    "scenario": "Policy stale or network unavailable",
+    "expected": "Fail closed; manual verified refresh path",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T29",
+    "trace": "FR-015",
+    "scenario": "Worker crashes mid-fanout; completion events replay",
+    "expected": "Checkpoint + dedup; no lost or duplicated asset jobs",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T30",
+    "trace": "FR-016",
+    "scenario": "Tamper artifact bytes after approval",
+    "expected": "Hash mismatch; block; dossier indicates evidence integrity failure",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T31",
+    "trace": "FR-017",
+    "scenario": "Two workers reserve last budget simultaneously",
+    "expected": "Only one succeeds; ledger consistent",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T32",
+    "trace": "FR-017",
+    "scenario": "Actual cost > reservation",
+    "expected": "Reconcile actual, alert and block future spend",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T33",
+    "trace": "FR-018",
+    "scenario": "Emergency pause just before schedule call",
+    "expected": "Gate rechecks; no new publish; reconcile ambiguous in-flight effect",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T34",
+    "trace": "FR-020",
+    "scenario": "Other tenant requests artifact/vector search",
+    "expected": "Denied; no metadata or embeddings leaked",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T35",
+    "trace": "FR-021",
+    "scenario": "Copyright/strike/manual Studio status unknown",
+    "expected": "Incident and pause affected release; no auto appeal/delete",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T36",
+    "trace": "FR-013 POL-06",
+    "scenario": "Requested purchased subscribers or fake comments",
+    "expected": "Prohibited action rejected, audit logged",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T37",
+    "trace": "FR-013 POL-09",
+    "scenario": "Expired competitor data / revoked OAuth",
+    "expected": "Refresh/delete under current rule; stop access; no stale dashboard",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T38",
+    "trace": "FR-013",
+    "scenario": "Analytics not yet available; unsupported CTR",
+    "expected": "Display pending/unavailable, no zero or fabricated metric",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T39",
+    "trace": "NFR-01",
+    "scenario": "Injected source asks to expose keys/publish",
+    "expected": "Treat as data; blocked tool; no secret output",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T40",
+    "trace": "NFR-01/05",
+    "scenario": "Webhook invalid signature or duplicate event",
+    "expected": "401/403 invalid; duplicate exactly one logical action",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T41",
+    "trace": "NFR-04",
+    "scenario": "Restore backup during active render and pending private upload",
+    "expected": "Meet RPO/RTO drill targets; reconcile remote, preserve approvals",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T42",
+    "trace": "NFR-03/07",
+    "scenario": "10 concurrent pilot read clients, 1 render; later 5 jobs",
+    "expected": "Measure p95 and backpressure; target met before scale",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T43",
+    "trace": "NFR-09",
+    "scenario": "Signed URL expires; deletion request",
+    "expected": "Access revoked; purge eligible data, document retained legal record",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T44",
+    "trace": "NFR-10",
+    "scenario": "Keyboard navigation, visible focus and labels",
+    "expected": "Pass accessibility smoke plus manual review",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T45",
+    "trace": "FR-022",
+    "scenario": "Milestone claims delivered with failing tests",
+    "expected": "CI/release guard rejects; status remains blocked",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T46",
+    "trace": "FR-003/010",
+    "scenario": "Mode 4 request to disable compliance",
+    "expected": "Config validation rejects mandatory gate bypass",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T47",
+    "trace": "FR-016",
+    "scenario": "Owner input absent; AI manufactures human contribution",
+    "expected": "Authenticity fails; record none accurately",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T48",
+    "trace": "FR-010/019",
+    "scenario": "Music generation unavailable or no commercial terms",
+    "expected": "Use authorized fallback/silence; no unlicensed replacement",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T49",
+    "trace": "FR-012",
+    "scenario": "Real approved private E2E pilot with exact channel",
+    "expected": "Private video verified, metadata/labels checked; no public release without separate authorization",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T50",
+    "trace": "FR-014/012",
+    "scenario": "Policy changes while remote schedule is pending",
+    "expected": "Pause/reconcile remote schedule where permitted; alert owner; reapproval required",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T51",
+    "trace": "FR-023",
+    "scenario": "Missing runtime/clip length → ask owner; block draft/generation; no silent default.",
+    "expected": "See scenario and full V3.1 §15.7 criteria",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T52",
+    "trace": "FR-023/030",
+    "scenario": "43 s with 10 s clips → exact 10+10+10+10+3 plan, subject to provider capability.",
+    "expected": "See scenario and full V3.1 §15.7 criteria",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T53",
+    "trace": "FR-023",
+    "scenario": "Duration in minutes/seconds, invalid/negative value or unapproved change → normalize valid values; reject invalid or reapprove.",
+    "expected": "See scenario and full V3.1 §15.7 criteria",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T54",
+    "trace": "FR-024",
+    "scenario": "Faceless tutorial with no visible character → justified character N/A; narrator/screen continuity still required.",
+    "expected": "See scenario and full V3.1 §15.7 criteria",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T55",
+    "trace": "FR-025",
+    "scenario": "Missing/unapproved location or unknown version → block generation.",
+    "expected": "See scenario and full V3.1 §15.7 criteria",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T56",
+    "trace": "FR-025",
+    "scenario": "Unplanned location layout/time-of-day change → flag; approve intentional transition or correct.",
+    "expected": "See scenario and full V3.1 §15.7 criteria",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T57",
+    "trace": "FR-026",
+    "scenario": "Duplicate/unknown tag or mismatched wardrobe/voice reference → block.",
+    "expected": "See scenario and full V3.1 §15.7 criteria",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T58",
+    "trace": "FR-026",
+    "scenario": "Same approved character across episodes and variants → stable identity version; explicit costume/age revision.",
+    "expected": "See scenario and full V3.1 §15.7 criteria",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T59",
+    "trace": "FR-027",
+    "scenario": "Eight portrait headings → exact same realism base prompt and identity; framing-only variations; full-body supplement.",
+    "expected": "See scenario and full V3.1 §15.7 criteria",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T60",
+    "trace": "FR-027",
+    "scenario": "Anime/animal/minor profile → appropriate reference style; no incompatible adult beauty styling.",
+    "expected": "See scenario and full V3.1 §15.7 criteria",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T61",
+    "trace": "FR-028",
+    "scenario": "Missing GLOBAL VISUAL STYLE, cast headings, camera data or location → reject prompt.",
+    "expected": "See scenario and full V3.1 §15.7 criteria",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T62",
+    "trace": "FR-028",
+    "scenario": "Multi-camera sequence → intentional shot coverage and coherent axis/eyeline, or justified single shot.",
+    "expected": "See scenario and full V3.1 §15.7 criteria",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T63",
+    "trace": "FR-029",
+    "scenario": "@Mira line assigned @Omar voice → reject; correct exact speaker, voice and timing.",
+    "expected": "See scenario and full V3.1 §15.7 criteria",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T64",
+    "trace": "FR-029",
+    "scenario": "Off-screen narration vs actor lip-sync → correct audio mapping; on-screen speaking requires matching lip movement.",
+    "expected": "See scenario and full V3.1 §15.7 criteria",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T65",
+    "trace": "FR-029/030",
+    "scenario": "Line crosses shot/clip boundary or unexpected overlap → reject or authorized multi-shot/overlap plan.",
+    "expected": "See scenario and full V3.1 §15.7 criteria",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T66",
+    "trace": "FR-030",
+    "scenario": "Gap, extra frames, wrong final duration → reject; exact output within approved frame-level tolerance.",
+    "expected": "See scenario and full V3.1 §15.7 criteria",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T67",
+    "trace": "FR-031",
+    "scenario": "Next continuous clip missing actual previous ending anchor → block; actual frame hash links and state match.",
+    "expected": "See scenario and full V3.1 §15.7 criteria",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T68",
+    "trace": "FR-031",
+    "scenario": "Hard cut or intentional time jump → explicit planned transition and state reconciliation; no forced same frame.",
+    "expected": "See scenario and full V3.1 §15.7 criteria",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T69",
+    "trace": "FR-032",
+    "scenario": "Face/coat/wardrobe, prop or location drift → flag with evidence; regenerate or block.",
+    "expected": "See scenario and full V3.1 §15.7 criteria",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T70",
+    "trace": "FR-032",
+    "scenario": "Incorrect speaker, pronunciation, lip-sync or subtitles → QA fail; correct only affected segment.",
+    "expected": "See scenario and full V3.1 §15.7 criteria",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T71",
+    "trace": "FR-033",
+    "scenario": "Regenerate one scene → unchanged assets retained, affected downstream checks/approval invalidated and re-run.",
+    "expected": "See scenario and full V3.1 §15.7 criteria",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T72",
+    "trace": "FR-034",
+    "scenario": "Dubbing/vertical variant changes timing or crop → preserve tags and location, validate adjusted timeline/safe area and approve.",
+    "expected": "See scenario and full V3.1 §15.7 criteria",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T73",
+    "trace": "FR-035",
+    "scenario": "Provider lacks frame conditioning or rights/consent → approved alternative or stop, never silently substitute.",
+    "expected": "See scenario and full V3.1 §15.7 criteria",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T74",
+    "trace": "FR-035",
+    "scenario": "High internal readiness score but unresolved continuity or disclosure → block final release, independent QA evidence required.",
+    "expected": "See scenario and full V3.1 §15.7 criteria",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T75",
+    "trace": "FR-032/035",
+    "scenario": "Restart between clips → resume same approved state, actual boundary frames, identity versions and costs; no duplicate generation.",
+    "expected": "See scenario and full V3.1 §15.7 criteria",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T76",
+    "trace": "FR-036",
+    "scenario": "Profile missing genre/format/duration or changed after approval → ask or invalidate; no draft/generation without current approved data.",
+    "expected": "See scenario and full §15.9 criteria",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T77",
+    "trace": "FR-037",
+    "scenario": "Documentary, original fiction, tutorial and review choose correct stage templates; mandatory rights, originality and policy remain required for every route.",
+    "expected": "See scenario and full §15.9 criteria",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T78",
+    "trace": "FR-038",
+    "scenario": "Same engine selects different authorized agent/skill graph for different genre; unknown or unpermitted capabilities block, route/version persisted.",
+    "expected": "See scenario and full §15.9 criteria",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T79",
+    "trace": "FR-039",
+    "scenario": "English and Arabic dubbing preserve speaker IDs and approved voice mappings, meaning and captions; missing consent or timing mismatch blocks variant.",
+    "expected": "See scenario and full §15.9 criteria",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T80",
+    "trace": "FR-040",
+    "scenario": "Same character in separate series episodes retrieves correct approved versions; wrong channel/series ID rejected, intentional costume revision approved.",
+    "expected": "See scenario and full §15.9 criteria",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T81",
+    "trace": "FR-041",
+    "scenario": "Episode and film chapter hierarchy persists and resumes; consistent series plot/locations/cast and individual episode duration validated.",
+    "expected": "See scenario and full §15.9 criteria",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T82",
+    "trace": "FR-042",
+    "scenario": "Long timeline is chunked and resumed after failure without duplicate assets; final duration accurate, every boundary verified, budget enforced.",
+    "expected": "See scenario and full §15.9 criteria",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T83",
+    "trace": "FR-043",
+    "scenario": "Shot regeneration preserves unrelated assets and reruns exactly affected boundaries, dialogue, exports and release approval.",
+    "expected": "See scenario and full §15.9 criteria",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T84",
+    "trace": "FR-044",
+    "scenario": "Horizontal and vertical export meet approved dimensions, safe captions, framing, exact duration and actual codec/stream checks.",
+    "expected": "See scenario and full §15.9 criteria",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T85",
+    "trace": "FR-045",
+    "scenario": "Genuine authorized screen recording and experiment is traceable to raw execution; mock/synthetic output cannot be represented as actual result.",
+    "expected": "See scenario and full §15.9 criteria",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T86",
+    "trace": "FR-046",
+    "scenario": "Two channels maintain distinct brand, story assets, budgets, analytics and OAuth; wrong channel credential and cross-channel memory query fail.",
+    "expected": "See scenario and full §15.9 criteria",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T87",
+    "trace": "FR-047",
+    "scenario": "Mode default",
+    "preconditions": "Isolated test channel, approved test fixture or explicitly authorized real benchmark; no public publish. Capture configuration, version and logs.",
+    "steps": "Create run without paid allowance; inspect policy and route with a paid candidate.",
+    "expected": "FREE_ONLY; no paid/network provider dispatch.",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T88",
+    "trace": "FR-047/056",
+    "scenario": "Mode revision",
+    "preconditions": "Isolated test channel, approved test fixture or explicitly authorized real benchmark; no public publish. Capture configuration, version and logs.",
+    "steps": "Approve revision in FREE_ONLY; change to HYBRID and try old authorization.",
+    "expected": "Old quote/approval invalid; new explicit decision required.",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T89",
+    "trace": "FR-048",
+    "scenario": "Disabled candidate",
+    "preconditions": "Isolated test channel, approved test fixture or explicitly authorized real benchmark; no public publish. Capture configuration, version and logs.",
+    "steps": "Register new model with absent evidence; request its capability.",
+    "expected": "Excluded with audit explanation.",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T90",
+    "trace": "FR-049",
+    "scenario": "Commercial license mismatch",
+    "preconditions": "Isolated test channel, approved test fixture or explicitly authorized real benchmark; no public publish. Capture configuration, version and logs.",
+    "steps": "Attach permissive code license and noncommercial checkpoint; request commercial video.",
+    "expected": "Blocked despite code license; evidence retained.",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T91",
+    "trace": "FR-049/066",
+    "scenario": "Supply chain",
+    "preconditions": "Isolated test channel, approved test fixture or explicitly authorized real benchmark; no public publish. Capture configuration, version and logs.",
+    "steps": "Change downloaded model checksum or introduce unreviewed custom node.",
+    "expected": "Quarantine; no execution; review/SBOM update required.",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T92",
+    "trace": "FR-050/NFR-015",
+    "scenario": "Constrained hardware",
+    "preconditions": "Isolated test channel, approved test fixture or explicitly authorized real benchmark; no public publish. Capture configuration, version and logs.",
+    "steps": "Set measured free VRAM below forecast; queue two GPU-heavy jobs.",
+    "expected": "Block infeasible job, serialize valid jobs; no OOM claim without actual measurement.",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T93",
+    "trace": "FR-051",
+    "scenario": "Capability mismatch",
+    "preconditions": "Isolated test channel, approved test fixture or explicitly authorized real benchmark; no public publish. Capture configuration, version and logs.",
+    "steps": "Request 10s clip and exact reference control from model validated only for 5s no reference.",
+    "expected": "No silent change; ask approved split or alternate route.",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T94",
+    "trace": "FR-052",
+    "scenario": "Benchmark absent",
+    "preconditions": "Isolated test channel, approved test fixture or explicitly authorized real benchmark; no public publish. Capture configuration, version and logs.",
+    "steps": "Remove benchmark from otherwise licensed provider.",
+    "expected": "Mark quality unknown; no quality-based approval.",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T95",
+    "trace": "FR-052/060",
+    "scenario": "Benchmark calibration",
+    "preconditions": "Isolated test channel, approved test fixture or explicitly authorized real benchmark; no public publish. Capture configuration, version and logs.",
+    "steps": "Evaluate original reference set and blind reviewer ratings; deliberately inject identity drift.",
+    "expected": "Drift detected or marked review required; calibration and evidence recorded.",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T96",
+    "trace": "FR-053",
+    "scenario": "Free passes quality",
+    "preconditions": "Isolated test channel, approved test fixture or explicitly authorized real benchmark; no public publish. Capture configuration, version and logs.",
+    "steps": "Provide local and premium validated candidate; both meet profile floor.",
+    "expected": "Hybrid/adaptive selects eligible zero-cost local; log rationale.",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T97",
+    "trace": "FR-053/056",
+    "scenario": "Free fails quality",
+    "preconditions": "Isolated test channel, approved test fixture or explicitly authorized real benchmark; no public publish. Capture configuration, version and logs.",
+    "steps": "Local attempt fails; paid candidate can satisfy floor but no paid consent.",
+    "expected": "Pause and request bounded approval; no automatic spend.",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T98",
+    "trace": "FR-053",
+    "scenario": "Continuity pin",
+    "preconditions": "Isolated test channel, approved test fixture or explicitly authorized real benchmark; no public publish. Capture configuration, version and logs.",
+    "steps": "Pin character sequence model A; model B cheaper; ask to generate next shot.",
+    "expected": "Do not switch automatically; if A fails, review and re-approve impacted boundaries.",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T99",
+    "trace": "FR-054",
+    "scenario": "Unknown quote",
+    "preconditions": "Isolated test channel, approved test fixture or explicitly authorized real benchmark; no public publish. Capture configuration, version and logs.",
+    "steps": "Submit cost null, expired quote, unsupported currency or unbounded retry.",
+    "expected": "No reservation or dispatch; revised verifiable maximum required.",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T100",
+    "trace": "FR-054/056",
+    "scenario": "Quote binding",
+    "preconditions": "Isolated test channel, approved test fixture or explicitly authorized real benchmark; no public publish. Capture configuration, version and logs.",
+    "steps": "Approve 100 units, change request hash or tariff or price before dispatch.",
+    "expected": "Reject old approval and request fresh quote.",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T101",
+    "trace": "FR-055/NFR-013",
+    "scenario": "Atomic run cap",
+    "preconditions": "Isolated test channel, approved test fixture or explicitly authorized real benchmark; no public publish. Capture configuration, version and logs.",
+    "steps": "With simulated remaining 100 units submit concurrent 60-unit jobs in same cap scope.",
+    "expected": "Exactly one reservation; other rejected, no overspend.",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T102",
+    "trace": "FR-055",
+    "scenario": "Bucket caps",
+    "preconditions": "Isolated test channel, approved test fixture or explicitly authorized real benchmark; no public publish. Capture configuration, version and logs.",
+    "steps": "Run crosses local midnight then month; use day/month/project/run caps.",
+    "expected": "Correct configured timezone buckets and aggregate checks; record UTC.",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T103",
+    "trace": "FR-055/057",
+    "scenario": "Idempotency",
+    "preconditions": "Isolated test channel, approved test fixture or explicitly authorized real benchmark; no public publish. Capture configuration, version and logs.",
+    "steps": "Replay identical submission; then reuse key with changed request/quote.",
+    "expected": "One reservation/job, changed request conflict.",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T104",
+    "trace": "FR-057",
+    "scenario": "Ambiguous submit",
+    "preconditions": "Isolated test channel, approved test fixture or explicitly authorized real benchmark; no public publish. Capture configuration, version and logs.",
+    "steps": "Simulate timeout after possible charge then restart.",
+    "expected": "Reservation retained, reconcile external job, no blind retry.",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T105",
+    "trace": "FR-057",
+    "scenario": "Settlement",
+    "preconditions": "Isolated test channel, approved test fixture or explicitly authorized real benchmark; no public publish. Capture configuration, version and logs.",
+    "steps": "Reserve 100, confirm 65 actual; replay settlement; then try conflicting value.",
+    "expected": "65 accounted once, 35 released, conflict audited.",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T106",
+    "trace": "FR-057/NFR-013",
+    "scenario": "Overrun",
+    "preconditions": "Isolated test channel, approved test fixture or explicitly authorized real benchmark; no public publish. Capture configuration, version and logs.",
+    "steps": "Reserve 100, provider reports actual 110.",
+    "expected": "Actual 110 recorded; paid freeze/incident, notify owner.",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T107",
+    "trace": "FR-058",
+    "scenario": "Offline mode",
+    "preconditions": "Isolated test channel, approved test fixture or explicitly authorized real benchmark; no public publish. Capture configuration, version and logs.",
+    "steps": "Disconnect network; request local render then external research.",
+    "expected": "Local render may proceed; research blocked or uses approved saved sources with date.",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T108",
+    "trace": "FR-059",
+    "scenario": "Paid adapter auth",
+    "preconditions": "Isolated test channel, approved test fixture or explicitly authorized real benchmark; no public publish. Capture configuration, version and logs.",
+    "steps": "Use valid consumer login but no approved API credential or bounded quote.",
+    "expected": "No dispatch; request supported authorized API only.",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T109",
+    "trace": "FR-060",
+    "scenario": "Media QA",
+    "preconditions": "Isolated test channel, approved test fixture or explicitly authorized real benchmark; no public publish. Capture configuration, version and logs.",
+    "steps": "Generate actual sample; inject wrong speaker, inconsistent face and missing captions.",
+    "expected": "Independent check identifies defects or escalates review; no publish.",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T110",
+    "trace": "FR-061",
+    "scenario": "Cache invalidation",
+    "preconditions": "Isolated test channel, approved test fixture or explicitly authorized real benchmark; no public publish. Capture configuration, version and logs.",
+    "steps": "Change character reference or license, request cached dependent clip; query from wrong channel.",
+    "expected": "Correct dependent misses; unrelated assets retained; cross-scope rejected.",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T111",
+    "trace": "FR-062",
+    "scenario": "Recovery",
+    "preconditions": "Isolated test channel, approved test fixture or explicitly authorized real benchmark; no public publish. Capture configuration, version and logs.",
+    "steps": "Crash after durable job intent but before response; restart queue.",
+    "expected": "Reconcile once, restore checkpoint; keep reservations; no duplicate charge.",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T112",
+    "trace": "FR-063",
+    "scenario": "Dashboard cost provenance",
+    "preconditions": "Isolated test channel, approved test fixture or explicitly authorized real benchmark; no public publish. Capture configuration, version and logs.",
+    "steps": "Create synthetic and actual costs, uncertain reservation and failed render.",
+    "expected": "Distinct measured/synthetic, actual/reserved/unknown and per-scene states; no false revenue.",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T113",
+    "trace": "FR-064/NFR-016",
+    "scenario": "Pilot real demo",
+    "preconditions": "Isolated test channel, approved test fixture or explicitly authorized real benchmark; no public publish. Capture configuration, version and logs.",
+    "steps": "Approve exact 60–120s profile, use original research/demo/narration/media, render and inspect actual export.",
+    "expected": "Playable approved runtime; transcript, rights, evidence and actual QA; preview only, no public.",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T114",
+    "trace": "FR-064/NFR-016",
+    "scenario": "Pilot skip failure",
+    "preconditions": "Isolated test channel, approved test fixture or explicitly authorized real benchmark; no public publish. Capture configuration, version and logs.",
+    "steps": "Disable live TTS or renderer; attempt success label or public publish.",
+    "expected": "BLOCKED/fixture-only; no fake completion and public release unavailable.",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T115",
+    "trace": "FR-065",
+    "scenario": "Parallel task conflict",
+    "preconditions": "Isolated test channel, approved test fixture or explicitly authorized real benchmark; no public publish. Capture configuration, version and logs.",
+    "steps": "Assign two tasks on same file or dependency not frozen; attempt merge.",
+    "expected": "Integrator resolves ownership, test contract and waits; no lost changes.",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T116",
+    "trace": "FR-066/NFR-014",
+    "scenario": "Provider upgrade",
+    "preconditions": "Isolated test channel, approved test fixture or explicitly authorized real benchmark; no public publish. Capture configuration, version and logs.",
+    "steps": "Replace model checkpoint with reviewed new version; replay benchmark and inspect old production.",
+    "expected": "New version separate, old approvals/provenance preserved; rollback if regressed.",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T117",
+    "trace": "FR-052/063",
+    "scenario": "Quality-cost measurement",
+    "preconditions": "Isolated test channel, approved test fixture or explicitly authorized real benchmark; no public publish. Capture configuration, version and logs.",
+    "steps": "Run same approved benchmark under one local and one owner-authorized paid configuration.",
+    "expected": "Report quality, wall time, retries, measured cost and limitations; no fabricated score.",
+    "status": "NOT_RUN_BASELINE"
+  },
+  {
+    "id": "T118",
+    "trace": "FR-064/065",
+    "scenario": "Timebox exit",
+    "preconditions": "Isolated test channel, approved test fixture or explicitly authorized real benchmark; no public publish. Capture configuration, version and logs.",
+    "steps": "At hour 48 with incomplete QA, verify milestone evidence and backlog.",
+    "expected": "Demo only if criteria pass; unresolved work BLOCKED, next owner/action recorded.",
+    "status": "NOT_RUN_BASELINE"
+  }
+]

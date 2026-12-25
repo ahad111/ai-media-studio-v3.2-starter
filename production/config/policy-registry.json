@@ -1,0 +1,20 @@
+{
+  "status": "UNVERIFIED_STARTER",
+  "active_rule_set": null,
+  "freshness_hours": 24,
+  "override_allowed": false,
+  "sources": [
+    {"id":"POL-01","url":"https://support.google.com/youtube/answer/1311392","check":"inauthentic and reused content"},
+    {"id":"POL-03","url":"https://support.google.com/youtube/answer/14328491","check":"AI disclosure"},
+    {"id":"POL-04","url":"https://support.google.com/youtube/answer/6162278","check":"advertiser suitability"},
+    {"id":"POL-05","url":"https://support.google.com/youtube/answer/72851","check":"YPP eligibility"},
+    {"id":"POL-06","url":"https://support.google.com/youtube/answer/3399767","check":"fake engagement"},
+    {"id":"POL-07","url":"https://support.google.com/youtube/answer/2797466","check":"copyright"},
+    {"id":"POL-08","url":"https://support.google.com/youtube/answer/9288567","check":"Community Guidelines"},
+    {"id":"POL-09","url":"https://developers.google.com/youtube/terms/developer-policies","check":"API policies"},
+    {"id":"POL-09B","url":"https://developers.google.com/youtube/terms/derived-metrics-policy","check":"derived metrics"}
+  ],
+  "policy_snapshot_retrieved_at": null,
+  "gate_result": "BLOCKED",
+  "note": "Reference URLs only; fresh retrieval and independent reviewer evidence required. No official policy checks were executed by this starter."
+}

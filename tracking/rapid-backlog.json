@@ -1,0 +1,122 @@
+[
+  {
+    "id": "R00",
+    "window": "D1 H1–2",
+    "owner": "A25 + Security/DevOps",
+    "task": "M00 baseline approval; local OS, Git/Python, GPU/disk, FFmpeg, license and provider access inventory; agree demo duration and $0 paid cap.",
+    "depends_on": "none",
+    "definition_of_done": "Scope/ADR, actual prerequisites or blockers; run existing tests",
+    "test_refs": "T87,T90,T91,T114,T118",
+    "status": "NOT_STARTED"
+  },
+  {
+    "id": "R01",
+    "window": "D1 H3–4",
+    "owner": "Backend + Frontend",
+    "task": "Freeze profile, revision, state, API and job contract; local dashboard shell; durable state and approval UX.",
+    "depends_on": "R00",
+    "definition_of_done": "Create/view project, reject stale approval, local-only",
+    "test_refs": "T03,T04,T51,T87",
+    "status": "NOT_STARTED"
+  },
+  {
+    "id": "R02",
+    "window": "D1 H5–6",
+    "owner": "AI engineer",
+    "task": "Map canonical roles into 12 pilot bundles; wire LangGraph or explicitly labeled fixture path; memory and checkpoint.",
+    "depends_on": "R01",
+    "definition_of_done": "Restart with same state and no duplicate task",
+    "test_refs": "T04,T76,T78,T111",
+    "status": "NOT_STARTED"
+  },
+  {
+    "id": "R03",
+    "window": "D1 H7–8",
+    "owner": "Integration + AI",
+    "task": "One authorized research source + user original angle; source/claim ledger; topic approval.",
+    "depends_on": "R01,R02",
+    "definition_of_done": "Source-backed topic or explicit BLOCKED; no made-up trend",
+    "test_refs": "T02,T05,T85",
+    "status": "NOT_STARTED"
+  },
+  {
+    "id": "R04",
+    "window": "D1 H9–10",
+    "owner": "AI + Frontend",
+    "task": "Versioned script, location/character bible first, storyboard, shot/dialogue and owner approval; skip cast only with reason.",
+    "depends_on": "R03",
+    "definition_of_done": "Exact approved timeline and references; no unsupported claim",
+    "test_refs": "T51–T66,T76",
+    "status": "NOT_STARTED"
+  },
+  {
+    "id": "R05",
+    "window": "D1 H11–12",
+    "owner": "QA + Lead",
+    "task": "Review contracts, run tests, integrate one preproduction path; handover actual gaps.",
+    "depends_on": "R01–R04",
+    "definition_of_done": "Preproduction gate with actual logs and approvals",
+    "test_refs": "T03,T52,T87,T115",
+    "status": "NOT_STARTED"
+  },
+  {
+    "id": "R06",
+    "window": "D2 H1–2",
+    "owner": "Integration + DevOps",
+    "task": "Install ONE reviewed local LLM/image/TTS option as available; preflight, route and budget broker, cap zero.",
+    "depends_on": "R05",
+    "definition_of_done": "Licensed actual sample or blocked; hardware log",
+    "test_refs": "T89–T101,T107,T108",
+    "status": "NOT_STARTED"
+  },
+  {
+    "id": "R07",
+    "window": "D2 H3–4",
+    "owner": "Integration + AI",
+    "task": "Generate original stills/authorized footage plus optional video clip; capture actual voice and media artifacts; scene-level replace.",
+    "depends_on": "R06",
+    "definition_of_done": "Versioned assets or blocked, no fake footage; no paid call",
+    "test_refs": "T67–T75,T83,T109,T110",
+    "status": "NOT_STARTED"
+  },
+  {
+    "id": "R08",
+    "window": "D2 H5–6",
+    "owner": "Integration + Backend",
+    "task": "Render via reviewed FFmpeg; actual narration/subtitles/video, exact duration and preview, safe aspect ratio.",
+    "depends_on": "R07",
+    "definition_of_done": "Playable 60–120s approved demo, ffprobe evidence",
+    "test_refs": "T84,T113",
+    "status": "NOT_STARTED"
+  },
+  {
+    "id": "R09",
+    "window": "D2 H7–8",
+    "owner": "QA + Security",
+    "task": "Independent quality, originality, rights, policy/disclosure evidence; scene revision and dependency rechecks.",
+    "depends_on": "R08",
+    "definition_of_done": "Preview gate. Unresolved compliance blocks publication",
+    "test_refs": "T109,T113,T114",
+    "status": "NOT_STARTED"
+  },
+  {
+    "id": "R10",
+    "window": "D2 H9–10",
+    "owner": "Frontend + Integration",
+    "task": "Thumbnail and metadata; optional verified private upload only with separate authorization, account and API prerequisites; otherwise disabled.",
+    "depends_on": "R09",
+    "definition_of_done": "Packaging preview; public upload disabled, optional private receipt",
+    "test_refs": "T01,T86,T114",
+    "status": "NOT_STARTED"
+  },
+  {
+    "id": "R11",
+    "window": "D2 H11–12",
+    "owner": "QA + Lead",
+    "task": "Run end-to-end actual demo and smoke/regression, capture command/log/hash, defects and honest status; owner review.",
+    "depends_on": "R00–R10",
+    "definition_of_done": "PASS only with real artifact and criteria; otherwise prototype BLOCKED",
+    "test_refs": "T113–T118",
+    "status": "NOT_STARTED"
+  }
+]

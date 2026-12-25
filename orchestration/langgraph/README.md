@@ -1,0 +1,5 @@
+# LangGraph integration spike (not installed or tested here)
+
+The local demo's SQLite state machine is the tested reference. The optional graph example is a design scaffold for the next spike. Resolve and install requirements-runtime.in in a separate environment after checking current LangGraph docs. Use a stable thread_id equal to run_id, a persistent checkpointer, and API-validated commands to resume. Test replay and graph retries across process restart, rejection/reapproval, concurrent decisions, and checkpoint/domain divergence. Do not copy production credentials into state. The current example uses the domain service and has no live provider or release node. In production, pass only the ID of an authenticated committed approval instead of arbitrary resume payload. See official docs: https://docs.langchain.com/oss/python/langgraph/persistence and https://docs.langchain.com/oss/python/langgraph/interrupts.
+
+V3.2 route/quote/consent/reserve/intent/poll/reconcile/QA nodes are design-only; require durable outbox + authenticated budget broker. No LLM-owned spend permission. Refer to §16.

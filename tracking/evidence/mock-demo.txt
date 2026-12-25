@@ -1,0 +1,265 @@
+{
+  "demo": true,
+  "automated_fixture_decision": true,
+  "run": {
+    "id": "2b8f490d-7e79-4920-b8bb-924ddff5dda5",
+    "local_date": "2000-01-01",
+    "state": "WAIT_REVIEW",
+    "version": 3,
+    "created_at": "2026-12-25T18:06:34.449837+00:00",
+    "approval": {
+      "actor": "AUTOMATED_TEST_FIXTURE",
+      "at": "2026-12-25T18:06:34.452161+00:00",
+      "decision_revision": 1,
+      "owner_angle": null,
+      "owner_input_recorded": false,
+      "production_profile": {
+        "preferred_clip_ms": 10000,
+        "provider_feasibility": "UNKNOWN",
+        "status": "LOCAL_DEMO_DECISION_UNVERIFIED",
+        "target_duration_ms": 43000
+      },
+      "proposal_hash": "04f287dad6d5520e85579b72d177cbd5ebb78630e773dc556c9f99bd1435802b",
+      "selected_subject": "How to compare AI testing agents fairly"
+    },
+    "artifacts": {
+      "payload": {
+        "character_bible": {
+          "characters": [],
+          "note": "Decide if characters/narrator required; no character reference generated.",
+          "status": "NOT_APPROVED"
+        },
+        "continuity_status": "NOT_VALIDATED",
+        "disclaimer": "MOCK FIXTURE — NOT RESEARCHED, NOT FOR PUBLICATION",
+        "location_bible": {
+          "locations": [
+            {
+              "id": "LOC-001",
+              "name": "Proposed logical educational setting",
+              "reference_assets": []
+            }
+          ],
+          "note": "Draft placeholder only; define and approve before generation.",
+          "status": "NOT_APPROVED"
+        },
+        "original_value_plan": {
+          "owner_angle": null,
+          "proposal": "Design a real comparison or original explanation.",
+          "status": "NEEDS_REVIEW"
+        },
+        "production_profile": {
+          "preferred_clip_ms": 10000,
+          "provider_feasibility": "UNKNOWN",
+          "status": "LOCAL_DEMO_DECISION_UNVERIFIED",
+          "target_duration_ms": 43000
+        },
+        "quality": {
+          "originality": "UNKNOWN",
+          "policy": "UNKNOWN",
+          "release_allowed": false,
+          "research": "NOT_EXECUTED",
+          "rights": "UNKNOWN"
+        },
+        "research_plan": {
+          "claims": [],
+          "next": "Collect verified sources and actual evidence before drafting factual claims.",
+          "question": "What can viewers learn about How to compare AI testing agents fairly?",
+          "sources": [],
+          "status": "NOT_EXECUTED"
+        },
+        "script_outline": [
+          "Opening question (placeholder)",
+          "Context (requires evidence)",
+          "Original analysis or demonstration (not executed)",
+          "Takeaway (not yet verified)"
+        ],
+        "storyboard": [
+          {
+            "asset_origin": "NOT_GENERATED",
+            "boundary_frame_status": "NOT_GENERATED",
+            "cast_tags": [],
+            "clip_id": "C0001",
+            "dialogue": [],
+            "disclosure_review": "UNKNOWN",
+            "duration_ms": 10000,
+            "end_ms": 10000,
+            "generation_allowed": false,
+            "global_style": "UNAPPROVED_PLACEHOLDER",
+            "location_id": "LOC-001",
+            "scene_id": "S01",
+            "shots": [
+              {
+                "action": "Placeholder",
+                "camera": "TBD after approved shot plan",
+                "duration_ms": 10000,
+                "lighting": "TBD"
+              }
+            ],
+            "start_ms": 0,
+            "theme_vibe": "Pending editorial direction"
+          },
+          {
+            "asset_origin": "NOT_GENERATED",
+            "boundary_frame_status": "NOT_GENERATED",
+            "cast_tags": [],
+            "clip_id": "C0002",
+            "dialogue": [],
+            "disclosure_review": "UNKNOWN",
+            "duration_ms": 10000,
+            "end_ms": 20000,
+            "generation_allowed": false,
+            "global_style": "UNAPPROVED_PLACEHOLDER",
+            "location_id": "LOC-001",
+            "scene_id": "S01",
+            "shots": [
+              {
+                "action": "Placeholder",
+                "camera": "TBD after approved shot plan",
+                "duration_ms": 10000,
+                "lighting": "TBD"
+              }
+            ],
+            "start_ms": 10000,
+            "theme_vibe": "Pending editorial direction"
+          },
+          {
+            "asset_origin": "NOT_GENERATED",
+            "boundary_frame_status": "NOT_GENERATED",
+            "cast_tags": [],
+            "clip_id": "C0003",
+            "dialogue": [],
+            "disclosure_review": "UNKNOWN",
+            "duration_ms": 10000,
+            "end_ms": 30000,
+            "generation_allowed": false,
+            "global_style": "UNAPPROVED_PLACEHOLDER",
+            "location_id": "LOC-001",
+            "scene_id": "S01",
+            "shots": [
+              {
+                "action": "Placeholder",
+                "camera": "TBD after approved shot plan",
+                "duration_ms": 10000,
+                "lighting": "TBD"
+              }
+            ],
+            "start_ms": 20000,
+            "theme_vibe": "Pending editorial direction"
+          },
+          {
+            "asset_origin": "NOT_GENERATED",
+            "boundary_frame_status": "NOT_GENERATED",
+            "cast_tags": [],
+            "clip_id": "C0004",
+            "dialogue": [],
+            "disclosure_review": "UNKNOWN",
+            "duration_ms": 10000,
+            "end_ms": 40000,
+            "generation_allowed": false,
+            "global_style": "UNAPPROVED_PLACEHOLDER",
+            "location_id": "LOC-001",
+            "scene_id": "S01",
+            "shots": [
+              {
+                "action": "Placeholder",
+                "camera": "TBD after approved shot plan",
+                "duration_ms": 10000,
+                "lighting": "TBD"
+              }
+            ],
+            "start_ms": 30000,
+            "theme_vibe": "Pending editorial direction"
+          },
+          {
+            "asset_origin": "NOT_GENERATED",
+            "boundary_frame_status": "NOT_GENERATED",
+            "cast_tags": [],
+            "clip_id": "C0005",
+            "dialogue": [],
+            "disclosure_review": "UNKNOWN",
+            "duration_ms": 3000,
+            "end_ms": 43000,
+            "generation_allowed": false,
+            "global_style": "UNAPPROVED_PLACEHOLDER",
+            "location_id": "LOC-001",
+            "scene_id": "S01",
+            "shots": [
+              {
+                "action": "Placeholder",
+                "camera": "TBD after approved shot plan",
+                "duration_ms": 3000,
+                "lighting": "TBD"
+              }
+            ],
+            "start_ms": 40000,
+            "theme_vibe": "Pending editorial direction"
+          }
+        ],
+        "subject": "How to compare AI testing agents fairly"
+      },
+      "sha256": "67f14fc6b84ea5604546a4ccc6cd2e4ef98c62ee072f721aa7d62fe6c3bec32b"
+    },
+    "batch_number": 1,
+    "disclaimer": "MOCK FIXTURE — NOT RESEARCHED, NOT FOR PUBLICATION",
+    "duration_question": "How long should the finished video be (seconds or minutes), and what clip length do you prefer?",
+    "mode": "MOCK",
+    "proposal_hash": "04f287dad6d5520e85579b72d177cbd5ebb78630e773dc556c9f99bd1435802b",
+    "proposals": [
+      {
+        "fixture": true,
+        "id": "b1-t1",
+        "rpm": null,
+        "score": null,
+        "source_status": "NOT_RESEARCHED",
+        "title": "How to compare AI testing agents fairly"
+      },
+      {
+        "fixture": true,
+        "id": "b1-t2",
+        "rpm": null,
+        "score": null,
+        "source_status": "NOT_RESEARCHED",
+        "title": "Understanding API test reliability"
+      },
+      {
+        "fixture": true,
+        "id": "b1-t3",
+        "rpm": null,
+        "score": null,
+        "source_status": "NOT_RESEARCHED",
+        "title": "What makes a software automation framework maintainable?"
+      },
+      {
+        "fixture": true,
+        "id": "b1-t4",
+        "rpm": null,
+        "score": null,
+        "source_status": "NOT_RESEARCHED",
+        "title": "Designing an experiment to evaluate AI coding assistants"
+      },
+      {
+        "fixture": true,
+        "id": "b1-t5",
+        "rpm": null,
+        "score": null,
+        "source_status": "NOT_RESEARCHED",
+        "title": "How cloud services support business software"
+      }
+    ],
+    "release_allowed": false
+  },
+  "release": {
+    "run_id": "2b8f490d-7e79-4920-b8bb-924ddff5dda5",
+    "allowed": false,
+    "status": "BLOCKED",
+    "reasons": [
+      "MOCK_ONLY",
+      "NO_INDEPENDENT_POLICY_CHECK",
+      "NO_RIGHTS_EVIDENCE",
+      "NO_RENDERED_VIDEO",
+      "NO_CONTINUITY_EVIDENCE",
+      "NO_AUTHENTICATED_RELEASE_APPROVAL",
+      "NO_YOUTUBE_INTEGRATION"
+    ]
+  }
+}

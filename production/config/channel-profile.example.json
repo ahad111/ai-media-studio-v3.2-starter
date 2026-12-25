@@ -1,0 +1,17 @@
+{
+  "name": "Example technology channel",
+  "channel_id": null,
+  "language": "en",
+  "timezone": "Asia/Riyadh",
+  "audience": "Technology professionals and general learners",
+  "daily_topic_count": 5,
+  "default_video_minutes": [8, 12],
+  "approval_mode": 2,
+  "budget_usd_cents_month": 30000,
+  "budget_usd_cents_day": 1000,
+  "budget_usd_cents_video": 1000,
+  "paid_api_enabled": false,
+  "public_release_enabled": false,
+  "topic_sources": [],
+  "manual_studio_health": "UNKNOWN"
+}

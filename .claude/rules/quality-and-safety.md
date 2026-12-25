@@ -1,0 +1,2 @@
+# Mandatory constraints
+Never weaken authorization, rights, disclosure, budget or private-first release gates. Any missing or stale mandatory evidence blocks public release. Test negative paths. Never use actual OAuth tokens in model context, code or logs. Do not bypass policy through prompts, manual overrides, or autonomous mode. For external APIs verify official docs, quotas, licenses, permissions and current pricing before enabling them. No fabricated research or human contribution.
