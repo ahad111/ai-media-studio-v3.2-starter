@@ -62,7 +62,13 @@
     "M09: Budget test coverage (21 tests: cap enforcement, paid approval, idempotency, reconciliation)",
     "M09: Integration tests (9 cross-module: continuity→export, timeline→SEO, analytics, learning, originality)",
     "M09: Performance tests (7 tests: job scheduler scale, GPU serialization, concurrent budget, 50-scene cascade)",
-    "M09: API continuity/regen/timeline endpoints (7 new routes, total 37 API routes)"
+    "M09: API continuity/regen/timeline endpoints (7 new routes, total 37 API routes)",
+    "M04: Narration sync module (TTS timing alignment, voice mapping, segment tracking)",
+    "M05.1: Production orchestrator (8-stage pipeline: topic→upload, lifecycle management)",
+    "M01: Channel manager (multi-channel config, voice/style bindings, enable/disable)",
+    "M01: Audit log (immutable hash-chained entries, tamper detection)",
+    "M01: Notification service (approval/completion/failure/blocker alerts)",
+    "M09: PRD acceptance tests (24 tests mapped to FR-023/024/025/031/033/043/047/054/055/058/060/063/065, T87/T92/T99/T109/T113)"
   ],
   "delivered_milestones": [],
   "pending": [
@@ -96,11 +102,11 @@
   "test_results": {
     "date": "2026-12-26",
     "command": "python -m unittest discover -s tests -v",
-    "total": 921,
-    "passed": 916,
+    "total": 1004,
+    "passed": 999,
     "skipped": 5,
     "failed": 0,
     "skip_reason": "4 edge-tts network tests (TEST_NETWORK=1), 1 FLUX GPU test (TEST_GPU=1)",
-    "new_this_session": "199 new tests (722→921): continuity engine, selective regen, export pipeline, claims, hardware, budget, M09 integration, performance, API expansion"
+    "new_this_session": "282 new tests (722→1004): continuity engine, selective regen, export pipeline, claims, hardware, budget, M09 integration, performance, narration sync, orchestrator, channel mgr, audit log, notifications, PRD acceptance"
   }
 }

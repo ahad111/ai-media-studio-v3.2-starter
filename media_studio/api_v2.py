@@ -19,6 +19,11 @@ from media_studio.approvals import ApprovalStore, ApprovalTarget
 from media_studio.continuity_engine import ClipState, run_continuity_check
 from media_studio.selective_regen import RegenerationTracker, SceneAsset
 from media_studio.export_pipeline import ExportManifest, build_timeline, timeline_to_json
+from media_studio.orchestrator import ProductionOrchestrator, PipelineStage
+from media_studio.narration_sync import build_narration_plan
+from media_studio.notifications import NotificationService, NotificationType, NotificationPriority
+from media_studio.audit_log import AuditLog
+from media_studio.channel_manager import ChannelConfig, ChannelManager
 from media_studio.auth import AuthStore, Identity, Permission, Role
 from media_studio.editorial import score_topic
 from media_studio.job_scheduler import Job, JobScheduler
@@ -392,6 +397,10 @@ _topic_engine = None
 _approval_store = ApprovalStore()
 _job_scheduler = JobScheduler()
 _policy_registry = create_default_registry()
+_orchestrator = ProductionOrchestrator()
+_notification_svc = NotificationService()
+_audit_log = AuditLog()
+_channel_mgr = ChannelManager()
 
 
 def _get_topic_engine():
@@ -606,6 +615,159 @@ def regen_summary(auth: Auth):
 def build_timeline_endpoint(req: TimelineRequest, auth: Auth):
     entries = build_timeline(req.clips)
     return {"entries": timeline_to_json(entries), "total_duration_s": entries[-1].end_s if entries else 0}
+
+
+# --- Orchestrator ---
+
+class PipelineRunRequest(BaseModel):
+    channel_id: str
+    topic: str = ""
+
+class StageActionRequest(BaseModel):
+    stage: str
+    detail: str = ""
+
+@app.post("/api/v2/pipeline/create")
+def create_pipeline_run(body: PipelineRunRequest, auth: Auth):
+    import uuid
+    run_id = f"run-{uuid.uuid4().hex[:8]}"
+    run = _orchestrator.create_run(run_id, body.topic, body.channel_id)
+    _audit_log.append(auth.user_id, "create_pipeline", "run", run.run_id)
+    return {"run_id": run.run_id, "stages": {s.value: "PENDING" for s in PipelineStage}}
+
+@app.post("/api/v2/pipeline/{run_id}/start")
+def start_pipeline_stage(run_id: str, body: StageActionRequest, auth: Auth):
+    _orchestrator.start_stage(run_id, body.stage)
+    _audit_log.append(auth.user_id, "start_stage", "stage", f"{run_id}/{body.stage}")
+    return {"run_id": run_id, "stage": body.stage, "status": "RUNNING"}
+
+@app.post("/api/v2/pipeline/{run_id}/complete")
+def complete_pipeline_stage(run_id: str, body: StageActionRequest, auth: Auth):
+    _orchestrator.complete_stage(run_id, body.stage)
+    _notification_svc.send(NotificationType.STAGE_COMPLETED.value,
+                           f"{body.stage} complete", run_id=run_id)
+    return {"run_id": run_id, "stage": body.stage, "status": "COMPLETED"}
+
+@app.get("/api/v2/pipeline/{run_id}/progress")
+def pipeline_progress(run_id: str, auth: Auth):
+    return _orchestrator.progress(run_id)
+
+@app.get("/api/v2/pipeline/runs")
+def list_pipeline_runs(auth: Auth):
+    return {"runs": _orchestrator.list_runs()}
+
+
+# --- Notifications ---
+
+class NotificationRequest(BaseModel):
+    type: str
+    title: str
+    message: str = ""
+    priority: str = NotificationPriority.NORMAL.value
+    run_id: str = ""
+
+@app.post("/api/v2/notifications/send")
+def send_notification(body: NotificationRequest, auth: Auth):
+    n = _notification_svc.send(body.type, body.title, body.message,
+                               body.priority, body.run_id)
+    return {"id": n.id, "type": n.type}
+
+@app.get("/api/v2/notifications/unread")
+def unread_notifications(auth: Auth):
+    return {"notifications": [{"id": n.id, "type": n.type, "title": n.title,
+                               "priority": n.priority} for n in _notification_svc.unread()]}
+
+@app.post("/api/v2/notifications/{notif_id}/read")
+def mark_notification_read(notif_id: str, auth: Auth):
+    _notification_svc.mark_read(notif_id)
+    return {"id": notif_id, "read": True}
+
+@app.get("/api/v2/notifications/summary")
+def notification_summary(auth: Auth):
+    return _notification_svc.summary()
+
+
+# --- Audit Log ---
+
+class AuditEntryRequest(BaseModel):
+    action: str
+    resource_type: str
+    resource_id: str
+    detail: str = ""
+
+@app.post("/api/v2/audit/log")
+def append_audit(body: AuditEntryRequest, auth: Auth):
+    entry = _audit_log.append(auth.user_id, body.action, body.resource_type,
+                              body.resource_id, body.detail)
+    return {"id": entry.entry_id, "content_hash": entry.content_hash}
+
+@app.get("/api/v2/audit/entries")
+def list_audit_entries(auth: Auth, resource_type: str = "", resource_id: str = ""):
+    if resource_id:
+        entries = _audit_log.entries_for(resource_id)
+    elif resource_type:
+        entries = [e for e in _audit_log._entries if e.resource_type == resource_type]
+    else:
+        entries = _audit_log._entries
+    return {"entries": [{"id": e.entry_id, "actor": e.actor, "action": e.action,
+                         "resource_type": e.resource_type, "resource_id": e.resource_id}
+                        for e in entries[-50:]]}
+
+@app.get("/api/v2/audit/verify")
+def verify_audit_chain(auth: Auth):
+    return {"chain_valid": _audit_log.verify_chain(), "count": len(_audit_log._entries)}
+
+
+# --- Channel Manager ---
+
+class ChannelCreateRequest(BaseModel):
+    channel_id: str
+    name: str
+    voice_id: str = ""
+    style_guide: str = ""
+    cadence_per_week: int = 0
+
+@app.post("/api/v2/channels/register")
+def register_channel(body: ChannelCreateRequest, auth: Auth):
+    config = ChannelConfig(channel_id=body.channel_id, name=body.name,
+                           voice_id=body.voice_id, style_guide=body.style_guide,
+                           cadence_per_week=body.cadence_per_week)
+    _channel_mgr.register(config)
+    _audit_log.append(auth.user_id, "register_channel", "channel", body.channel_id)
+    return {"channel_id": body.channel_id, "status": "registered"}
+
+@app.get("/api/v2/channels")
+def list_channels(auth: Auth):
+    return {"channels": [{"id": c.channel_id, "name": c.name, "enabled": c.enabled}
+                         for c in _channel_mgr.list_active()]}
+
+@app.get("/api/v2/channels/{channel_id}")
+def get_channel(channel_id: str, auth: Auth):
+    config = _channel_mgr.get(channel_id)
+    if not config:
+        raise HTTPException(404, "Channel not found")
+    return {"channel_id": config.channel_id, "name": config.name,
+            "voice_id": config.voice_id, "cadence_per_week": config.cadence_per_week,
+            "enabled": config.enabled}
+
+@app.post("/api/v2/channels/{channel_id}/disable")
+def disable_channel(channel_id: str, auth: Auth):
+    _channel_mgr.disable(channel_id)
+    return {"channel_id": channel_id, "enabled": False}
+
+
+# --- Narration ---
+
+class NarrationRequest(BaseModel):
+    run_id: str
+    clips: list[dict]
+    voice_map: dict[str, str] = {}
+
+@app.post("/api/v2/narration/plan")
+def create_narration_plan(body: NarrationRequest, auth: Auth):
+    plan = build_narration_plan(body.run_id, body.clips, body.voice_map)
+    return {"run_id": plan.run_id, "segments": len(plan.segments),
+            "all_generated": plan.all_generated}
 
 
 @app.exception_handler(PermissionError)

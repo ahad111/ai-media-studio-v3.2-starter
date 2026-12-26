@@ -6,8 +6,8 @@
 - Milestone: M01–M09 multi-milestone build (continuation)
 - Work packet: Full platform code build — IN PROGRESS
 - Branch: main
-- Commit: 4a6a13b (Performance tests + alembic PostgreSQL support)
-- Previous session commit: b940274 (Dashboard upgrade + continuity engine + docker-compose)
+- Commit: c3840fd (1004 tests — notifications, audit log, channel mgr, PRD acceptance)
+- Previous session commit: 4a6a13b (Performance tests + alembic PostgreSQL support)
 
 ## Current state
 

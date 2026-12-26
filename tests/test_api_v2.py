@@ -418,5 +418,127 @@ class TestTimelineApi(TestApiV2):
         self.assertEqual(len(data["entries"]), 2)
 
 
+class TestPipelineApi(TestApiV2):
+    def test_create_and_progress(self):
+        token = self._login()
+        h = self._auth_header(token)
+        resp = self.client.post("/api/v2/pipeline/create",
+                                json={"channel_id": "ch-1", "topic": "Stallion"}, headers=h)
+        self.assertEqual(resp.status_code, 200)
+        run_id = resp.json()["run_id"]
+        resp = self.client.post(f"/api/v2/pipeline/{run_id}/start",
+                                json={"stage": "TOPIC"}, headers=h)
+        self.assertEqual(resp.status_code, 200)
+        resp = self.client.post(f"/api/v2/pipeline/{run_id}/complete",
+                                json={"stage": "TOPIC"}, headers=h)
+        self.assertEqual(resp.status_code, 200)
+        resp = self.client.get(f"/api/v2/pipeline/{run_id}/progress", headers=h)
+        self.assertEqual(resp.status_code, 200)
+        self.assertGreater(resp.json()["pct"], 0)
+
+    def test_list_pipeline_runs(self):
+        token = self._login()
+        h = self._auth_header(token)
+        self.client.post("/api/v2/pipeline/create",
+                         json={"channel_id": "ch-1"}, headers=h)
+        resp = self.client.get("/api/v2/pipeline/runs", headers=h)
+        self.assertEqual(resp.status_code, 200)
+        self.assertGreaterEqual(len(resp.json()["runs"]), 1)
+
+
+class TestNotificationsApi(TestApiV2):
+    def test_send_and_unread(self):
+        token = self._login()
+        h = self._auth_header(token)
+        resp = self.client.post("/api/v2/notifications/send", json={
+            "type": "APPROVAL_NEEDED", "title": "Approve topic"
+        }, headers=h)
+        self.assertEqual(resp.status_code, 200)
+        resp = self.client.get("/api/v2/notifications/unread", headers=h)
+        self.assertGreaterEqual(len(resp.json()["notifications"]), 1)
+
+    def test_mark_read(self):
+        token = self._login()
+        h = self._auth_header(token)
+        resp = self.client.post("/api/v2/notifications/send", json={
+            "type": "STAGE_COMPLETED", "title": "Done"
+        }, headers=h)
+        nid = resp.json()["id"]
+        resp = self.client.post(f"/api/v2/notifications/{nid}/read", headers=h)
+        self.assertEqual(resp.status_code, 200)
+
+    def test_summary(self):
+        token = self._login()
+        resp = self.client.get("/api/v2/notifications/summary",
+                               headers=self._auth_header(token))
+        self.assertEqual(resp.status_code, 200)
+        self.assertIn("total", resp.json())
+
+
+class TestAuditApi(TestApiV2):
+    def test_log_and_list(self):
+        token = self._login()
+        h = self._auth_header(token)
+        resp = self.client.post("/api/v2/audit/log", json={
+            "action": "test_action", "resource_type": "test", "resource_id": "r1"
+        }, headers=h)
+        self.assertEqual(resp.status_code, 200)
+        resp = self.client.get("/api/v2/audit/entries?resource_id=r1", headers=h)
+        self.assertGreaterEqual(len(resp.json()["entries"]), 1)
+
+    def test_verify_chain(self):
+        token = self._login()
+        resp = self.client.get("/api/v2/audit/verify",
+                               headers=self._auth_header(token))
+        self.assertEqual(resp.status_code, 200)
+        self.assertTrue(resp.json()["chain_valid"])
+
+
+class TestChannelsApi(TestApiV2):
+    def test_register_and_list(self):
+        token = self._login()
+        h = self._auth_header(token)
+        resp = self.client.post("/api/v2/channels/register", json={
+            "channel_id": "ch-stallion", "name": "Stallion Channel"
+        }, headers=h)
+        self.assertEqual(resp.status_code, 200)
+        resp = self.client.get("/api/v2/channels", headers=h)
+        ids = [c["id"] for c in resp.json()["channels"]]
+        self.assertIn("ch-stallion", ids)
+
+    def test_get_channel(self):
+        token = self._login()
+        h = self._auth_header(token)
+        self.client.post("/api/v2/channels/register", json={
+            "channel_id": "ch-t", "name": "T"
+        }, headers=h)
+        resp = self.client.get("/api/v2/channels/ch-t", headers=h)
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual(resp.json()["name"], "T")
+
+    def test_disable(self):
+        token = self._login()
+        h = self._auth_header(token)
+        self.client.post("/api/v2/channels/register", json={
+            "channel_id": "ch-d", "name": "D"
+        }, headers=h)
+        resp = self.client.post("/api/v2/channels/ch-d/disable", headers=h)
+        self.assertEqual(resp.json()["enabled"], False)
+
+
+class TestNarrationApi(TestApiV2):
+    def test_plan(self):
+        token = self._login()
+        resp = self.client.post("/api/v2/narration/plan", json={
+            "run_id": "r1",
+            "clips": [{"clip_id": "c1", "dialogue_lines": [
+                {"speaker_tag": "@narrator", "text": "Hello", "start_ms": 0, "end_ms": 2000}
+            ]}],
+            "voice_map": {"@narrator": "en-US-GuyNeural"},
+        }, headers=self._auth_header(token))
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual(resp.json()["segments"], 1)
+
+
 if __name__ == "__main__":
     unittest.main()
