@@ -289,5 +289,105 @@ class TestNoFabrication(unittest.TestCase):
         self.assertIn("fabricated", rule.description.lower())
 
 
+class TestAuditSecurity(unittest.TestCase):
+    """Audit log tamper resistance."""
+
+    def test_chain_detects_tamper(self):
+        from media_studio.audit_log import AuditLog
+        log = AuditLog()
+        log.append("owner", "create", "run", "r1")
+        log.append("owner", "approve", "run", "r1")
+        self.assertTrue(log.verify_chain())
+        # Tamper with an entry
+        log._entries[0] = log._entries[0].__class__(
+            entry_id=log._entries[0].entry_id,
+            timestamp=log._entries[0].timestamp,
+            actor="hacker",
+            action=log._entries[0].action,
+            resource_type=log._entries[0].resource_type,
+            resource_id=log._entries[0].resource_id,
+            prev_hash=log._entries[0].prev_hash,
+        )
+        self.assertFalse(log.verify_chain())
+
+    def test_audit_append_only(self):
+        from media_studio.audit_log import AuditLog
+        log = AuditLog()
+        log.append("owner", "create", "run", "r1")
+        initial_count = len(log._entries)
+        log.append("owner", "update", "run", "r1")
+        self.assertEqual(len(log._entries), initial_count + 1)
+
+
+class TestNotificationSecurity(unittest.TestCase):
+    """Notification service boundary checks."""
+
+    def test_mark_nonexistent_raises(self):
+        from media_studio.notifications import NotificationService
+        svc = NotificationService()
+        with self.assertRaises(KeyError):
+            svc.mark_read("NOTIF-FAKE")
+
+    def test_notification_isolation_by_run(self):
+        from media_studio.notifications import NotificationService, NotificationType
+        svc = NotificationService()
+        svc.send(NotificationType.STAGE_COMPLETED.value, "A", run_id="r1")
+        svc.send(NotificationType.STAGE_COMPLETED.value, "B", run_id="r2")
+        self.assertEqual(len(svc.for_run("r1")), 1)
+        self.assertEqual(len(svc.for_run("r2")), 1)
+
+
+class TestPipelineApiSecurity(unittest.TestCase):
+    """Pipeline API requires auth."""
+
+    def setUp(self):
+        from fastapi.testclient import TestClient
+        from media_studio.api_v2 import app
+        self.client = TestClient(app)
+
+    def test_pipeline_no_auth(self):
+        resp = self.client.post("/api/v2/pipeline/create",
+                                json={"channel_id": "ch-1"})
+        self.assertEqual(resp.status_code, 401)
+
+    def test_notifications_no_auth(self):
+        resp = self.client.get("/api/v2/notifications/unread")
+        self.assertEqual(resp.status_code, 401)
+
+    def test_audit_no_auth(self):
+        resp = self.client.get("/api/v2/audit/verify")
+        self.assertEqual(resp.status_code, 401)
+
+    def test_channels_no_auth(self):
+        resp = self.client.get("/api/v2/channels")
+        self.assertEqual(resp.status_code, 401)
+
+    def test_config_no_auth(self):
+        resp = self.client.get("/api/v2/config")
+        self.assertEqual(resp.status_code, 401)
+
+
+class TestConfigSecurity(unittest.TestCase):
+    """Configuration security constraints."""
+
+    def test_free_only_blocks_youtube(self):
+        from media_studio.config import AppConfig, ProviderConfig
+        cfg = AppConfig(providers=ProviderConfig(youtube_enabled=True))
+        errors = cfg.validate()
+        self.assertTrue(any("YouTube" in e for e in errors))
+
+    def test_config_frozen(self):
+        from media_studio.config import AppConfig
+        cfg = AppConfig()
+        with self.assertRaises(AttributeError):
+            cfg.host = "0.0.0.0"
+
+    def test_budget_config_frozen(self):
+        from media_studio.config import BudgetConfig
+        cfg = BudgetConfig()
+        with self.assertRaises(AttributeError):
+            cfg.mode = "PAID"
+
+
 if __name__ == "__main__":
     unittest.main()
