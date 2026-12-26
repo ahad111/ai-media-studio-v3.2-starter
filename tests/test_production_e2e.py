@@ -315,5 +315,96 @@ class TestFreeOnlyBudget(unittest.TestCase):
         self.assertEqual(analytics.total_cost_micro_usd("r1"), 0)
 
 
+class TestExtendedPipelineE2E(unittest.TestCase):
+    """Extended E2E covering new modules: orchestrator, audit, notifications, thumbnails."""
+
+    def test_stallion_orchestrated_pipeline(self):
+        from media_studio.orchestrator import ProductionOrchestrator
+        from media_studio.audit_log import AuditLog
+        from media_studio.notifications import NotificationService, NotificationType
+        from media_studio.channel_manager import ChannelConfig, ChannelManager
+        from media_studio.continuity_engine import ClipState, run_continuity_check
+        from media_studio.narration_sync import build_narration_plan
+        from media_studio.selective_regen import RegenerationTracker
+        from media_studio.export_pipeline import ExportManifest, ExportArtifact, build_timeline
+        from media_studio.thumbnail import generate_thumbnail_concepts
+        from media_studio.release_gate import run_release_gate
+        import tempfile
+        from pathlib import Path
+
+        tmpdir = Path(tempfile.mkdtemp())
+        orch = ProductionOrchestrator()
+        audit = AuditLog()
+        notif = NotificationService()
+        ch_mgr = ChannelManager()
+
+        ch_mgr.register(ChannelConfig("ch-stallion", "Stallion", voice_id="en-US-GuyNeural"))
+        run = orch.create_run("e2e-stallion", "THE LAST STALLION", "ch-stallion")
+        audit.append("owner", "create_run", "pipeline", "e2e-stallion")
+
+        for stage in ["TOPIC", "RESEARCH", "SCRIPT", "MEDIA", "ASSEMBLY", "QA", "EXPORT", "UPLOAD"]:
+            orch.start_stage("e2e-stallion", stage)
+            orch.complete_stage("e2e-stallion", stage)
+            notif.send(NotificationType.STAGE_COMPLETED.value, f"{stage} done",
+                       run_id="e2e-stallion")
+
+        self.assertEqual(orch.progress("e2e-stallion")["pct"], 100)
+        self.assertEqual(notif.count, 8)
+        self.assertTrue(audit.verify_chain())
+
+    def test_thumbnail_in_pipeline(self):
+        from media_studio.thumbnail import generate_thumbnail_concepts, generate_placeholder_thumbnail
+        import tempfile
+        from pathlib import Path
+
+        try:
+            from PIL import Image
+        except ImportError:
+            self.skipTest("PIL not installed")
+
+        tmpdir = Path(tempfile.mkdtemp())
+        ts = generate_thumbnail_concepts("e2e-1", "THE LAST STALLION",
+                                         "Wild stallion journey", "90s cinematic")
+        self.assertEqual(len(ts.concepts), 3)
+        for c in ts.concepts:
+            generate_placeholder_thumbnail(c, tmpdir)
+            self.assertTrue(Path(c.file_path).exists())
+        ts.select(ts.concepts[0].concept_id)
+        self.assertIsNotNone(ts.selected_concept)
+
+    def test_narration_to_timeline(self):
+        from media_studio.narration_sync import build_narration_plan
+        from media_studio.export_pipeline import build_timeline
+
+        clips = [
+            {"clip_id": "c1", "dialogue_lines": [
+                {"speaker_tag": "@narrator", "text": "Dawn breaks.", "start_ms": 0, "end_ms": 3000}
+            ]},
+            {"clip_id": "c2", "dialogue_lines": [
+                {"speaker_tag": "@narrator", "text": "Nox runs free.", "start_ms": 0, "end_ms": 4000}
+            ]},
+        ]
+        plan = build_narration_plan("r1", clips, {"@narrator": "en-US-GuyNeural"})
+        self.assertEqual(len(plan.segments), 2)
+
+        timeline = build_timeline([
+            {"id": "c1", "duration_s": 10, "type": "video"},
+            {"id": "c2", "duration_s": 10, "type": "video"},
+        ])
+        self.assertEqual(timeline[-1].end_s, 20.0)
+
+    def test_selective_regen_in_pipeline(self):
+        from media_studio.selective_regen import RegenerationTracker
+
+        tracker = RegenerationTracker()
+        tracker.register_scene("s1")
+        tracker.register_scene("s2", depends_on=["s1"])
+        tracker.register_scene("s3", depends_on=["s2"])
+        invalidated = tracker.invalidate("s1", "owner requested change")
+        self.assertEqual(len(invalidated), 3)
+        plan = tracker.regeneration_plan()
+        self.assertGreater(len(plan), 0)
+
+
 if __name__ == "__main__":
     unittest.main()

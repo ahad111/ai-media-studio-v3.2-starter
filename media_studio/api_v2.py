@@ -24,6 +24,8 @@ from media_studio.narration_sync import build_narration_plan
 from media_studio.notifications import NotificationService, NotificationType, NotificationPriority
 from media_studio.audit_log import AuditLog
 from media_studio.channel_manager import ChannelConfig, ChannelManager
+from media_studio.thumbnail import generate_thumbnail_concepts
+from media_studio.config import AppConfig
 from media_studio.auth import AuthStore, Identity, Permission, Role
 from media_studio.editorial import score_topic
 from media_studio.job_scheduler import Job, JobScheduler
@@ -768,6 +770,40 @@ def create_narration_plan(body: NarrationRequest, auth: Auth):
     plan = build_narration_plan(body.run_id, body.clips, body.voice_map)
     return {"run_id": plan.run_id, "segments": len(plan.segments),
             "all_generated": plan.all_generated}
+
+
+# --- Thumbnails ---
+
+class ThumbnailRequest(BaseModel):
+    run_id: str
+    title: str
+    description: str
+    style: str = "cinematic"
+
+@app.post("/api/v2/thumbnails/generate")
+def generate_thumbnails(body: ThumbnailRequest, auth: Auth):
+    ts = generate_thumbnail_concepts(body.run_id, body.title, body.description, body.style)
+    return {"run_id": body.run_id, "concepts": [
+        {"id": c.concept_id, "title": c.title, "style": c.style}
+        for c in ts.concepts
+    ]}
+
+
+# --- Config ---
+
+@app.get("/api/v2/config")
+def get_config(auth: Auth):
+    cfg = AppConfig.from_env()
+    return {
+        "budget_mode": cfg.budget.mode,
+        "is_free_only": cfg.budget.is_free_only,
+        "tts_provider": cfg.providers.tts_provider,
+        "image_provider": cfg.providers.image_provider,
+        "video_provider": cfg.providers.video_provider,
+        "youtube_enabled": cfg.providers.youtube_enabled,
+        "host": cfg.host,
+        "port": cfg.port,
+    }
 
 
 @app.exception_handler(PermissionError)

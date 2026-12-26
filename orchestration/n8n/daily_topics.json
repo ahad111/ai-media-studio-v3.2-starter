@@ -1,0 +1,74 @@
+{
+  "name": "Daily Topic Generation",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{"field": "cronExpression", "expression": "0 8 * * *"}]
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "Daily 8AM Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [250, 300],
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "url": "http://app:8000/api/v2/topics/batch",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {"name": "channel_id", "value": "={{$json.channel_id}}"},
+            {"name": "date", "value": "={{$now.format('yyyy-MM-dd')}}"},
+            {"name": "count", "value": "5"}
+          ]
+        },
+        "options": {
+          "allowUnauthorizedCerts": false,
+          "timeout": 30000
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "generate-topics",
+      "name": "Generate Topic Batch",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [470, 300]
+    },
+    {
+      "parameters": {
+        "url": "http://app:8000/api/v2/notifications/send",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {"name": "type", "value": "APPROVAL_NEEDED"},
+            {"name": "title", "value": "New topics ready for review"},
+            {"name": "message", "value": "={{$json.batch_id}}: {{$json.count}} topics generated"},
+            {"name": "priority", "value": "HIGH"}
+          ]
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "notify-owner",
+      "name": "Notify Owner",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [690, 300]
+    }
+  ],
+  "connections": {
+    "Daily 8AM Trigger": {"main": [[{"node": "Generate Topic Batch", "type": "main", "index": 0}]]},
+    "Generate Topic Batch": {"main": [[{"node": "Notify Owner", "type": "main", "index": 0}]]}
+  },
+  "active": false,
+  "settings": {"executionOrder": "v1"},
+  "tags": [{"name": "media-studio"}, {"name": "daily-schedule"}],
+  "meta": {
+    "instanceId": "media-studio-local",
+    "templateCredsSetupCompleted": false
+  }
+}

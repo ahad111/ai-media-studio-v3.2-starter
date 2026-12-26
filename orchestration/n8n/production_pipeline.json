@@ -1,0 +1,85 @@
+{
+  "name": "Production Pipeline",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "start-production",
+        "options": {}
+      },
+      "id": "webhook-trigger",
+      "name": "Production Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [250, 300],
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "url": "http://app:8000/api/v2/pipeline/create",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {"name": "channel_id", "value": "={{$json.body.channel_id}}"},
+            {"name": "topic", "value": "={{$json.body.topic}}"}
+          ]
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "create-run",
+      "name": "Create Pipeline Run",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [470, 300]
+    },
+    {
+      "parameters": {
+        "url": "http://app:8000/api/v2/pipeline/={{$json.run_id}}/start",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [{"name": "stage", "value": "RESEARCH"}]
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "start-research",
+      "name": "Start Research",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [690, 300]
+    },
+    {
+      "parameters": {
+        "url": "http://app:8000/api/v2/notifications/send",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {"name": "type", "value": "STAGE_COMPLETED"},
+            {"name": "title", "value": "Production started"},
+            {"name": "run_id", "value": "={{$json.run_id}}"}
+          ]
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "notify-start",
+      "name": "Notify Production Start",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [910, 300]
+    }
+  ],
+  "connections": {
+    "Production Webhook": {"main": [[{"node": "Create Pipeline Run", "type": "main", "index": 0}]]},
+    "Create Pipeline Run": {"main": [[{"node": "Start Research", "type": "main", "index": 0}]]},
+    "Start Research": {"main": [[{"node": "Notify Production Start", "type": "main", "index": 0}]]}
+  },
+  "active": false,
+  "settings": {"executionOrder": "v1"},
+  "tags": [{"name": "media-studio"}, {"name": "production"}],
+  "meta": {
+    "instanceId": "media-studio-local",
+    "templateCredsSetupCompleted": false
+  }
+}
