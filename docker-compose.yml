@@ -1,10 +1,12 @@
-# Optional local infrastructure for M01 design spike; not needed by the SQLite demo.
-# Start with docker compose --profile infra up -d, after creating .env locally.
-# Image tags and service support must be verified/pinned during M01.
+# AI Media Studio — local infrastructure
+# Start: docker compose --profile infra up -d
+# Full:  docker compose --profile full up -d
+# Create .env with POSTGRES_PASSWORD and N8N_ENCRYPTION_KEY first.
 services:
   postgres:
     image: pgvector/pgvector:pg16
-    profiles: [infra]
+    profiles: [infra, full]
+    restart: unless-stopped
     environment:
       POSTGRES_DB: media_studio
       POSTGRES_USER: media_studio
@@ -14,18 +16,27 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL","pg_isready -U media_studio -d media_studio"]
-      interval: 10s
-      timeout: 5s
+      test: ["CMD-SHELL", "pg_isready -U media_studio -d media_studio"]
+      interval: 5s
+      timeout: 3s
       retries: 5
-  redis:
-    image: redis:7-alpine
-    profiles: [infra]
+
+  cache:
+    image: valkey/valkey:8-alpine
+    profiles: [infra, full]
+    restart: unless-stopped
     ports:
       - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
   n8n:
     image: n8nio/n8n:latest
     profiles: [workflow]
+    restart: unless-stopped
     environment:
       N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:?Set a separate local key in .env}
       GENERIC_TIMEZONE: Asia/Riyadh
@@ -34,6 +45,10 @@ services:
       - "127.0.0.1:5678:5678"
     volumes:
       - n8ndata:/home/node/.n8n
+    depends_on:
+      postgres:
+        condition: service_healthy
+
 volumes:
   pgdata:
   n8ndata:

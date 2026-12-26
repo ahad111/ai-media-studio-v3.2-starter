@@ -43,14 +43,19 @@ tr:hover { background: rgba(99,102,241,.05); }
 .state-REJECTED { background: rgba(239,68,68,.15); color: var(--err); }
 .state-PAUSED { background: rgba(245,158,11,.15); color: var(--warn); }
 .state-FAILED { background: rgba(239,68,68,.2); color: var(--err); }
+.severity-CRITICAL { color: var(--err); font-weight: 600; }
+.severity-HIGH { color: var(--warn); font-weight: 600; }
+.severity-MEDIUM { color: var(--accent); }
 .btn { padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); cursor: pointer; font-size: 13px; }
 .btn:hover { border-color: var(--accent); }
 .btn-primary { background: var(--accent); border-color: var(--accent); color: white; }
+.btn-sm { padding: 3px 10px; font-size: 12px; }
+.btn-ok { border-color: var(--ok); color: var(--ok); }
 .btn-danger { border-color: var(--err); color: var(--err); }
 .form-row { display: flex; gap: 8px; margin-bottom: 12px; }
 input, select { padding: 6px 10px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); color: var(--text); font-size: 13px; }
 input:focus, select:focus { outline: none; border-color: var(--accent); }
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 20px; }
 .stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; text-align: center; }
 .stat .value { font-size: 28px; font-weight: 700; color: var(--accent); }
 .stat .label { font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: .5px; }
@@ -60,6 +65,9 @@ input:focus, select:focus { outline: none; border-color: var(--accent); }
 .toast { position: fixed; bottom: 20px; right: 20px; padding: 10px 16px; border-radius: var(--radius); font-size: 13px; z-index: 100; animation: slideIn .3s; }
 .toast-ok { background: var(--ok); color: white; }
 .toast-err { background: var(--err); color: white; }
+.topic-card { display: flex; justify-content: space-between; align-items: center; }
+.topic-card .actions { display: flex; gap: 6px; }
+.job-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); }
 @keyframes slideIn { from { transform: translateY(20px); opacity: 0; } }
 </style>
 </head>
@@ -84,6 +92,7 @@ input:focus, select:focus { outline: none; border-color: var(--accent); }
     <h1>AI Media Studio</h1>
     <div class="status">
       <span class="badge badge-ok" id="health-badge">Connecting...</span>
+      <span class="badge" id="policy-badge" style="display:none"></span>
       <span class="meta" id="user-info"></span>
       <button class="btn" onclick="doLogout()">Logout</button>
     </div>
@@ -94,7 +103,9 @@ input:focus, select:focus { outline: none; border-color: var(--accent); }
   <div class="tabs">
     <div class="tab active" onclick="showTab('runs')">Runs</div>
     <div class="tab" onclick="showTab('topics')">Topics</div>
+    <div class="tab" onclick="showTab('jobs')">Jobs</div>
     <div class="tab" onclick="showTab('policy')">Policy</div>
+    <div class="tab" onclick="showTab('approvals')">Approvals</div>
     <div class="tab" onclick="showTab('budget')">Budget</div>
   </div>
 
@@ -113,22 +124,46 @@ input:focus, select:focus { outline: none; border-color: var(--accent); }
 
   <div class="panel" id="panel-topics">
     <div class="card">
-      <h3>Topic Batches</h3>
-      <p class="meta">Daily topic suggestions from editorial engine. Approve or reject topics to start production.</p>
+      <h3>Topic Management</h3>
+      <p class="meta">Generate topic batches, approve/reject, or submit custom topics.</p>
+      <div class="form-row" style="margin-top:12px">
+        <input id="custom-topic-title" placeholder="Custom topic title..." style="flex:1">
+        <button class="btn btn-primary" onclick="submitCustomTopic()">Submit Topic</button>
+        <button class="btn" onclick="generateBatch()">Generate Batch</button>
+      </div>
     </div>
     <div id="topics-list"></div>
-    <div class="empty" id="topics-empty">No topic batches — batches are generated daily</div>
+    <div class="empty" id="topics-empty">No topics yet — generate a batch or submit custom</div>
+  </div>
+
+  <div class="panel" id="panel-jobs">
+    <div class="card">
+      <h3>Job Queue</h3>
+      <p class="meta">GPU-serialized job scheduler. One GPU job runs at a time.</p>
+    </div>
+    <div class="stats" id="job-stats"></div>
+    <div id="jobs-list"></div>
+    <div class="empty" id="jobs-empty">No jobs in queue</div>
   </div>
 
   <div class="panel" id="panel-policy">
-    <div class="card">
+    <div class="card" id="policy-health-card">
       <h3>Policy Registry</h3>
       <p class="meta">YouTube and platform compliance rules. Critical stale policies block release.</p>
     </div>
     <table>
-      <thead><tr><th>ID</th><th>Category</th><th>Title</th><th>Severity</th><th>Status</th></tr></thead>
+      <thead><tr><th>ID</th><th>Category</th><th>Title</th><th>Severity</th></tr></thead>
       <tbody id="policy-body"></tbody>
     </table>
+  </div>
+
+  <div class="panel" id="panel-approvals">
+    <div class="card">
+      <h3>Pending Approvals</h3>
+      <p class="meta">Review and approve/reject production artifacts before release.</p>
+    </div>
+    <div id="approvals-list"></div>
+    <div class="empty" id="approvals-empty">No pending approvals</div>
   </div>
 
   <div class="panel" id="panel-budget">
@@ -140,6 +175,7 @@ input:focus, select:focus { outline: none; border-color: var(--accent); }
       <div class="stat"><div class="value">$0.00</div><div class="label">Total Spent</div></div>
       <div class="stat"><div class="value">$0.00</div><div class="label">Reserved</div></div>
       <div class="stat"><div class="value">FREE</div><div class="label">Mode</div></div>
+      <div class="stat"><div class="value">0</div><div class="label">Paid API Calls</div></div>
     </div>
   </div>
 </div>
@@ -147,6 +183,7 @@ input:focus, select:focus { outline: none; border-color: var(--accent); }
 <script>
 const API = 'http://127.0.0.1:8000';
 let token = null;
+const TAB_NAMES = ['runs','topics','jobs','policy','approvals','budget'];
 
 function toast(msg, type='ok') {
   const t = document.createElement('div');
@@ -162,7 +199,7 @@ async function api(path, opts={}) {
   const r = await fetch(API + path, {...opts, headers});
   if (!r.ok) {
     const err = await r.json().catch(() => ({detail: r.statusText}));
-    throw new Error(err.detail || r.statusText);
+    throw new Error(err.detail || err.error || r.statusText);
   }
   return r.json();
 }
@@ -179,8 +216,7 @@ async function doLogin() {
     document.getElementById('login-form').style.display = 'none';
     document.getElementById('app').style.display = 'block';
     document.getElementById('user-info').textContent = `${data.role} (${data.tenant_id})`;
-    checkHealth();
-    loadRuns();
+    refreshAll();
   } catch(e) {
     toast(e.message, 'err');
   }
@@ -191,6 +227,14 @@ async function doLogout() {
   token = null;
   document.getElementById('app').style.display = 'none';
   document.getElementById('login-form').style.display = 'block';
+}
+
+async function refreshAll() {
+  checkHealth();
+  loadRuns();
+  loadPolicies();
+  loadPolicyHealth();
+  loadJobSummary();
 }
 
 async function checkHealth() {
@@ -217,9 +261,10 @@ async function loadRuns() {
         <td>${esc(r.title)}</td>
         <td>${esc(r.channel_id || '-')}</td>
         <td><span class="state state-${r.state}">${r.state}</span></td>
-        <td class="meta">${new Date(r.created_at).toLocaleDateString()}</td>
+        <td class="meta">${r.created_at ? new Date(r.created_at).toLocaleDateString() : '-'}</td>
         <td>
-          <button class="btn" onclick="viewRun('${r.id}')">View</button>
+          <button class="btn btn-sm" onclick="viewRun('${r.id}')">View</button>
+          ${r.state === 'DRAFT' ? `<button class="btn btn-sm btn-primary" onclick="startRun('${r.id}')">Start</button>` : ''}
         </td>
       </tr>
     `).join('');
@@ -238,6 +283,7 @@ function updateStats(runs) {
     <div class="stat"><div class="value">${states.DRAFT||0}</div><div class="label">Drafts</div></div>
     <div class="stat"><div class="value">${states.PRODUCING||0}</div><div class="label">Producing</div></div>
     <div class="stat"><div class="value">${states.PUBLISHED||0}</div><div class="label">Published</div></div>
+    <div class="stat"><div class="value">${states.REVIEWING||0}</div><div class="label">Reviewing</div></div>
   `;
 }
 
@@ -253,28 +299,102 @@ async function createRun() {
     document.getElementById('new-run-title').value = '';
     toast('Run created');
     loadRuns();
-  } catch(e) {
-    toast(e.message, 'err');
-  }
+  } catch(e) { toast(e.message, 'err'); }
 }
 
 async function viewRun(id) {
   try {
     const run = await api(`/api/v2/runs/${id}`);
     const events = await api(`/api/v2/runs/${id}/events`);
-    alert(`Run: ${run.title}\nState: ${run.state}\nVersion: ${run.version}\nEvents: ${events.length}`);
-  } catch(e) {
-    toast(e.message, 'err');
-  }
+    alert(`Run: ${run.data?.title || run.local_date}\nState: ${run.state}\nVersion: ${run.version}\nEvents: ${events.length}`);
+  } catch(e) { toast(e.message, 'err'); }
+}
+
+async function startRun(id) {
+  try {
+    await api(`/api/v2/runs/${id}/transition`, {
+      method: 'POST', body: JSON.stringify({to_state: 'RESEARCHING'})
+    });
+    toast('Run started');
+    loadRuns();
+  } catch(e) { toast(e.message, 'err'); }
+}
+
+async function generateBatch() {
+  try {
+    const data = await api('/api/v2/topics/batch', {
+      method: 'POST', body: JSON.stringify({channel_id: 'default'})
+    });
+    toast(`Batch created: ${data.topics?.length || 0} topics`);
+  } catch(e) { toast(e.message, 'err'); }
+}
+
+async function submitCustomTopic() {
+  const title = document.getElementById('custom-topic-title').value.trim();
+  if (!title) { toast('Topic title required', 'err'); return; }
+  try {
+    await api('/api/v2/topics/custom', {
+      method: 'POST', body: JSON.stringify({title, channel_id: 'default'})
+    });
+    document.getElementById('custom-topic-title').value = '';
+    toast('Topic submitted');
+  } catch(e) { toast(e.message, 'err'); }
+}
+
+async function loadPolicies() {
+  try {
+    const rules = await api('/api/v2/policy');
+    const body = document.getElementById('policy-body');
+    body.innerHTML = rules.map(r => `
+      <tr>
+        <td>${esc(r.id)}</td>
+        <td>${esc(r.category)}</td>
+        <td>${esc(r.title)}</td>
+        <td><span class="severity-${r.severity}">${r.severity}</span></td>
+      </tr>
+    `).join('');
+  } catch(e) { /* silent */ }
+}
+
+async function loadPolicyHealth() {
+  try {
+    const h = await api('/api/v2/policy/health');
+    const badge = document.getElementById('policy-badge');
+    badge.style.display = 'inline';
+    if (h.has_critical_stale) {
+      badge.textContent = `${h.stale_rules} Stale`;
+      badge.className = 'badge badge-err';
+    } else {
+      badge.textContent = `${h.total_rules} Policies`;
+      badge.className = 'badge badge-ok';
+    }
+  } catch(e) { /* silent */ }
+}
+
+async function loadJobSummary() {
+  try {
+    const s = await api('/api/v2/jobs/summary');
+    const stats = document.getElementById('job-stats');
+    stats.innerHTML = `
+      <div class="stat"><div class="value">${s.total}</div><div class="label">Total Jobs</div></div>
+      <div class="stat"><div class="value">${s.queued}</div><div class="label">Queued</div></div>
+      <div class="stat"><div class="value">${s.running ? '1' : '0'}</div><div class="label">Running</div></div>
+      <div class="stat"><div class="value">${s.vram_used_mb}</div><div class="label">VRAM Used (MB)</div></div>
+      <div class="stat"><div class="value">${s.vram_max_mb - s.vram_used_mb}</div><div class="label">VRAM Free (MB)</div></div>
+    `;
+    document.getElementById('jobs-empty').style.display = s.total ? 'none' : 'block';
+  } catch(e) { /* silent */ }
 }
 
 function showTab(name) {
   document.querySelectorAll('.tab').forEach((t,i) => {
-    const panels = ['runs','topics','policy','budget'];
-    t.classList.toggle('active', panels[i] === name);
+    t.classList.toggle('active', TAB_NAMES[i] === name);
   });
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
   document.getElementById('panel-' + name).classList.add('active');
+  if (name === 'policy') { loadPolicies(); loadPolicyHealth(); }
+  if (name === 'jobs') loadJobSummary();
+  if (name === 'runs') loadRuns();
 }
 
 function esc(s) {
@@ -283,7 +403,7 @@ function esc(s) {
   return d.innerHTML;
 }
 
-setInterval(checkHealth, 30000);
+setInterval(() => { if (token) { checkHealth(); loadPolicyHealth(); } }, 30000);
 </script>
 </body>
 </html>
