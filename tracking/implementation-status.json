@@ -1,8 +1,8 @@
 {
   "baseline": "3.2",
   "starter_version": "0.3.0",
-  "current_milestone": "M00",
-  "status": "R11_COMPLETE_ALL_PACKETS_DONE",
+  "current_milestone": "P0",
+  "status": "P0_ENVIRONMENT_SETUP_IN_PROGRESS",
   "prototype_scope": "Local SQLite fixture intake with explicit duration and exact clip split; mock location/character bible placeholders; structural continuity/dialogue validation helpers; no actual media or production gates; fixture-only provider selection and SQLite simulated reservation ledger; no live cost or dispatch",
   "implemented": [
     "role and skill definitions",
@@ -26,7 +26,14 @@
     "render pipeline (FFmpeg test patterns, assembly, subtitles, probe, export manifest, 21 tests)",
     "QA + compliance (originality, rights, disclosure, budget, continuity, render evidence, policy, release gate, 52 tests)",
     "packaging + preview (thumbnail, metadata, package assembly, verification, 16 tests)",
-    "final E2E + handover (12-phase pipeline, honest status, gap analysis, 10 tests)"
+    "final E2E + handover (12-phase pipeline, honest status, gap analysis, 10 tests)",
+    "P0: PyTorch 2.14.1+cu126 with CUDA 12.6 on Python 3.15.3",
+    "P0: edge-tts 7.4.3 adapter (replaces Kokoro blocked on Python 3.15, 21 tests, 1.74s/sentence)",
+    "P0: FLUX.1 Schnell adapter (Apache-2.0, 16 tests, model downloading ~12GB)",
+    "P0: diffusers 0.43.0, transformers 5.27.1, accelerate 1.16.0",
+    "P0: FastAPI 0.168.5, SQLAlchemy 2.1.10, Alembic 1.20.1, Uvicorn 0.58.0",
+    "P0: HuggingFace authenticated, FLUX.1 access granted",
+    "P0: provider registry updated (24 providers, edge-tts READY, FLUX.1 license verified)"
   ],
   "delivered_milestones": [],
   "pending": [
@@ -62,12 +69,12 @@
     "cuda_toolkit": "NOT_ON_PATH"
   },
   "test_results": {
-    "date": "2026-12-25",
+    "date": "2026-12-26",
     "command": "python -m unittest discover -s tests -v",
-    "total": 351,
-    "passed": 348,
-    "skipped": 3,
+    "total": 388,
+    "passed": 383,
+    "skipped": 5,
     "failed": 0,
-    "skip_reason": "API dependencies (fastapi/uvicorn) not installed"
+    "skip_reason": "4 edge-tts network tests (TEST_NETWORK=1), 1 FLUX GPU test (TEST_GPU=1)"
   }
 }

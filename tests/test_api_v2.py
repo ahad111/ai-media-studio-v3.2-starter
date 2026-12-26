@@ -1,0 +1,209 @@
+"""Tests for production API v2 — auth, state machine, tenant isolation."""
+import unittest
+
+from sqlalchemy import create_engine, event
+from sqlalchemy.pool import StaticPool
+from fastapi.testclient import TestClient
+
+from media_studio.db import create_tables, Base
+from media_studio.api_v2 import app, _auth_store, configure_engine
+
+
+class TestApiV2(unittest.TestCase):
+    def setUp(self):
+        engine = create_engine(
+            "sqlite://",
+            connect_args={"check_same_thread": False},
+            poolclass=StaticPool,
+        )
+        Base.metadata.create_all(engine)
+        configure_engine(engine)
+        _auth_store._sessions.clear()
+        self.client = TestClient(app)
+
+    def _login(self, user_id="owner-1", tenant_id="t-1", role="OWNER"):
+        resp = self.client.post("/api/v2/auth/login", json={
+            "user_id": user_id,
+            "tenant_id": tenant_id,
+            "role": role,
+        })
+        self.assertEqual(resp.status_code, 200)
+        return resp.json()["token"]
+
+    def _auth_header(self, token):
+        return {"Authorization": f"Bearer {token}"}
+
+
+class TestHealth(TestApiV2):
+    def test_health(self):
+        resp = self.client.get("/health")
+        self.assertEqual(resp.status_code, 200)
+        data = resp.json()
+        self.assertEqual(data["mode"], "FREE_ONLY")
+        self.assertFalse(data["release_enabled"])
+
+    def test_ready(self):
+        resp = self.client.get("/ready")
+        self.assertEqual(resp.status_code, 200)
+
+
+class TestAuth(TestApiV2):
+    def test_login(self):
+        resp = self.client.post("/api/v2/auth/login", json={
+            "user_id": "user-1",
+            "tenant_id": "tenant-1",
+            "role": "OWNER",
+        })
+        self.assertEqual(resp.status_code, 200)
+        data = resp.json()
+        self.assertIn("token", data)
+        self.assertEqual(data["role"], "OWNER")
+
+    def test_login_invalid_role(self):
+        resp = self.client.post("/api/v2/auth/login", json={
+            "user_id": "user-1",
+            "tenant_id": "tenant-1",
+            "role": "SUPERADMIN",
+        })
+        self.assertEqual(resp.status_code, 400)
+
+    def test_unauthorized(self):
+        resp = self.client.get("/api/v2/runs")
+        self.assertEqual(resp.status_code, 401)
+
+    def test_bad_token(self):
+        resp = self.client.get("/api/v2/runs", headers={
+            "Authorization": "Bearer bad-token-123"
+        })
+        self.assertEqual(resp.status_code, 401)
+
+
+class TestRuns(TestApiV2):
+    def test_list_empty(self):
+        token = self._login()
+        resp = self.client.get("/api/v2/runs", headers=self._auth_header(token))
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual(resp.json(), [])
+
+    def test_create_run_needs_channel(self):
+        token = self._login()
+        resp = self.client.post("/api/v2/runs", json={
+            "channel_id": "ch-1",
+            "local_date": "2026-12-26",
+        }, headers=self._auth_header(token))
+        self.assertEqual(resp.status_code, 200)
+        data = resp.json()
+        self.assertEqual(data["state"], "DRAFT")
+        self.assertEqual(data["version"], 1)
+
+    def test_get_run_not_found(self):
+        token = self._login()
+        resp = self.client.get("/api/v2/runs/nonexistent", headers=self._auth_header(token))
+        self.assertEqual(resp.status_code, 404)
+
+
+class TestTransitions(TestApiV2):
+    def _create_run(self, token):
+        resp = self.client.post("/api/v2/runs", json={
+            "channel_id": "ch-1",
+            "local_date": "2026-12-26",
+        }, headers=self._auth_header(token))
+        return resp.json()["id"]
+
+    def test_valid_transition(self):
+        token = self._login()
+        run_id = self._create_run(token)
+        resp = self.client.post(f"/api/v2/runs/{run_id}/transition", json={
+            "to_state": "RESEARCHING",
+        }, headers=self._auth_header(token))
+        self.assertEqual(resp.status_code, 200)
+        data = resp.json()
+        self.assertEqual(data["state"], "RESEARCHING")
+        self.assertEqual(data["version"], 2)
+
+    def test_invalid_transition(self):
+        token = self._login()
+        run_id = self._create_run(token)
+        resp = self.client.post(f"/api/v2/runs/{run_id}/transition", json={
+            "to_state": "PUBLISHED",
+        }, headers=self._auth_header(token))
+        self.assertEqual(resp.status_code, 409)
+
+    def test_editor_can_transition(self):
+        token = self._login(role="EDITOR")
+        run_id = self._create_run(token)
+        resp = self.client.post(f"/api/v2/runs/{run_id}/transition", json={
+            "to_state": "RESEARCHING",
+        }, headers=self._auth_header(token))
+        self.assertEqual(resp.status_code, 200)
+
+
+class TestApprovals(TestApiV2):
+    def _create_run(self, token):
+        resp = self.client.post("/api/v2/runs", json={
+            "channel_id": "ch-1",
+            "local_date": "2026-12-27",
+        }, headers=self._auth_header(token))
+        return resp.json()["id"]
+
+    def test_approve(self):
+        token = self._login()
+        run_id = self._create_run(token)
+        resp = self.client.post(f"/api/v2/runs/{run_id}/approve", json={
+            "scope": "script",
+            "bound_hash": "h" * 64,
+        }, headers=self._auth_header(token))
+        self.assertEqual(resp.status_code, 200)
+        data = resp.json()
+        self.assertEqual(data["decision"], "APPROVE")
+        self.assertIn("approval_id", data)
+
+
+class TestEvents(TestApiV2):
+    def _create_and_transition(self, token):
+        resp = self.client.post("/api/v2/runs", json={
+            "channel_id": "ch-1",
+            "local_date": "2026-12-28",
+        }, headers=self._auth_header(token))
+        run_id = resp.json()["id"]
+        self.client.post(f"/api/v2/runs/{run_id}/transition", json={
+            "to_state": "RESEARCHING",
+        }, headers=self._auth_header(token))
+        return run_id
+
+    def test_events_list(self):
+        token = self._login()
+        run_id = self._create_and_transition(token)
+        resp = self.client.get(f"/api/v2/runs/{run_id}/events", headers=self._auth_header(token))
+        self.assertEqual(resp.status_code, 200)
+        events = resp.json()
+        self.assertGreater(len(events), 0)
+        self.assertEqual(events[0]["event_type"], "state_changed")
+
+
+class TestPermissions(TestApiV2):
+    def test_compliance_cannot_create_run(self):
+        token = self._login(role="COMPLIANCE")
+        resp = self.client.post("/api/v2/runs", json={
+            "channel_id": "ch-1",
+            "local_date": "2026-12-29",
+        }, headers=self._auth_header(token))
+        self.assertEqual(resp.status_code, 403)
+
+    def test_compliance_cannot_transition(self):
+        owner_token = self._login(user_id="owner-perm", tenant_id="t-perm")
+        resp = self.client.post("/api/v2/runs", json={
+            "channel_id": "ch-1",
+            "local_date": "2026-12-30",
+        }, headers=self._auth_header(owner_token))
+        run_id = resp.json()["id"]
+
+        comp_token = self._login(user_id="comp-1", tenant_id="t-perm", role="COMPLIANCE")
+        resp = self.client.post(f"/api/v2/runs/{run_id}/transition", json={
+            "to_state": "RESEARCHING",
+        }, headers=self._auth_header(comp_token))
+        self.assertEqual(resp.status_code, 403)
+
+
+if __name__ == "__main__":
+    unittest.main()

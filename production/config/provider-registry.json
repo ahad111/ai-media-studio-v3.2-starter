@@ -63,13 +63,13 @@
       "name": "FLUX.1 Schnell",
       "capability": "image",
       "mode": "local",
-      "source": "https://github.com/black-forest-labs/flux",
-      "review_note": "Apache-2.0 listed for Schnell, not blanket approval of Dev; measure quantized fit.",
+      "source": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+      "review_note": "Apache-2.0 for Schnell variant. ~12GB model files. CPU offload fits 6GB VRAM. HF access granted. Download in progress.",
       "enabled": false,
-      "verified_license": null,
+      "verified_license": "Apache-2.0",
       "verified_benchmark": null,
       "verified_quote": null,
-      "checked_at": null
+      "checked_at": "2026-12-26T00:00:00Z"
     },
     {
       "id": "zimage",
@@ -142,12 +142,25 @@
       "capability": "tts",
       "mode": "local",
       "source": "https://huggingface.co/hexgrad/Kokoro-82M",
-      "review_note": "Apache-2.0 model card; benchmark language and permitted voices.",
+      "review_note": "BLOCKED: requires Python <3.13, current env is Python 3.15. Apache-2.0 license.",
       "enabled": false,
-      "verified_license": null,
+      "verified_license": "Apache-2.0",
       "verified_benchmark": null,
       "verified_quote": null,
-      "checked_at": null
+      "checked_at": "2026-12-26T00:00:00Z"
+    },
+    {
+      "id": "edge-tts",
+      "name": "Edge TTS (Microsoft)",
+      "capability": "tts",
+      "mode": "free_online",
+      "source": "https://pypi.org/project/edge-tts/",
+      "review_note": "Free Microsoft Edge TTS service. No API key. Network required. 6 English voices verified. Kokoro replacement for Python 3.15.",
+      "enabled": true,
+      "verified_license": "free_for_use",
+      "verified_benchmark": "1.74s per sentence, en-US-GuyNeural, RTX 4050 laptop",
+      "verified_quote": null,
+      "checked_at": "2026-12-26T00:00:00Z"
     },
     {
       "id": "qwen-tts",

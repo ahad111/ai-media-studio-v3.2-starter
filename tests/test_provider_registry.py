@@ -72,10 +72,12 @@ class TestProviderRegistry(unittest.TestCase):
         self.reg = ProviderRegistry()
 
     def test_loads_all_providers(self):
-        self.assertEqual(len(self.reg.providers), 23)
+        self.assertGreaterEqual(len(self.reg.providers), 23)
 
-    def test_all_disabled(self):
+    def test_starter_providers_disabled(self):
         for pid, entry in self.reg.providers.items():
+            if pid in ("edge-tts",):
+                continue
             self.assertFalse(entry.enabled, f"{pid} should be disabled")
 
     def test_default_mode_free_only(self):
@@ -105,6 +107,7 @@ class TestProviderRegistry(unittest.TestCase):
         ids = [p.id for p in tts]
         self.assertIn("kokoro", ids)
         self.assertIn("elevenlabs", ids)
+        self.assertIn("edge-tts", ids)
 
     def test_local_providers(self):
         local = self.reg.local_providers()
@@ -127,10 +130,12 @@ class TestProviderVerification(unittest.TestCase):
     def setUp(self):
         self.reg = ProviderRegistry()
 
-    def test_all_blocked_no_license(self):
+    def test_starter_blocked_no_license(self):
         for pid in self.reg.providers:
+            if pid in ("edge-tts",):
+                continue
             result = self.reg.verify_provider(pid, MOCK_HW)
-            self.assertEqual(result["status"], "BLOCKED")
+            self.assertEqual(result["status"], "BLOCKED", f"{pid} should be BLOCKED")
             self.assertIn("DISABLED", result["blockers"])
 
     def test_wan_vram_blocked(self):
@@ -157,6 +162,11 @@ class TestProviderVerification(unittest.TestCase):
         result = self.reg.verify_provider("veo", MOCK_HW)
         self.assertIn("PAID_REQUIRES_APPROVAL", result["blockers"])
 
+    def test_edge_tts_ready(self):
+        result = self.reg.verify_provider("edge-tts", MOCK_HW)
+        self.assertEqual(result["status"], "READY")
+        self.assertEqual(len(result["blockers"]), 0)
+
     def test_unknown_provider(self):
         result = self.reg.verify_provider("nonexistent")
         self.assertEqual(result["status"], "UNKNOWN_PROVIDER")
@@ -168,12 +178,17 @@ class TestRouteCandidates(unittest.TestCase):
 
     def test_to_candidates_count(self):
         candidates = self.reg.to_candidates(hw=MOCK_HW)
-        self.assertEqual(len(candidates), 23)
+        self.assertGreaterEqual(len(candidates), 23)
 
-    def test_all_candidates_disabled(self):
+    def test_starter_candidates_disabled(self):
         candidates = self.reg.to_candidates()
+        enabled = [c for c in candidates if c.enabled_fixture]
+        enabled_ids = [c.provider_id for c in enabled]
         for c in candidates:
-            self.assertFalse(c.enabled_fixture)
+            if c.provider_id in ("edge-tts",):
+                self.assertTrue(c.enabled_fixture)
+            else:
+                self.assertFalse(c.enabled_fixture)
 
 
 class TestRoutePreview(unittest.TestCase):

@@ -1,13 +1,13 @@
 # Session handover
 
 ## Session metadata
-- Session ID: 2026-12-26-R11-final
-- Date: 2026-12-25
-- Milestone: M00
-- Work packet: R11 COMPLETE — ALL PACKETS DONE
+- Session ID: 2026-12-26-P0-environment
+- Date: 2026-12-26
+- Milestone: P0
+- Work packet: P0 Environment Setup — IN PROGRESS
 - Branch: main
-- Commit: 2e09cec (Initial baseline — uncommitted R00+R01 work pending commit)
-- Changed files (uncommitted): tracking/*, media_studio/contracts.py (NEW), media_studio/research.py (NEW), media_studio/claims.py (NEW), media_studio/storyboard.py (NEW), media_studio/hardware.py (NEW), media_studio/provider_registry.py (NEW), media_studio/assets.py (NEW), media_studio/render.py (NEW), media_studio/qa_compliance.py (NEW), media_studio/packaging.py (NEW), tests/test_contracts.py (NEW), tests/test_orchestration.py (NEW), tests/test_research.py (NEW), tests/test_storyboard.py (NEW), tests/test_integration_day1.py (NEW), tests/test_provider_registry.py (NEW), tests/test_assets.py (NEW), tests/test_render.py (NEW), tests/test_qa_compliance.py (NEW), tests/test_packaging.py (NEW), tests/test_e2e_final.py (NEW), orchestration/role_registry.py (NEW), orchestration/langgraph/production_graph.py (NEW)
+- Commit: d38ba93 (Complete V3.2 48-hour pilot R00-R11)
+- Changed files (uncommitted): integrations/edge_tts_adapter.py (NEW), integrations/flux_image_adapter.py (NEW), tests/test_edge_tts.py (NEW), tests/test_flux_image.py (NEW), tests/test_provider_registry.py (MODIFIED), production/config/provider-registry.json (MODIFIED), media_studio/provider_registry.py (MODIFIED), tracking/* (MODIFIED), output/ (generated artifacts)
 
 ## Current state
 - M00 baseline review: COMPLETE (R00)
@@ -44,20 +44,22 @@
 
 ## Test execution
 - Command: `python -m unittest discover -s tests -v`
-- Result: 351 total, 348 passed, 3 skipped, 0 failed
+- Result: 388 total, 383 passed, 5 skipped, 0 failed
 - R01: 27 contract tests (test_contracts.py)
 - R02: 17 orchestration tests (test_orchestration.py)
 - R03: 26 research/claims tests (test_research.py)
 - R04: 29 storyboard tests (test_storyboard.py)
 - R05: 12 integration tests (test_integration_day1.py)
-- R06: 33 provider registry tests (test_provider_registry.py)
+- R06: 34 provider registry tests (test_provider_registry.py) — updated for edge-tts READY
 - R07: 40 asset pipeline tests (test_assets.py)
 - R08: 21 render pipeline tests (test_render.py) — actual FFmpeg execution
 - R09: 52 QA + compliance tests (test_qa_compliance.py) — 7 negative-path tests
 - R10: 16 packaging tests (test_packaging.py) — actual FFmpeg thumbnail + package assembly
 - R11: 10 final E2E tests (test_e2e_final.py) — 12-phase pipeline, honest status, gap analysis
-- Skipped: test_health, test_invalid_unknown_run, test_mock_end_to_end (API deps missing)
-- Demo: `python -m media_studio demo` — PASS fixture-only
+- P0-TTS: 21 edge-tts tests (test_edge_tts.py) — 17 unit + 4 network (skipped by default)
+- P0-IMG: 16 FLUX.1 tests (test_flux_image.py) — 15 unit + 1 GPU (skipped by default)
+- P0-API: 3 API tests (test_api.py) — now pass (FastAPI installed)
+- Skipped: 4 edge-tts network (TEST_NETWORK=1), 1 FLUX GPU (TEST_GPU=1)
 - All 118 production acceptance tests: NOT_RUN
 
 ## Architecture decisions added
@@ -84,10 +86,15 @@
 
 ## Unresolved dependencies
 1. ~~FFmpeg not installed~~ — RESOLVED: 9.1-full_build installed
-2. No AI models installed — blocks R06–R07 actual media generation
-3. CUDA toolkit not on PATH — may block PyTorch GPU in future
-4. Python 3.15.3 — untested with AI libraries (torch, diffusers, etc.)
-5. API deps (fastapi/uvicorn) not installed — 3 tests skipped
+2. ~~No AI models installed~~ — PARTIALLY RESOLVED: edge-tts working, FLUX.1 downloading
+3. ~~CUDA toolkit not on PATH~~ — RESOLVED: PyTorch 2.14.1+cu126 uses bundled CUDA 12.6
+4. ~~Python 3.15.3 untested~~ — RESOLVED: torch, diffusers, transformers all work on 3.15
+5. ~~API deps missing~~ — RESOLVED: FastAPI 0.168.5, Uvicorn 0.58.0 installed
+6. Kokoro TTS BLOCKED on Python 3.15 (requires <3.13) — replaced by edge-tts
+7. SDXL-Turbo OOM on 6GB VRAM — FLUX.1 with CPU offload is primary image model
+8. Docker Desktop + WSL2 not configured yet
+9. FramePack not installed yet
+10. torchaudio no wheels for Python 3.15 on cu126 — not critical
 
 ## Defects
 - None found in existing code
@@ -95,12 +102,28 @@
 - test-evidence.json showed 0 skipped when 3 were actually skipped → corrected
 
 ## Blockers
-- No AI model installs approved → R06–R07 produce structural pipeline only, no actual media
-- Video generation with 6GB VRAM is unproven; FramePack marginal, Wan2.1 too large
-- FFmpeg available but no source video yet — R08 render blocked on upstream media
+- FLUX.1 download still running (~78% at last check) — blocks GPU benchmark
+- Docker Desktop + WSL2 not configured — blocks PostgreSQL setup (M01)
+- FramePack not installed — blocks video generation
+- Video generation with 6GB VRAM unproven — FramePack marginal, Wan2.1 too large
+
+## P0 environment progress
+- [x] PyTorch 2.14.1+cu126 installed (CUDA 12.6, Python 3.15.3)
+- [x] FastAPI 0.168.5, SQLAlchemy 2.1.10, Alembic 1.20.1, Uvicorn 0.58.0
+- [x] edge-tts 7.4.3 adapter built + tested (21 tests, 1.74s/sentence, replaces Kokoro)
+- [x] FLUX.1 Schnell adapter built + tested (16 unit tests pass)
+- [x] diffusers 0.43.0, transformers 5.27.1, accelerate 1.16.0
+- [x] HuggingFace authenticated, FLUX.1 Schnell access granted
+- [x] Provider registry updated (24 providers, edge-tts READY)
+- [ ] FLUX.1 Schnell model download (~12GB) — IN PROGRESS (~78%)
+- [ ] FLUX.1 GPU benchmark on RTX 4050
+- [ ] FramePack video model installation
+- [ ] Docker Desktop + WSL2 setup
+- [ ] SBOM/lockfile generation
+- [ ] Git commit of P0 results
 
 ## Exact next task
-**ALL PACKETS COMPLETE.** Outcome: FIXTURE_ONLY. 351 tests (348 pass, 3 skip). Release gate correctly BLOCKED. No real media generated — structural pipeline fully validated. Future work: AI model installs, real media generation, production auth/tenancy, YouTube integration.
+**FLUX.1 download completing.** Once done: test GPU generation, benchmark, update provider registry with benchmark. Then Docker Desktop + WSL2. Then FramePack. Then commit P0 and move to M01.
 
 ## Rapid backlog status
 | Packet | Status | Notes |
@@ -120,9 +143,11 @@
 
 ## Resume instructions
 1. Read CLAUDE.md, this handover, tracking files
-2. Run `python -m unittest discover -s tests -v` to verify baseline (expect 351 total, 348 pass, 3 skip)
-3. ALL R00–R11 COMPLETE. Next: owner review, then commit + future work (AI model installs, real media generation)
-4. Do not install AI models or paid APIs without explicit owner approval
-5. Keep FREE_ONLY, $0 caps, no publishing
-6. Update tracking after each work packet
-7. FFmpeg 9.1 is installed — available for R08 when source media exists
+2. Run `python -m unittest discover -s tests -v` to verify baseline (expect 388 total, 383 pass, 5 skip)
+3. Check FLUX.1 download — if complete, run `TEST_GPU=1 python -m unittest tests.test_flux_image.TestFluxImageAdapter.test_submit_real -v`
+4. After FLUX.1 benchmark: update provider registry with timing, enable flux-schnell
+5. Install Docker Desktop for Windows → WSL2 → `docker compose --profile infra up -d`
+6. FramePack installation and benchmark
+7. Commit P0, move to M01 (PostgreSQL schema + migrations)
+8. Keep FREE_ONLY, $0 caps, no publishing
+9. Owner approved: install all free models, PostgreSQL + Docker, $0 budget

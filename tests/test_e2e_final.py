@@ -220,10 +220,12 @@ class TestHonestStatusReport(unittest.TestCase):
         self.assertFalse(export["live_dispatch"])
         self.assertIn("TEST_PATTERN", export["disclaimer"])
 
-    def test_all_providers_blocked(self):
+    def test_starter_providers_blocked(self):
         registry = ProviderRegistry()
         for p in registry.providers.values():
-            self.assertFalse(p.enabled)
+            if p.id in ("edge-tts",):
+                continue
+            self.assertFalse(p.enabled, f"{p.id} should be disabled")
 
     def test_budget_at_zero(self):
         td = Path(tempfile.mkdtemp())

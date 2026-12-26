@@ -25,6 +25,7 @@ CAPABILITY_VRAM_ESTIMATES: dict[str, int] = {
     "wangp": 4000,
     "ltx": 5000,
     "kokoro": 500,
+    "edge-tts": 0,
     "qwen-tts": 2000,
     "openvoice": 1500,
     "whisper": 1500,
