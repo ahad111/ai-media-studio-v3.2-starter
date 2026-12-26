@@ -181,6 +181,60 @@ class TestEvents(TestApiV2):
         self.assertEqual(events[0]["event_type"], "state_changed")
 
 
+class TestPilotLogin(TestApiV2):
+    def test_pilot_owner_login(self):
+        resp = self.client.post("/api/v2/auth/login", json={
+            "username": "owner",
+            "password": "owner",
+        })
+        self.assertEqual(resp.status_code, 200)
+        data = resp.json()
+        self.assertEqual(data["role"], "OWNER")
+        self.assertEqual(data["tenant_id"], "pilot-tenant")
+
+    def test_pilot_editor_login(self):
+        resp = self.client.post("/api/v2/auth/login", json={
+            "username": "editor",
+            "password": "editor",
+        })
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual(resp.json()["role"], "EDITOR")
+
+    def test_pilot_bad_password(self):
+        resp = self.client.post("/api/v2/auth/login", json={
+            "username": "owner",
+            "password": "wrong",
+        })
+        self.assertEqual(resp.status_code, 401)
+
+    def test_pilot_unknown_user(self):
+        resp = self.client.post("/api/v2/auth/login", json={
+            "username": "hacker",
+            "password": "hacker",
+        })
+        self.assertEqual(resp.status_code, 401)
+
+
+class TestRunWithTitle(TestApiV2):
+    def test_create_with_title(self):
+        token = self._login()
+        resp = self.client.post("/api/v2/runs", json={
+            "title": "THE LAST STALLION",
+        }, headers=self._auth_header(token))
+        self.assertEqual(resp.status_code, 200)
+
+    def test_list_has_title(self):
+        token = self._login()
+        self.client.post("/api/v2/runs", json={
+            "title": "My Video",
+            "channel_id": "ch-t",
+        }, headers=self._auth_header(token))
+        resp = self.client.get("/api/v2/runs", headers=self._auth_header(token))
+        runs = resp.json()
+        self.assertEqual(len(runs), 1)
+        self.assertEqual(runs[0]["title"], "My Video")
+
+
 class TestPermissions(TestApiV2):
     def test_compliance_cannot_create_run(self):
         token = self._login(role="COMPLIANCE")

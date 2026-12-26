@@ -7,9 +7,12 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Annotated
 
+from pathlib import Path
+
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from media_studio.auth import AuthStore, Identity, Permission, Role
@@ -42,10 +45,15 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000",
+                   "http://localhost:8000", "http://127.0.0.1:8000"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+_dashboard_dir = Path(__file__).resolve().parent.parent / "dashboard"
+if _dashboard_dir.is_dir():
+    app.mount("/dashboard", StaticFiles(directory=str(_dashboard_dir), html=True), name="dashboard")
 
 _auth_store = AuthStore()
 _engine = None
@@ -93,9 +101,18 @@ Db = Annotated[object, Depends(_get_session)]
 Auth = Annotated[Identity, Depends(_get_identity)]
 
 
+PILOT_USERS = {
+    "owner": {"tenant_id": "pilot-tenant", "role": "OWNER"},
+    "editor": {"tenant_id": "pilot-tenant", "role": "EDITOR"},
+    "compliance": {"tenant_id": "pilot-tenant", "role": "COMPLIANCE"},
+}
+
+
 class LoginRequest(BaseModel):
-    user_id: str
-    tenant_id: str
+    username: str | None = None
+    password: str | None = None
+    user_id: str | None = None
+    tenant_id: str | None = None
     role: str = "OWNER"
 
 
@@ -112,14 +129,15 @@ class ApproveRequest(BaseModel):
 
 
 class RunCreate(BaseModel):
-    channel_id: str
-    local_date: str
+    title: str | None = None
+    channel_id: str | None = None
+    local_date: str | None = None
 
 
 @app.get("/health")
 def health():
     return {
-        "status": "ready",
+        "status": "ok",
         "version": "1.0.0",
         "mode": "FREE_ONLY",
         "release_enabled": False,
@@ -137,11 +155,25 @@ def ready():
 
 @app.post("/api/v2/auth/login")
 def login(body: LoginRequest):
+    if body.username is not None:
+        pilot = PILOT_USERS.get(body.username)
+        if not pilot or body.password != body.username:
+            raise HTTPException(401, "Invalid credentials")
+        user_id = body.username
+        tenant_id = pilot["tenant_id"]
+        role_str = pilot["role"]
+    else:
+        if not body.user_id or not body.tenant_id:
+            raise HTTPException(400, "user_id and tenant_id required")
+        user_id = body.user_id
+        tenant_id = body.tenant_id
+        role_str = body.role
+
     try:
-        role = Role(body.role)
+        role = Role(role_str)
     except ValueError:
-        raise HTTPException(400, f"Invalid role: {body.role}")
-    session = _auth_store.create_session(body.user_id, body.tenant_id, role)
+        raise HTTPException(400, f"Invalid role: {role_str}")
+    session = _auth_store.create_session(user_id, tenant_id, role)
     return {
         "token": session.token,
         "user_id": session.user_id,
@@ -168,6 +200,7 @@ def list_runs(auth: Auth, session=Depends(_get_session)):
     return [
         {
             "id": r.id,
+            "title": (r.data or {}).get("title", r.local_date),
             "channel_id": r.channel_id,
             "local_date": r.local_date,
             "state": r.state,
@@ -181,10 +214,12 @@ def list_runs(auth: Auth, session=Depends(_get_session)):
 @app.post("/api/v2/runs")
 def create_run(body: RunCreate, auth: Auth, session=Depends(_get_session)):
     auth.require_permission(Permission.RUN_CREATE)
+    from datetime import date as date_cls
     run = ProductionRun(
         tenant_id=auth.tenant_id,
-        channel_id=body.channel_id,
-        local_date=body.local_date,
+        channel_id=body.channel_id or "default",
+        local_date=body.local_date or date_cls.today().isoformat(),
+        data={"title": body.title} if body.title else {},
     )
     session.add(run)
     session.flush()

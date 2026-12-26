@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Media Studio — Owner Dashboard</title>
+<style>
+:root {
+  --bg: #0f0f13; --surface: #1a1a24; --border: #2a2a3a;
+  --text: #e0e0e8; --dim: #8888aa; --accent: #6366f1;
+  --ok: #22c55e; --warn: #f59e0b; --err: #ef4444;
+  --radius: 8px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font: 14px/1.6 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); }
+.app { max-width: 1200px; margin: 0 auto; padding: 16px; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+header h1 { font-size: 18px; font-weight: 600; }
+header .status { display: flex; gap: 12px; align-items: center; }
+.badge { padding: 2px 10px; border-radius: 12px; font-size: 12px; font-weight: 500; }
+.badge-ok { background: rgba(34,197,94,.15); color: var(--ok); }
+.badge-warn { background: rgba(245,158,11,.15); color: var(--warn); }
+.badge-err { background: rgba(239,68,68,.15); color: var(--err); }
+.tabs { display: flex; gap: 4px; margin-bottom: 20px; }
+.tab { padding: 8px 16px; border: 1px solid var(--border); border-radius: var(--radius) var(--radius) 0 0; background: transparent; color: var(--dim); cursor: pointer; font-size: 13px; }
+.tab.active { background: var(--surface); color: var(--text); border-bottom-color: var(--surface); }
+.panel { display: none; }
+.panel.active { display: block; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 12px; }
+.card h3 { font-size: 14px; margin-bottom: 8px; }
+.card .meta { font-size: 12px; color: var(--dim); }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--border); font-size: 13px; }
+th { color: var(--dim); font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; }
+tr:hover { background: rgba(99,102,241,.05); }
+.state { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; text-transform: uppercase; }
+.state-DRAFT { background: rgba(136,136,170,.15); color: var(--dim); }
+.state-RESEARCHING, .state-SCRIPTING { background: rgba(99,102,241,.15); color: var(--accent); }
+.state-PRODUCING { background: rgba(245,158,11,.15); color: var(--warn); }
+.state-REVIEWING { background: rgba(168,85,247,.15); color: #a855f7; }
+.state-APPROVED { background: rgba(34,197,94,.15); color: var(--ok); }
+.state-PUBLISHING, .state-PUBLISHED { background: rgba(34,197,94,.2); color: var(--ok); }
+.state-REJECTED { background: rgba(239,68,68,.15); color: var(--err); }
+.state-PAUSED { background: rgba(245,158,11,.15); color: var(--warn); }
+.state-FAILED { background: rgba(239,68,68,.2); color: var(--err); }
+.btn { padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); cursor: pointer; font-size: 13px; }
+.btn:hover { border-color: var(--accent); }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: white; }
+.btn-danger { border-color: var(--err); color: var(--err); }
+.form-row { display: flex; gap: 8px; margin-bottom: 12px; }
+input, select { padding: 6px 10px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); color: var(--text); font-size: 13px; }
+input:focus, select:focus { outline: none; border-color: var(--accent); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; text-align: center; }
+.stat .value { font-size: 28px; font-weight: 700; color: var(--accent); }
+.stat .label { font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: .5px; }
+.empty { text-align: center; padding: 40px; color: var(--dim); }
+#login-form { max-width: 320px; margin: 100px auto; }
+#login-form h2 { margin-bottom: 16px; }
+.toast { position: fixed; bottom: 20px; right: 20px; padding: 10px 16px; border-radius: var(--radius); font-size: 13px; z-index: 100; animation: slideIn .3s; }
+.toast-ok { background: var(--ok); color: white; }
+.toast-err { background: var(--err); color: white; }
+@keyframes slideIn { from { transform: translateY(20px); opacity: 0; } }
+</style>
+</head>
+<body>
+
+<div id="login-form" class="card">
+  <h2>Owner Login</h2>
+  <div class="form-row">
+    <input id="login-user" placeholder="Username" value="owner" style="flex:1">
+  </div>
+  <div class="form-row">
+    <input id="login-pass" type="password" placeholder="Password" value="owner" style="flex:1">
+  </div>
+  <div class="form-row">
+    <button class="btn btn-primary" onclick="doLogin()">Sign In</button>
+  </div>
+  <p class="meta" style="margin-top:8px">Local pilot — default: owner/owner</p>
+</div>
+
+<div class="app" id="app" style="display:none">
+  <header>
+    <h1>AI Media Studio</h1>
+    <div class="status">
+      <span class="badge badge-ok" id="health-badge">Connecting...</span>
+      <span class="meta" id="user-info"></span>
+      <button class="btn" onclick="doLogout()">Logout</button>
+    </div>
+  </header>
+
+  <div class="stats" id="stats-bar"></div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="showTab('runs')">Runs</div>
+    <div class="tab" onclick="showTab('topics')">Topics</div>
+    <div class="tab" onclick="showTab('policy')">Policy</div>
+    <div class="tab" onclick="showTab('budget')">Budget</div>
+  </div>
+
+  <div class="panel active" id="panel-runs">
+    <div class="form-row">
+      <input id="new-run-title" placeholder="New run title..." style="flex:1">
+      <input id="new-run-channel" placeholder="Channel ID" style="width:140px">
+      <button class="btn btn-primary" onclick="createRun()">Create Run</button>
+    </div>
+    <table>
+      <thead><tr><th>Title</th><th>Channel</th><th>State</th><th>Created</th><th>Actions</th></tr></thead>
+      <tbody id="runs-body"></tbody>
+    </table>
+    <div class="empty" id="runs-empty" style="display:none">No production runs yet</div>
+  </div>
+
+  <div class="panel" id="panel-topics">
+    <div class="card">
+      <h3>Topic Batches</h3>
+      <p class="meta">Daily topic suggestions from editorial engine. Approve or reject topics to start production.</p>
+    </div>
+    <div id="topics-list"></div>
+    <div class="empty" id="topics-empty">No topic batches — batches are generated daily</div>
+  </div>
+
+  <div class="panel" id="panel-policy">
+    <div class="card">
+      <h3>Policy Registry</h3>
+      <p class="meta">YouTube and platform compliance rules. Critical stale policies block release.</p>
+    </div>
+    <table>
+      <thead><tr><th>ID</th><th>Category</th><th>Title</th><th>Severity</th><th>Status</th></tr></thead>
+      <tbody id="policy-body"></tbody>
+    </table>
+  </div>
+
+  <div class="panel" id="panel-budget">
+    <div class="card">
+      <h3>Budget Overview</h3>
+      <p class="meta">FREE_ONLY mode — $0 paid API budget enforced. Local model inference only.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="value">$0.00</div><div class="label">Total Spent</div></div>
+      <div class="stat"><div class="value">$0.00</div><div class="label">Reserved</div></div>
+      <div class="stat"><div class="value">FREE</div><div class="label">Mode</div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const API = 'http://127.0.0.1:8000';
+let token = null;
+
+function toast(msg, type='ok') {
+  const t = document.createElement('div');
+  t.className = `toast toast-${type}`;
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3000);
+}
+
+async function api(path, opts={}) {
+  const headers = {'Content-Type': 'application/json'};
+  if (token) headers['Authorization'] = `Bearer ${token}`;
+  const r = await fetch(API + path, {...opts, headers});
+  if (!r.ok) {
+    const err = await r.json().catch(() => ({detail: r.statusText}));
+    throw new Error(err.detail || r.statusText);
+  }
+  return r.json();
+}
+
+async function doLogin() {
+  try {
+    const user = document.getElementById('login-user').value;
+    const pass = document.getElementById('login-pass').value;
+    const data = await api('/api/v2/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({username: user, password: pass})
+    });
+    token = data.token;
+    document.getElementById('login-form').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+    document.getElementById('user-info').textContent = `${data.role} (${data.tenant_id})`;
+    checkHealth();
+    loadRuns();
+  } catch(e) {
+    toast(e.message, 'err');
+  }
+}
+
+async function doLogout() {
+  try { await api('/api/v2/auth/logout', {method: 'POST'}); } catch(e) {}
+  token = null;
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('login-form').style.display = 'block';
+}
+
+async function checkHealth() {
+  try {
+    const h = await api('/health');
+    const badge = document.getElementById('health-badge');
+    badge.textContent = h.status === 'ok' ? 'Healthy' : 'Degraded';
+    badge.className = `badge ${h.status === 'ok' ? 'badge-ok' : 'badge-warn'}`;
+  } catch(e) {
+    document.getElementById('health-badge').textContent = 'Offline';
+    document.getElementById('health-badge').className = 'badge badge-err';
+  }
+}
+
+async function loadRuns() {
+  try {
+    const runs = await api('/api/v2/runs');
+    const body = document.getElementById('runs-body');
+    const empty = document.getElementById('runs-empty');
+    if (!runs.length) { body.innerHTML = ''; empty.style.display = 'block'; return; }
+    empty.style.display = 'none';
+    body.innerHTML = runs.map(r => `
+      <tr>
+        <td>${esc(r.title)}</td>
+        <td>${esc(r.channel_id || '-')}</td>
+        <td><span class="state state-${r.state}">${r.state}</span></td>
+        <td class="meta">${new Date(r.created_at).toLocaleDateString()}</td>
+        <td>
+          <button class="btn" onclick="viewRun('${r.id}')">View</button>
+        </td>
+      </tr>
+    `).join('');
+    updateStats(runs);
+  } catch(e) {
+    toast('Load runs failed: ' + e.message, 'err');
+  }
+}
+
+function updateStats(runs) {
+  const bar = document.getElementById('stats-bar');
+  const states = {};
+  runs.forEach(r => { states[r.state] = (states[r.state]||0) + 1; });
+  bar.innerHTML = `
+    <div class="stat"><div class="value">${runs.length}</div><div class="label">Total Runs</div></div>
+    <div class="stat"><div class="value">${states.DRAFT||0}</div><div class="label">Drafts</div></div>
+    <div class="stat"><div class="value">${states.PRODUCING||0}</div><div class="label">Producing</div></div>
+    <div class="stat"><div class="value">${states.PUBLISHED||0}</div><div class="label">Published</div></div>
+  `;
+}
+
+async function createRun() {
+  const title = document.getElementById('new-run-title').value.trim();
+  const channel = document.getElementById('new-run-channel').value.trim();
+  if (!title) { toast('Title required', 'err'); return; }
+  try {
+    await api('/api/v2/runs', {
+      method: 'POST',
+      body: JSON.stringify({title, channel_id: channel || undefined})
+    });
+    document.getElementById('new-run-title').value = '';
+    toast('Run created');
+    loadRuns();
+  } catch(e) {
+    toast(e.message, 'err');
+  }
+}
+
+async function viewRun(id) {
+  try {
+    const run = await api(`/api/v2/runs/${id}`);
+    const events = await api(`/api/v2/runs/${id}/events`);
+    alert(`Run: ${run.title}\nState: ${run.state}\nVersion: ${run.version}\nEvents: ${events.length}`);
+  } catch(e) {
+    toast(e.message, 'err');
+  }
+}
+
+function showTab(name) {
+  document.querySelectorAll('.tab').forEach((t,i) => {
+    const panels = ['runs','topics','policy','budget'];
+    t.classList.toggle('active', panels[i] === name);
+  });
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+}
+
+function esc(s) {
+  const d = document.createElement('div');
+  d.textContent = s || '';
+  return d.innerHTML;
+}
+
+setInterval(checkHealth, 30000);
+</script>
+</body>
+</html>
