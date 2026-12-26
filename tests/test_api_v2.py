@@ -259,5 +259,95 @@ class TestPermissions(TestApiV2):
         self.assertEqual(resp.status_code, 403)
 
 
+class TestApprovalWorkflow(TestApiV2):
+    def test_request_and_approve(self):
+        token = self._login()
+        resp = self.client.post("/api/v2/approvals/request", json={
+            "target": "TOPIC",
+            "target_id": "topic-1",
+            "content_hash": "h" * 64,
+        }, headers=self._auth_header(token))
+        self.assertEqual(resp.status_code, 200)
+        approval_id = resp.json()["approval_id"]
+
+        resp = self.client.post(f"/api/v2/approvals/{approval_id}/approve",
+                                json={}, headers=self._auth_header(token))
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual(resp.json()["status"], "APPROVED")
+
+    def test_reject_needs_reason(self):
+        token = self._login()
+        resp = self.client.post("/api/v2/approvals/request", json={
+            "target": "SCRIPT",
+            "target_id": "script-1",
+            "content_hash": "x" * 64,
+        }, headers=self._auth_header(token))
+        approval_id = resp.json()["approval_id"]
+
+        resp = self.client.post(f"/api/v2/approvals/{approval_id}/reject",
+                                json={}, headers=self._auth_header(token))
+        self.assertEqual(resp.status_code, 400)
+
+    def test_pending_list(self):
+        token = self._login()
+        self.client.post("/api/v2/approvals/request", json={
+            "target": "TOPIC",
+            "target_id": "run-1",
+            "content_hash": "a" * 64,
+        }, headers=self._auth_header(token))
+
+        resp = self.client.get("/api/v2/approvals/run-1/pending",
+                               headers=self._auth_header(token))
+        self.assertEqual(resp.status_code, 200)
+        self.assertGreaterEqual(len(resp.json()), 1)
+
+
+class TestJobsApi(TestApiV2):
+    def test_submit_and_summary(self):
+        token = self._login()
+        resp = self.client.post("/api/v2/jobs/submit", json={
+            "run_id": "run-1",
+            "job_type": "TTS",
+            "provider_id": "edge-tts",
+        }, headers=self._auth_header(token))
+        self.assertEqual(resp.status_code, 200)
+        self.assertIn("job_id", resp.json())
+
+        resp = self.client.get("/api/v2/jobs/summary",
+                               headers=self._auth_header(token))
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual(resp.json()["total"], 1)
+
+
+class TestPolicyApi(TestApiV2):
+    def test_list_policies(self):
+        token = self._login()
+        resp = self.client.get("/api/v2/policy",
+                               headers=self._auth_header(token))
+        self.assertEqual(resp.status_code, 200)
+        self.assertGreater(len(resp.json()), 0)
+
+    def test_policy_health(self):
+        token = self._login()
+        resp = self.client.get("/api/v2/policy/health",
+                               headers=self._auth_header(token))
+        self.assertEqual(resp.status_code, 200)
+        data = resp.json()
+        self.assertIn("has_critical_stale", data)
+        self.assertIn("total_rules", data)
+
+
+class TestEditorialApi(TestApiV2):
+    def test_score(self):
+        token = self._login()
+        resp = self.client.get("/api/v2/editorial/score",
+                               params={"title": "THE LAST STALLION"},
+                               headers=self._auth_header(token))
+        self.assertEqual(resp.status_code, 200)
+        data = resp.json()
+        self.assertIn("overall", data)
+        self.assertIn("disclaimer", data)
+
+
 if __name__ == "__main__":
     unittest.main()

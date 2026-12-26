@@ -15,7 +15,19 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from media_studio.approvals import ApprovalStore, ApprovalTarget
 from media_studio.auth import AuthStore, Identity, Permission, Role
+from media_studio.editorial import score_topic
+from media_studio.job_scheduler import Job, JobScheduler
+from media_studio.policy import PolicyRegistry, create_default_registry
+from media_studio.topics import (
+    create_batch,
+    submit_custom_topic,
+    approve_topic,
+    reject_topic,
+    get_batch_topics,
+    expire_stale_batches,
+)
 from media_studio.db import (
     ProductionRun,
     Event,
@@ -340,6 +352,179 @@ def run_events(run_id: str, auth: Auth, session=Depends(_get_session)):
         }
         for e in events
     ]
+
+
+class TopicBatchRequest(BaseModel):
+    channel_id: str = "default"
+    count: int = Field(default=5, ge=1, le=10)
+
+
+class TopicActionRequest(BaseModel):
+    reason: str | None = None
+
+
+class CustomTopicRequest(BaseModel):
+    channel_id: str = "default"
+    title: str
+    description: str = ""
+
+
+class ApprovalActionRequest(BaseModel):
+    target: str
+    target_id: str
+    content_hash: str
+    reason: str = ""
+
+
+class JobSubmitRequest(BaseModel):
+    run_id: str
+    job_type: str = "TTS"
+    provider_id: str
+    requires_gpu: bool = False
+    vram_mb: int = 0
+    params: dict = Field(default_factory=dict)
+
+
+_topic_engine = None
+_approval_store = ApprovalStore()
+_job_scheduler = JobScheduler()
+_policy_registry = create_default_registry()
+
+
+def _get_topic_engine():
+    global _topic_engine
+    if _topic_engine is None:
+        from media_studio.topics import TopicEngine
+    return _topic_engine
+
+
+@app.post("/api/v2/topics/batch")
+def create_topic_batch(body: TopicBatchRequest, auth: Auth, session=Depends(_get_session)):
+    auth.require_permission(Permission.RUN_CREATE)
+    batch = create_batch(session, body.channel_id, auth.tenant_id)
+    topics = get_batch_topics(session, batch.id)
+    return {
+        "batch_id": batch.id,
+        "channel_id": body.channel_id,
+        "topics": [
+            {"id": t.id, "title": t.title, "status": t.status}
+            for t in topics
+        ],
+    }
+
+
+@app.post("/api/v2/topics/{topic_id}/approve")
+def approve_topic_endpoint(topic_id: str, body: TopicActionRequest, auth: Auth, session=Depends(_get_session)):
+    auth.require_permission(Permission.RUN_CREATE)
+    topic = approve_topic(session, topic_id)
+    return {"id": topic.id, "status": topic.status}
+
+
+@app.post("/api/v2/topics/{topic_id}/reject")
+def reject_topic_endpoint(topic_id: str, body: TopicActionRequest, auth: Auth, session=Depends(_get_session)):
+    auth.require_permission(Permission.RUN_CREATE)
+    topic = reject_topic(session, topic_id, reason=body.reason or "")
+    return {"id": topic.id, "status": topic.status}
+
+
+@app.post("/api/v2/topics/custom")
+def submit_custom(body: CustomTopicRequest, auth: Auth, session=Depends(_get_session)):
+    auth.require_permission(Permission.RUN_CREATE)
+    batch = create_batch(session, body.channel_id, auth.tenant_id)
+    topic = submit_custom_topic(session, batch.id, body.title, body.description)
+    return {"batch_id": batch.id, "topic_id": topic.id, "title": topic.title}
+
+
+@app.post("/api/v2/approvals/request")
+def request_approval(body: ApprovalActionRequest, auth: Auth):
+    rec = _approval_store.request_approval(
+        run_id=body.target_id,
+        target=body.target,
+        target_id=body.target_id,
+        content_hash=body.content_hash,
+        reviewer_id=auth.user_id,
+    )
+    return {"approval_id": rec.id, "status": rec.status, "revision": rec.revision}
+
+
+@app.post("/api/v2/approvals/{approval_id}/approve")
+def approve_approval(approval_id: str, auth: Auth):
+    auth.require_permission(Permission.APPROVE_TOPIC)
+    rec = _approval_store.approve(approval_id, auth.user_id, auth.role.value)
+    return {"id": rec.id, "status": rec.status}
+
+
+@app.post("/api/v2/approvals/{approval_id}/reject")
+def reject_approval(approval_id: str, body: TopicActionRequest, auth: Auth):
+    auth.require_permission(Permission.APPROVE_TOPIC)
+    if not body.reason:
+        raise HTTPException(400, "Rejection requires a reason")
+    rec = _approval_store.reject(approval_id, auth.user_id, auth.role.value, body.reason)
+    return {"id": rec.id, "status": rec.status}
+
+
+@app.get("/api/v2/approvals/{run_id}/pending")
+def pending_approvals(run_id: str, auth: Auth):
+    pending = _approval_store.pending_for_run(run_id)
+    return [
+        {"id": r.id, "target": r.target, "revision": r.revision, "bound_hash": r.bound_hash}
+        for r in pending
+    ]
+
+
+@app.post("/api/v2/jobs/submit")
+def submit_job(body: JobSubmitRequest, auth: Auth):
+    auth.require_permission(Permission.RUN_TRANSITION)
+    job = Job(
+        run_id=body.run_id,
+        job_type=body.job_type,
+        provider_id=body.provider_id,
+        requires_gpu=body.requires_gpu,
+        vram_mb=body.vram_mb,
+        params=body.params,
+    )
+    _job_scheduler.submit(job)
+    return {"job_id": job.id, "status": job.status, "queue_size": _job_scheduler.queue_size()}
+
+
+@app.post("/api/v2/jobs/{job_id}/complete")
+def complete_job(job_id: str, auth: Auth):
+    auth.require_permission(Permission.RUN_TRANSITION)
+    job = _job_scheduler.complete(job_id)
+    return {"job_id": job.id, "status": job.status}
+
+
+@app.post("/api/v2/jobs/{job_id}/fail")
+def fail_job(job_id: str, body: TopicActionRequest, auth: Auth):
+    auth.require_permission(Permission.RUN_TRANSITION)
+    job = _job_scheduler.fail(job_id, body.reason or "unknown")
+    return {"job_id": job.id, "status": job.status, "error": job.error}
+
+
+@app.get("/api/v2/jobs/summary")
+def jobs_summary(auth: Auth):
+    return _job_scheduler.summary()
+
+
+@app.get("/api/v2/policy")
+def list_policies(auth: Auth):
+    return [
+        {"id": r.id, "category": r.category, "title": r.title, "severity": r.severity}
+        for r in _policy_registry.rules.values()
+    ]
+
+
+@app.get("/api/v2/policy/health")
+def policy_health(auth: Auth):
+    stale = _policy_registry.check_freshness()
+    critical = _policy_registry.has_critical_stale()
+    return {"stale_rules": len(stale), "has_critical_stale": critical, "total_rules": len(_policy_registry.rules)}
+
+
+@app.get("/api/v2/editorial/score")
+def editorial_score(title: str, auth: Auth, description: str = ""):
+    result = score_topic(title, description)
+    return result
 
 
 @app.exception_handler(PermissionError)
