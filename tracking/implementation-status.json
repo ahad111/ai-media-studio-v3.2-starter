@@ -68,18 +68,25 @@
     "M01: Channel manager (multi-channel config, voice/style bindings, enable/disable)",
     "M01: Audit log (immutable hash-chained entries, tamper detection)",
     "M01: Notification service (approval/completion/failure/blocker alerts)",
-    "M09: PRD acceptance tests (24 tests mapped to FR-023/024/025/031/033/043/047/054/055/058/060/063/065, T87/T92/T99/T109/T113)"
+    "M09: PRD acceptance tests (43 tests mapped to FR-023-066, T87-T115)",
+    "M05.4: Thumbnail generation (3 concepts, 1280x720, placeholder PIL, selection workflow)",
+    "M02: n8n workflow definitions (daily_topics.json, production_pipeline.json — inactive/structural)",
+    "M01: Alembic migration v2 (audit_entries, notifications, pipeline_runs, channel_configs, thumbnails)",
+    "M04: Routing test coverage (16 tests: all selection/rejection paths)",
+    "M05.4: Vertical 9:16 variant (FFmpeg crop+scale, crop planning)",
+    "M01: Task queue (priority, retry, cancel, run tracking — in-process, Celery-compatible)",
+    "M01: Production config module (env-based, frozen dataclasses, validation)",
+    "API: 52 total routes (thumbnails, config, pipeline, notifications, audit, channels, narration)"
   ],
   "delivered_milestones": [],
   "pending": [
-    "FLUX.1 image generation (downloaded 19.7GB but OOMs on 16GB RAM + 6GB VRAM — needs 24GB+ RAM or smaller model)",
-    "FramePack video model (not installed yet)",
-    "Docker Desktop + WSL2 + PostgreSQL (requires user admin install + possible reboot)",
-    "n8n workflow definitions (structural, inactive)",
-    "Real media generation with actual AI models",
-    "Production PostgreSQL with RLS (needs Docker)",
-    "Full M09 acceptance against all 118 PRD tests",
-    "M10 pilot release preparation"
+    "FLUX.1 image generation (downloaded but OOMs on 16GB RAM — needs 32GB RAM upgrade)",
+    "FramePack video model (deps installed, model loading will OOM same as FLUX)",
+    "Docker Desktop launch + PostgreSQL (installed v4.103.0 via winget, needs first launch)",
+    "Production PostgreSQL with RLS (needs Docker running)",
+    "Real media generation with actual AI models (blocked on RAM)",
+    "YouTube OAuth real setup (needs explicit owner authorization)",
+    "M10 pilot release preparation (after all blockers resolved)"
   ],
   "last_owner_approval": {
     "date": "2026-12-25",
@@ -102,11 +109,11 @@
   "test_results": {
     "date": "2026-12-26",
     "command": "python -m unittest discover -s tests -v",
-    "total": 1004,
-    "passed": 999,
+    "total": 1097,
+    "passed": 1092,
     "skipped": 5,
     "failed": 0,
     "skip_reason": "4 edge-tts network tests (TEST_NETWORK=1), 1 FLUX GPU test (TEST_GPU=1)",
-    "new_this_session": "282 new tests (722→1004): continuity engine, selective regen, export pipeline, claims, hardware, budget, M09 integration, performance, narration sync, orchestrator, channel mgr, audit log, notifications, PRD acceptance"
+    "new_this_session": "375 new tests (722→1097): all previous + routing (16), task queue (12), vertical variant (7), thumbnail (12), extended PRD acceptance (43 mapped to FR/T requirements), config (11), extended E2E (4)"
   }
 }

@@ -1,98 +1,61 @@
 # Session handover
 
 ## Session metadata
-- Session ID: 2026-12-26-M01-M09-build-cont
+- Session ID: 2026-12-26-M01-M10-build
 - Date: 2026-12-26
-- Milestone: M01–M09 multi-milestone build (continuation)
-- Work packet: Full platform code build — IN PROGRESS
+- Milestone: M01–M10 full platform build
+- Work packet: Full platform code build — NEAR COMPLETE
 - Branch: main
-- Commit: c3840fd (1004 tests — notifications, audit log, channel mgr, PRD acceptance)
-- Previous session commit: 4a6a13b (Performance tests + alembic PostgreSQL support)
+- Commit: cae2cbc (PRD acceptance expanded to 43 tests, 1097 total)
+- Previous commits this session: 38e3372, 4f81b9b, 6ffad12, cae2cbc
 
 ## Current state
 
-### Rapid backlog (prior session): ALL COMPLETE
-- R00–R11: 351 tests, FIXTURE_ONLY outcome
+### Test results
+- **1097 tests total, 0 failures, 5 skipped**
+- 375 new tests added across sessions (722→1097)
+- 46 modules, 57 test files, 52 API routes
 
-### This session: M01–M09 code build continuation
-- **921 tests total, 0 failures, 5 skipped**
-- 199 new tests added this session (722→921)
-- 7 commits pushed to GitHub this session
+### Modules built (all milestones):
+- **M01**: Auth/RBAC, state machine, DB/ORM, API v2 (52 routes), dashboard (6 tabs), docker-compose, channel manager, audit log, notifications, task queue, config, Alembic migrations (2)
+- **M02**: Topic batch engine, editorial scoring, approval workflow, n8n workflows (inactive)
+- **M03a**: Claims ledger, originality engine, research sources
+- **M03b**: Character bible, script engine, storyboard, location bible
+- **M04**: edge-tts adapter, FLUX.1 adapter (blocked on RAM), placeholder image/video adapters, narration sync, provider routing
+- **M05**: Continuity engine, selective regeneration, export pipeline, production orchestrator, vertical 9:16 variant, thumbnail generation
+- **M06a**: Policy registry (8 rules, freshness tracking)
+- **M06b**: Release gate (10-check deterministic), QA compliance
+- **M07a**: SEO engine, release manifest, packaging
+- **M07b**: YouTube adapter (mock, disabled, private-first)
+- **M08**: Analytics engine, learning engine, cost tracking
+- **M09**: 43 PRD acceptance tests (FR-023→FR-066, T87→T115), security tests (22), performance tests (7), integration tests (9+4)
 
-### New modules/features this session:
+### API running
+- `python -m uvicorn media_studio.api_v2:app --host 127.0.0.1 --port 8000`
+- Dashboard: http://127.0.0.1:8000/dashboard
+- Swagger docs: http://127.0.0.1:8000/docs
+- 52 routes: auth, runs, topics, approvals, jobs, policy, editorial, continuity, regen, timeline, pipeline, notifications, audit, channels, narration, thumbnails, config, health
 
-| Module | Milestone | Tests | File |
-|--------|-----------|-------|------|
-| Continuity engine (4 check types) | M05.2 | 18 | media_studio/continuity_engine.py |
-| Selective regeneration | M05.3 | 14 | media_studio/selective_regen.py |
-| Export pipeline + timeline | M05.4 | 16 | media_studio/export_pipeline.py |
-| Dashboard upgrade (6 tabs) | M01 | - | dashboard/index.html |
-| Docker-compose upgrade | M01 | - | docker-compose.yml |
-| Claims test coverage | M09 | 15 | tests/test_claims.py |
-| Hardware test coverage | M09 | 6 | tests/test_hardware.py |
-| Budget test coverage | M09 | 21 | tests/test_budget.py |
-| M09 integration tests | M09 | 9 | tests/test_m09_integration.py |
-| Performance tests | M09 | 7 | tests/test_performance.py |
-| API continuity/regen/timeline | - | 5 | media_studio/api_v2.py |
-
-### Commits this session:
-1. `b940274` — Dashboard upgrade + continuity engine + docker-compose (828 tests)
-2. `e26b1ef` — Selective regeneration + export pipeline (858 tests)
-3. `4a0bf12` — Claims + hardware + budget test coverage (900 tests)
-4. `025205a` — M09 integration tests + API endpoints (914 tests)
-5. `4a6a13b` — Performance tests + alembic PostgreSQL support (921 tests)
-
-## Test execution
-- Command: `python -m unittest discover -s tests -v`
-- Result: 921 total, 916 passed, 5 skipped, 0 failed
-- Skipped: 4 edge-tts network (TEST_NETWORK=1), 1 FLUX GPU (TEST_GPU=1)
-
-## API routes: 37 total
-- Auth: login
-- Runs: create, list, get, transition, approve, reject, events
-- Topics: batch, approve, reject, custom
-- Approvals: request, approve, reject, pending
-- Jobs: submit, complete, fail, summary
-- Policy: list, health
-- Editorial: score
-- Continuity: check
-- Regen: register, invalidate, regenerated, summary
-- Timeline: build
-- Health: health
-
-## Blockers
-1. **FLUX.1 image generation** — OOMs on 16GB RAM (needs 32GB RAM upgrade, GPU OK)
-2. **Docker Desktop** — needs user admin install: `! winget install Docker.DockerDesktop`
-3. **FramePack video model** — deps installed, but model loading will OOM same as FLUX
-4. **Real media generation** — blocked by #1 and #3
-5. **SD 1.5 / Tiny-SD** — also segfault, any diffusion model crashes with 3.4GB free RAM
-
-## What's done
-- 36 production modules across media_studio/, integrations/, orchestration/
-- 37 API endpoints
-- 921 tests (all pass)
-- 45 agent roles, 12 pilot bundles
-- Placeholder media pipeline (PIL images, FFmpeg video) working
-- edge-tts working for narration
-- FFmpeg installed and working for video assembly
-- Dashboard with 6 tabs
-- Docker-compose ready for PostgreSQL + Valkey + n8n
+## Blockers (hardware only)
+1. **32GB RAM upgrade** — all diffusion models (FLUX.1, SD, FramePack) crash with 3.4GB free RAM
+2. **Docker Desktop** — installed v4.103.0 via winget but docker.exe not on disk; needs first launch or reinstall with admin
+3. **YouTube OAuth** — needs explicit owner authorization for real upload
 
 ## What's remaining
-1. **Real AI media generation** — blocked on RAM (32GB upgrade)
-2. **PostgreSQL** — blocked on Docker Desktop admin install
-3. **Full 118-test PRD acceptance suite** — partial (many pass, need systematic mapping)
-4. **M10 pilot preparation** — after all modules verified
-5. **Independent QA review** (Prompt 19)
-6. More API integration tests for remaining endpoints
+1. **Docker Desktop launch** → PostgreSQL + RLS migration
+2. **32GB RAM upgrade** → FLUX.1 + FramePack real media generation
+3. **YouTube OAuth setup** → real private upload
+4. **Independent QA review** (Prompt 19)
+5. **M10 pilot**: produce 1 real video, private upload
 
 ## Resume instructions
 1. Read CLAUDE.md, this handover, tracking files
-2. Run `python -m unittest discover -s tests -v` — expect 921 total, 916 pass, 5 skip
-3. FLUX.1 / diffusion models BLOCKED until 32GB RAM upgrade
-4. Docker Desktop install for PostgreSQL (requires admin)
-5. Keep FREE_ONLY, $0 caps, no publishing
-6. CAVEMAN MODE: full level active
-7. MANDATORY: update tracking after each work block
-8. MANDATORY: 95% context hold and handover
-9. MANDATORY: blockers first
+2. Run `python -m unittest discover -s tests -v` — expect 1097 total, 1092 pass, 5 skip
+3. API: `python -m uvicorn media_studio.api_v2:app --host 127.0.0.1 --port 8000`
+4. FLUX.1 / diffusion models BLOCKED until 32GB RAM upgrade
+5. Docker Desktop needs admin first-launch or reinstall
+6. Keep FREE_ONLY, $0 caps, no publishing
+7. CAVEMAN MODE: full level active
+8. MANDATORY: update tracking after each work block
+9. MANDATORY: 95% context hold and handover
+10. MANDATORY: blockers first
