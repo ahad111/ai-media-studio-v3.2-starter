@@ -1,0 +1,147 @@
+{
+  "meta": {
+    "id": "WF03",
+    "name": "Production Pipeline",
+    "description": "Structural inactive workflow. Orchestrates full production: approved topic -> research -> script -> media -> review -> release.",
+    "status": "INACTIVE",
+    "version": "1.0.0",
+    "requires_activation": true,
+    "notes": "Structural only. Does NOT execute until explicitly activated. All provider calls route through fixture/mock layer."
+  },
+  "nodes": [
+    {
+      "id": "topic_approved",
+      "type": "n8n-nodes-base.webhook",
+      "parameters": {
+        "path": "/webhook/topic-approved",
+        "httpMethod": "POST"
+      },
+      "position": [100, 300],
+      "notes": "Triggered when owner approves a topic via dashboard."
+    },
+    {
+      "id": "create_run",
+      "type": "n8n-nodes-base.httpRequest",
+      "parameters": {
+        "url": "http://127.0.0.1:8000/api/v2/runs",
+        "method": "POST",
+        "body": {
+          "topic_id": "={{$json.topic_id}}",
+          "channel_id": "={{$json.channel_id}}"
+        }
+      },
+      "position": [300, 300]
+    },
+    {
+      "id": "research_phase",
+      "type": "n8n-nodes-base.httpRequest",
+      "parameters": {
+        "url": "http://127.0.0.1:8000/api/v2/runs/={{$json.run_id}}/research",
+        "method": "POST"
+      },
+      "position": [500, 300],
+      "notes": "Triggers research agents. Owner-provided content only in FREE_ONLY mode."
+    },
+    {
+      "id": "script_phase",
+      "type": "n8n-nodes-base.httpRequest",
+      "parameters": {
+        "url": "http://127.0.0.1:8000/api/v2/runs/={{$json.run_id}}/script",
+        "method": "POST"
+      },
+      "position": [700, 300],
+      "notes": "Script generation with character/location bibles."
+    },
+    {
+      "id": "owner_script_review",
+      "type": "n8n-nodes-base.noOp",
+      "parameters": {},
+      "position": [900, 300],
+      "notes": "Interrupt: wait for owner approval of script. LangGraph interrupt handles this."
+    },
+    {
+      "id": "media_production",
+      "type": "n8n-nodes-base.httpRequest",
+      "parameters": {
+        "url": "http://127.0.0.1:8000/api/v2/runs/={{$json.run_id}}/produce",
+        "method": "POST"
+      },
+      "position": [1100, 300],
+      "notes": "Voice, image, video generation via local providers."
+    },
+    {
+      "id": "assembly",
+      "type": "n8n-nodes-base.httpRequest",
+      "parameters": {
+        "url": "http://127.0.0.1:8000/api/v2/runs/={{$json.run_id}}/assemble",
+        "method": "POST"
+      },
+      "position": [1300, 300],
+      "notes": "FFmpeg assembly with real assets."
+    },
+    {
+      "id": "qa_review",
+      "type": "n8n-nodes-base.httpRequest",
+      "parameters": {
+        "url": "http://127.0.0.1:8000/api/v2/runs/={{$json.run_id}}/qa",
+        "method": "POST"
+      },
+      "position": [1500, 300],
+      "notes": "Originality, compliance, rights, disclosure checks."
+    },
+    {
+      "id": "release_gate",
+      "type": "n8n-nodes-base.httpRequest",
+      "parameters": {
+        "url": "http://127.0.0.1:8000/api/v2/runs/={{$json.run_id}}/release-gate",
+        "method": "POST"
+      },
+      "position": [1700, 300],
+      "notes": "10-check deterministic gate. All must pass."
+    },
+    {
+      "id": "gate_check",
+      "type": "n8n-nodes-base.if",
+      "parameters": {
+        "conditions": {
+          "boolean": [{"value1": "={{$json.release_allowed}}", "value2": true}]
+        }
+      },
+      "position": [1900, 300]
+    },
+    {
+      "id": "package",
+      "type": "n8n-nodes-base.httpRequest",
+      "parameters": {
+        "url": "http://127.0.0.1:8000/api/v2/runs/={{$json.run_id}}/package",
+        "method": "POST"
+      },
+      "position": [2100, 200],
+      "notes": "SEO, thumbnail, release manifest."
+    },
+    {
+      "id": "gate_blocked",
+      "type": "n8n-nodes-base.noOp",
+      "parameters": {},
+      "position": [2100, 400],
+      "notes": "Gate failed. Run stays in REVIEWING state for owner action."
+    }
+  ],
+  "connections": {
+    "topic_approved": {"main": [[{"node": "create_run", "type": "main", "index": 0}]]},
+    "create_run": {"main": [[{"node": "research_phase", "type": "main", "index": 0}]]},
+    "research_phase": {"main": [[{"node": "script_phase", "type": "main", "index": 0}]]},
+    "script_phase": {"main": [[{"node": "owner_script_review", "type": "main", "index": 0}]]},
+    "owner_script_review": {"main": [[{"node": "media_production", "type": "main", "index": 0}]]},
+    "media_production": {"main": [[{"node": "assembly", "type": "main", "index": 0}]]},
+    "assembly": {"main": [[{"node": "qa_review", "type": "main", "index": 0}]]},
+    "qa_review": {"main": [[{"node": "release_gate", "type": "main", "index": 0}]]},
+    "release_gate": {"main": [[{"node": "gate_check", "type": "main", "index": 0}]]},
+    "gate_check": {
+      "main": [
+        [{"node": "package", "type": "main", "index": 0}],
+        [{"node": "gate_blocked", "type": "main", "index": 0}]
+      ]
+    }
+  }
+}

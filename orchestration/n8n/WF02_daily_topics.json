@@ -1,0 +1,78 @@
+{
+  "meta": {
+    "id": "WF02",
+    "name": "Daily Topic Batch",
+    "description": "Structural inactive workflow definition. Triggers daily topic generation and routes to owner approval.",
+    "status": "INACTIVE",
+    "version": "1.0.0",
+    "requires_activation": true,
+    "notes": "This workflow is a structural definition only. It does NOT execute until explicitly activated by the owner with proper n8n installation."
+  },
+  "schedule": {
+    "cron": "0 8 * * *",
+    "timezone": "UTC",
+    "description": "Daily at 08:00 UTC"
+  },
+  "nodes": [
+    {
+      "id": "trigger",
+      "type": "n8n-nodes-base.cron",
+      "parameters": {
+        "rule": {
+          "interval": [{"field": "cronExpression", "expression": "0 8 * * *"}]
+        }
+      },
+      "position": [100, 200]
+    },
+    {
+      "id": "generate_topics",
+      "type": "n8n-nodes-base.httpRequest",
+      "parameters": {
+        "url": "http://127.0.0.1:8000/api/v2/topics/generate",
+        "method": "POST",
+        "authentication": "headerAuth",
+        "headerName": "X-Session-Token",
+        "body": {
+          "channel_id": "{{$json.channel_id}}",
+          "count": 5
+        }
+      },
+      "position": [300, 200],
+      "notes": "Calls local API to generate topic batch. Localhost only."
+    },
+    {
+      "id": "check_batch",
+      "type": "n8n-nodes-base.if",
+      "parameters": {
+        "conditions": {
+          "boolean": [{"value1": "={{$json.batch_id}}", "operation": "isNotEmpty"}]
+        }
+      },
+      "position": [500, 200]
+    },
+    {
+      "id": "notify_owner",
+      "type": "n8n-nodes-base.noOp",
+      "parameters": {},
+      "position": [700, 150],
+      "notes": "Placeholder: send notification to owner dashboard. No external services."
+    },
+    {
+      "id": "log_failure",
+      "type": "n8n-nodes-base.noOp",
+      "parameters": {},
+      "position": [700, 300],
+      "notes": "Placeholder: log batch generation failure."
+    }
+  ],
+  "connections": {
+    "trigger": {"main": [[{"node": "generate_topics", "type": "main", "index": 0}]]},
+    "generate_topics": {"main": [[{"node": "check_batch", "type": "main", "index": 0}]]},
+    "check_batch": {
+      "main": [
+        [{"node": "notify_owner", "type": "main", "index": 0}],
+        [{"node": "log_failure", "type": "main", "index": 0}]
+      ]
+    }
+  }
+}
