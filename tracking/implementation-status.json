@@ -51,7 +51,18 @@
     "M08: Analytics engine (metric snapshots, cost tracking, channel health, video comparison)",
     "M08: Learning engine (topic/format performance, recommendations requiring owner approval)",
     "M09: Production E2E test (full pipeline: topic → editorial → production → upload, rejection flow, authorization gates)",
-    "M09: Security tests (22 cases: secrets, tenant isolation, injection, RBAC bypass, YouTube safety, disclosure enforcement)"
+    "M09: Security tests (22 cases: secrets, tenant isolation, injection, RBAC bypass, YouTube safety, disclosure enforcement)",
+    "M05.2: Continuity engine (location, character, temporal, weather checks between adjacent clips)",
+    "M05.3: Selective regeneration (dependency graph, cascade invalidation, approval tracking, regeneration plans)",
+    "M05.4: Export pipeline (manifest with artifact hashes, timeline assembly, JSON export, immutable packaging)",
+    "M05: Dashboard upgrade (6 tabs: Runs, Topics, Jobs, Policy, Approvals, Budget with VRAM stats)",
+    "M01: Docker-compose upgrade (healthchecks, Valkey cache, n8n depends_on postgres)",
+    "M09: Claims test coverage (15 tests: lifecycle, verify/dispute/retract, topic filtering)",
+    "M09: Hardware test coverage (6 tests: VRAM fit checks, snapshot fields)",
+    "M09: Budget test coverage (21 tests: cap enforcement, paid approval, idempotency, reconciliation)",
+    "M09: Integration tests (9 cross-module: continuity→export, timeline→SEO, analytics, learning, originality)",
+    "M09: Performance tests (7 tests: job scheduler scale, GPU serialization, concurrent budget, 50-scene cascade)",
+    "M09: API continuity/regen/timeline endpoints (7 new routes, total 37 API routes)"
   ],
   "delivered_milestones": [],
   "pending": [
@@ -85,11 +96,11 @@
   "test_results": {
     "date": "2026-12-26",
     "command": "python -m unittest discover -s tests -v",
-    "total": 722,
-    "passed": 717,
+    "total": 921,
+    "passed": 916,
     "skipped": 5,
     "failed": 0,
     "skip_reason": "4 edge-tts network tests (TEST_NETWORK=1), 1 FLUX GPU test (TEST_GPU=1)",
-    "new_this_session": "371 new tests across 14 new test files"
+    "new_this_session": "199 new tests (722→921): continuity engine, selective regen, export pipeline, claims, hardware, budget, M09 integration, performance, API expansion"
   }
 }
