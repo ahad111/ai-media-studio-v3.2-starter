@@ -1,13 +1,15 @@
 {
   "record_type": "starter_mock_only",
   "date": "2026-12-25",
-  "environment": "3.12.16",
+  "environment": "3.15.3",
   "command": "python -m unittest discover -s tests -v",
-  "status": "PASS",
-  "executed": 68,
-  "passed": 68,
+  "status": "PASS_WITH_SKIPS",
+  "executed": 351,
+  "passed": 348,
   "failed": 0,
-  "skipped": 0,
+  "skipped": 3,
+  "skipped_tests": ["test_health", "test_invalid_unknown_run", "test_mock_end_to_end"],
+  "skip_reason": "Optional API dependencies (fastapi/uvicorn) not installed",
   "test_names": [
     "test_health",
     "test_invalid_unknown_run",
@@ -81,7 +83,8 @@
   "evidence": "tracking/evidence/mock-tests.txt",
   "limitations": [
     "118 production acceptance tests NOT_RUN",
-    "35 new tests exercise synthetic routing and SQLite fixture budget ledger, not real spend or production authorization",
+    "35 routing/budget tests exercise synthetic routing and SQLite fixture budget ledger, not real spend or production authorization",
+    "27 contract tests validate frozen dataclass invariants, not actual media production",
     "No actual character visuals, speech, lip-sync, rendered video or publishing",
     "No production DB, LangGraph/n8n wiring, hardware benchmarks, model licensing approvals, real APIs, dashboard or real 48-hour pilot"
   ],

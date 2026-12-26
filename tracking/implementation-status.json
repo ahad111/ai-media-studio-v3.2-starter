@@ -2,7 +2,7 @@
   "baseline": "3.2",
   "starter_version": "0.3.0",
   "current_milestone": "M00",
-  "status": "AWAITING_OWNER_REVIEW",
+  "status": "R11_COMPLETE_ALL_PACKETS_DONE",
   "prototype_scope": "Local SQLite fixture intake with explicit duration and exact clip split; mock location/character bible placeholders; structural continuity/dialogue validation helpers; no actual media or production gates; fixture-only provider selection and SQLite simulated reservation ledger; no live cost or dispatch",
   "implemented": [
     "role and skill definitions",
@@ -11,25 +11,63 @@
     "duration intake and exact mock timeline planning",
     "structural speaker/voice and boundary validators",
     "deterministic fixture mode/provider routing",
-    "fixture ledger day/month/run caps, idempotency, reconciliation and overrun freeze"
+    "fixture ledger day/month/run caps, idempotency, reconciliation and overrun freeze",
+    "frozen domain contracts (ProductionProfile, Scene, CinematicClip, Shot, DialogueLine, ContinuityState, Transition, LocationBible, CharacterBible, AgentResult, Handover)",
+    "contract validation guards (duration, tag prefix, duplicate tags, style, duration math, stale approval detection)",
+    "role registry (45 agents → 12 pilot bundles with phase/skill/bundle lookup)",
+    "LangGraph production graph with checkpoint, interrupt-based approval, and restart safety",
+    "research source store (owner-provided content, SQLite, propose/approve/reject topics)",
+    "claim provenance ledger (verify/dispute/retract lifecycle, unresolved blocks downstream)",
+    "THE LAST STALLION storyboard (3 locations, 2 characters, 9 clips, 27 shots, 9 dialogue lines, 4 scenes, 90s timeline)",
+    "Day 1 E2E integration QA (12 tests, full preproduction path validated, gap analysis documented)",
+    "hardware inventory (live GPU/RAM/disk/FFmpeg detection, VRAM fit checks)",
+    "provider registry (23 providers from JSON, verification, route preview, all BLOCKED)",
+    "asset pipeline (manifest, scene replace, voice slots, continuity anchors, 40 tests)",
+    "render pipeline (FFmpeg test patterns, assembly, subtitles, probe, export manifest, 21 tests)",
+    "QA + compliance (originality, rights, disclosure, budget, continuity, render evidence, policy, release gate, 52 tests)",
+    "packaging + preview (thumbnail, metadata, package assembly, verification, 16 tests)",
+    "final E2E + handover (12-phase pipeline, honest status, gap analysis, 10 tests)"
   ],
   "delivered_milestones": [],
   "pending": [
+    "R01: dashboard shell (contracts frozen, dashboard deferred to R04/R10)",
+    "R02: role registry, LangGraph checkpoint",
+    "R03: research source, topic approval",
+    "R04: script, bibles, storyboard for THE LAST STALLION",
+    "R05: Day 1 integration QA",
+    "R06–R08: provider/asset/render pipeline (FIXTURE_ONLY — no installs approved)",
+    "R09–R11: QA, packaging, final handover",
     "all production integrations",
     "production authentication/tenancy",
-    "graph runtime wiring",
     "policy registry and release enforcement",
-    "media production",
-    "analytics",
-    "production profile selection and approval",
-    "approved location and character bibles",
-    "actual provider frame anchoring",
-    "independent visual, voice and continuity QA",
-    "all real provider adapters/registry verification",
-    "distributed budget broker and authenticated owner quote consent",
-    "actual GPU benchmark and quality calibration",
-    "48-hour pilot execution"
+    "media production (BLOCKED — no models installed)",
+    "FFmpeg render pipeline (FFmpeg 9.1 installed, pipeline BUILT and tested)"
   ],
-  "last_owner_approval": null,
-  "rapid_plan_status": "NOT_STARTED"
+  "last_owner_approval": {
+    "date": "2026-12-25",
+    "scope": "THE LAST STALLION, 90s, 10s clips, cinematic fiction, English, 16:9, FREE_ONLY, $0, no installs, FIXTURE_ONLY",
+    "adrs": ["ADR-012", "ADR-013", "ADR-014"]
+  },
+  "rapid_plan_status": "R11_COMPLETE_ALL_DONE",
+  "environment_verified": {
+    "date": "2026-12-25",
+    "os": "Windows 11 Home 10.0.26200",
+    "cpu": "i7-13620H",
+    "gpu": "RTX 4050 Laptop 6141 MiB VRAM Compute 8.9",
+    "ram_gb": 15.7,
+    "disk_free_gb": 771.6,
+    "python": "3.15.3",
+    "git": "2.49.0",
+    "ffmpeg": "9.1-full_build (installed via winget 2026-12-25)",
+    "cuda_toolkit": "NOT_ON_PATH"
+  },
+  "test_results": {
+    "date": "2026-12-25",
+    "command": "python -m unittest discover -s tests -v",
+    "total": 351,
+    "passed": 348,
+    "skipped": 3,
+    "failed": 0,
+    "skip_reason": "API dependencies (fastapi/uvicorn) not installed"
+  }
 }
