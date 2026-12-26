@@ -84,16 +84,19 @@
     "P0: API dotenv loading (auto PostgreSQL when DATABASE_URL set)",
     "P0: DB setup script (tenant + channel seeding)",
     "P0: Demo pipeline script (8-stage flow verified against PostgreSQL)",
-    "M09: Security tests expanded to 34 (audit tamper, notification isolation, API auth required)"
+    "M09: Security tests expanded to 34 (audit tamper, notification isolation, API auth required)",
+    "M01: RLS tenant isolation (Alembic migration v3, 7 tables, app_user role)",
+    "M09: RLS tests (7 tests: policy existence, app_user role, RLS enabled, tenant logic isolation)",
+    "M07b: YouTube adapter tests (22 tests: disabled default, private-first, validation, state transitions, idempotency, cancel, publish gate, stallion flow)"
   ],
   "delivered_milestones": [],
   "pending": [
     "FLUX.1 image generation (downloaded but OOMs on 16GB RAM — needs 32GB RAM upgrade)",
     "FramePack video model (deps installed, model loading will OOM same as FLUX)",
     "Docker Desktop (needs WSL2: wsl --install + reboot, then Docker first launch)",
-    "Row-level security (RLS) policies on PostgreSQL tables",
     "Real media generation with actual AI models (blocked on RAM)",
     "YouTube OAuth real setup (needs explicit owner authorization)",
+    "Independent QA review (Prompt 19)",
     "M10 pilot release preparation (after all blockers resolved)"
   ],
   "last_owner_approval": {
@@ -117,11 +120,11 @@
   "test_results": {
     "date": "2026-12-26",
     "command": "python -m unittest discover -s tests -v",
-    "total": 1109,
-    "passed": 1104,
+    "total": 1138,
+    "passed": 1133,
     "skipped": 5,
     "failed": 0,
     "skip_reason": "4 edge-tts network tests (TEST_NETWORK=1), 1 FLUX GPU test (TEST_GPU=1)",
-    "new_this_session": "387 new tests (722→1109): security expansion (12 new), all previous + routing (16), task queue (12), vertical variant (7), thumbnail (12), extended PRD acceptance (43), config (11), extended E2E (4)"
+    "new_this_session": "416 new tests (722→1138): YouTube adapter (22), RLS isolation (7), security expansion (12), routing (16), task queue (12), vertical variant (7), thumbnail (12), PRD acceptance (43), config (11), E2E (4)"
   }
 }
