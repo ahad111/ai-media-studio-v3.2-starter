@@ -1,8 +1,8 @@
 {
   "baseline": "3.2",
   "starter_version": "0.3.0",
-  "current_milestone": "P0",
-  "status": "P0_ENVIRONMENT_SETUP_IN_PROGRESS",
+  "current_milestone": "M01-M09",
+  "status": "MULTI_MILESTONE_BUILD_IN_PROGRESS",
   "prototype_scope": "Local SQLite fixture intake with explicit duration and exact clip split; mock location/character bible placeholders; structural continuity/dialogue validation helpers; no actual media or production gates; fixture-only provider selection and SQLite simulated reservation ledger; no live cost or dispatch",
   "implemented": [
     "role and skill definitions",
@@ -33,22 +33,36 @@
     "P0: diffusers 0.43.0, transformers 5.27.1, accelerate 1.16.0",
     "P0: FastAPI 0.168.5, SQLAlchemy 2.1.10, Alembic 1.20.1, Uvicorn 0.58.0",
     "P0: HuggingFace authenticated, FLUX.1 access granted",
-    "P0: provider registry updated (24 providers, edge-tts READY, FLUX.1 license verified)"
+    "P0: provider registry updated (24 providers, edge-tts READY, FLUX.1 license verified)",
+    "M01: Alembic migration framework (8 tables: tenants, channels, production_runs, artifacts, approvals, events, agent_jobs, budget_scopes)",
+    "M01: Production API v2 upgrades (pilot login with username/password, title field on runs, dashboard static serving)",
+    "M01: Owner dashboard (dark theme, runs/topics/policy/budget tabs, auth flow, stats bar)",
+    "M01: SQLAlchemy ORM, state machine, auth/RBAC, API v2 (from prior session, now committed)",
+    "M02: Topic batch engine (daily suggestions, editorial scoring, expiry, custom topics, tenant isolation)",
+    "M02: Editorial scoring engine (5-criteria weighted: originality, viewer_value, feasibility, channel_fit, timeliness)",
+    "M03a: Originality engine (similarity detection, reuse checks, viewer payoff, content hashing)",
+    "M03b: Character bible (@Nox protagonist, @Narrator, visual traits, voice mapping, locking)",
+    "M03b: Script engine (scenes, shots, dialogue, camera, continuity references, THE LAST STALLION 3-scene 30s)",
+    "M03b: Location bible (Open Prairie, Ridge Overlook, Valley Floor with time variants)",
+    "M06a: Policy registry (8 rules: 5 YouTube + 3 platform, freshness tracking, impact analysis)",
+    "M06b: Production release gate (10-check deterministic: rights, consent, disclosure, advertiser, community, channel, approval, policy, hash, budget)",
+    "M07a: SEO engine (titles, descriptions, tags, chapters, release manifest with hash binding)",
+    "M07b: YouTube adapter (mock, disabled by default, private-first upload, publish gate with owner+compliance+remote verification)",
+    "M08: Analytics engine (metric snapshots, cost tracking, channel health, video comparison)",
+    "M08: Learning engine (topic/format performance, recommendations requiring owner approval)",
+    "M09: Production E2E test (full pipeline: topic → editorial → production → upload, rejection flow, authorization gates)",
+    "M09: Security tests (22 cases: secrets, tenant isolation, injection, RBAC bypass, YouTube safety, disclosure enforcement)"
   ],
   "delivered_milestones": [],
   "pending": [
-    "R01: dashboard shell (contracts frozen, dashboard deferred to R04/R10)",
-    "R02: role registry, LangGraph checkpoint",
-    "R03: research source, topic approval",
-    "R04: script, bibles, storyboard for THE LAST STALLION",
-    "R05: Day 1 integration QA",
-    "R06–R08: provider/asset/render pipeline (FIXTURE_ONLY — no installs approved)",
-    "R09–R11: QA, packaging, final handover",
-    "all production integrations",
-    "production authentication/tenancy",
-    "policy registry and release enforcement",
-    "media production (BLOCKED — no models installed)",
-    "FFmpeg render pipeline (FFmpeg 9.1 installed, pipeline BUILT and tested)"
+    "FLUX.1 image generation (downloaded 19.7GB but OOMs on 16GB RAM + 6GB VRAM — needs 24GB+ RAM or smaller model)",
+    "FramePack video model (not installed yet)",
+    "Docker Desktop + WSL2 + PostgreSQL (requires user admin install + possible reboot)",
+    "n8n workflow definitions (structural, inactive)",
+    "Real media generation with actual AI models",
+    "Production PostgreSQL with RLS (needs Docker)",
+    "Full M09 acceptance against all 118 PRD tests",
+    "M10 pilot release preparation"
   ],
   "last_owner_approval": {
     "date": "2026-12-25",
@@ -71,10 +85,11 @@
   "test_results": {
     "date": "2026-12-26",
     "command": "python -m unittest discover -s tests -v",
-    "total": 388,
-    "passed": 383,
+    "total": 722,
+    "passed": 717,
     "skipped": 5,
     "failed": 0,
-    "skip_reason": "4 edge-tts network tests (TEST_NETWORK=1), 1 FLUX GPU test (TEST_GPU=1)"
+    "skip_reason": "4 edge-tts network tests (TEST_NETWORK=1), 1 FLUX GPU test (TEST_GPU=1)",
+    "new_this_session": "371 new tests across 14 new test files"
   }
 }
