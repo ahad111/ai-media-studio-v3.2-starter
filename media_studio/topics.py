@@ -148,7 +148,10 @@ def approve_topic(
         .filter(TopicBatch.id == topic.batch_id)
         .first()
     )
-    if batch and batch.expires_at < datetime.now(timezone.utc):
+    exp = batch.expires_at if batch else None
+    if exp is not None and exp.tzinfo is None:
+        exp = exp.replace(tzinfo=timezone.utc)
+    if exp is not None and exp < datetime.now(timezone.utc):
         topic.status = TopicStatus.EXPIRED.value
         session.flush()
         return None
