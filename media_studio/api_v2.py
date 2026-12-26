@@ -4,10 +4,17 @@ Extends the demo API with proper auth, state machine, and DB-backed runs.
 """
 from __future__ import annotations
 
+import os
 from datetime import datetime, timezone
 from typing import Annotated
 
 from pathlib import Path
+
+try:
+    from dotenv import load_dotenv
+    load_dotenv(Path(__file__).resolve().parent.parent / ".env")
+except ImportError:
+    pass
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
