@@ -16,6 +16,9 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from media_studio.approvals import ApprovalStore, ApprovalTarget
+from media_studio.continuity_engine import ClipState, run_continuity_check
+from media_studio.selective_regen import RegenerationTracker, SceneAsset
+from media_studio.export_pipeline import ExportManifest, build_timeline, timeline_to_json
 from media_studio.auth import AuthStore, Identity, Permission, Role
 from media_studio.editorial import score_topic
 from media_studio.job_scheduler import Job, JobScheduler
@@ -525,6 +528,84 @@ def policy_health(auth: Auth):
 def editorial_score(title: str, auth: Auth, description: str = ""):
     result = score_topic(title, description)
     return result
+
+
+_regen_tracker = RegenerationTracker()
+
+
+class ContinuityRequest(BaseModel):
+    run_id: str
+    clips: list[dict] = Field(default_factory=list)
+
+
+class RegenRegisterRequest(BaseModel):
+    scene_id: str
+    depends_on: list[str] = Field(default_factory=list)
+
+
+class RegenInvalidateRequest(BaseModel):
+    scene_id: str
+    reason: str = "manual invalidation"
+
+
+class TimelineRequest(BaseModel):
+    clips: list[dict] = Field(default_factory=list)
+
+
+@app.post("/api/v2/continuity/check")
+def continuity_check(req: ContinuityRequest, auth: Auth):
+    clips = []
+    for c in req.clips:
+        clips.append(ClipState(
+            clip_id=c.get("clip_id", ""),
+            scene_index=c.get("scene_index", 0),
+            location=c.get("location", ""),
+            time_of_day=c.get("time_of_day", ""),
+            characters_present=c.get("characters_present", []),
+            weather=c.get("weather", ""),
+        ))
+    report = run_continuity_check(req.run_id, clips)
+    return {
+        "run_id": report.run_id,
+        "overall": report.overall,
+        "total_checks": len(report.checks),
+        "failures": len(report.failures),
+        "warnings": len(report.warnings),
+        "checks": [
+            {"from": ch.from_clip, "to": ch.to_clip, "type": ch.check_type,
+             "status": ch.status, "detail": ch.detail}
+            for ch in report.checks
+        ],
+    }
+
+
+@app.post("/api/v2/regen/register")
+def regen_register(req: RegenRegisterRequest, auth: Auth):
+    node = _regen_tracker.register_scene(req.scene_id, req.depends_on)
+    return {"scene_id": node.scene_id, "depends_on": node.depends_on, "invalidated": node.invalidated}
+
+
+@app.post("/api/v2/regen/invalidate")
+def regen_invalidate(req: RegenInvalidateRequest, auth: Auth):
+    invalidated = _regen_tracker.invalidate(req.scene_id, req.reason)
+    return {"invalidated": invalidated, "plan": _regen_tracker.regeneration_plan()}
+
+
+@app.post("/api/v2/regen/{scene_id}/regenerated")
+def regen_mark_done(scene_id: str, auth: Auth):
+    _regen_tracker.mark_regenerated(scene_id)
+    return {"scene_id": scene_id, "invalidated": False}
+
+
+@app.get("/api/v2/regen/summary")
+def regen_summary(auth: Auth):
+    return _regen_tracker.summary()
+
+
+@app.post("/api/v2/timeline/build")
+def build_timeline_endpoint(req: TimelineRequest, auth: Auth):
+    entries = build_timeline(req.clips)
+    return {"entries": timeline_to_json(entries), "total_duration_s": entries[-1].end_s if entries else 0}
 
 
 @app.exception_handler(PermissionError)

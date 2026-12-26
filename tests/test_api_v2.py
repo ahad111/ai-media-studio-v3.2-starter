@@ -349,5 +349,74 @@ class TestEditorialApi(TestApiV2):
         self.assertIn("disclaimer", data)
 
 
+class TestContinuityApi(TestApiV2):
+    def test_check_pass(self):
+        token = self._login()
+        resp = self.client.post("/api/v2/continuity/check", json={
+            "run_id": "run-1",
+            "clips": [
+                {"clip_id": "c1", "scene_index": 0, "location": "prairie", "time_of_day": "dawn"},
+                {"clip_id": "c2", "scene_index": 1, "location": "prairie", "time_of_day": "morning"},
+            ],
+        }, headers=self._auth_header(token))
+        self.assertEqual(resp.status_code, 200)
+        data = resp.json()
+        self.assertEqual(data["failures"], 0)
+
+    def test_check_failure(self):
+        token = self._login()
+        resp = self.client.post("/api/v2/continuity/check", json={
+            "run_id": "run-bad",
+            "clips": [
+                {"clip_id": "c1", "scene_index": 0, "location": "prairie",
+                 "time_of_day": "sunset", "characters_present": ["Nox"]},
+                {"clip_id": "c2", "scene_index": 1, "location": "prairie",
+                 "time_of_day": "dawn", "characters_present": []},
+            ],
+        }, headers=self._auth_header(token))
+        self.assertEqual(resp.status_code, 200)
+        data = resp.json()
+        self.assertEqual(data["overall"], "FAIL")
+        self.assertGreater(data["failures"], 0)
+
+
+class TestRegenApi(TestApiV2):
+    def test_register_and_summary(self):
+        token = self._login()
+        resp = self.client.post("/api/v2/regen/register", json={
+            "scene_id": "api-s1",
+        }, headers=self._auth_header(token))
+        self.assertEqual(resp.status_code, 200)
+        resp = self.client.get("/api/v2/regen/summary", headers=self._auth_header(token))
+        self.assertEqual(resp.status_code, 200)
+        data = resp.json()
+        self.assertGreater(data["total_scenes"], 0)
+
+    def test_invalidate(self):
+        token = self._login()
+        self.client.post("/api/v2/regen/register", json={"scene_id": "api-s2"}, headers=self._auth_header(token))
+        resp = self.client.post("/api/v2/regen/invalidate", json={
+            "scene_id": "api-s2", "reason": "re-shot",
+        }, headers=self._auth_header(token))
+        self.assertEqual(resp.status_code, 200)
+        data = resp.json()
+        self.assertIn("api-s2", data["invalidated"])
+
+
+class TestTimelineApi(TestApiV2):
+    def test_build_timeline(self):
+        token = self._login()
+        resp = self.client.post("/api/v2/timeline/build", json={
+            "clips": [
+                {"id": "c1", "duration_s": 10, "type": "video"},
+                {"id": "c2", "duration_s": 10, "type": "video"},
+            ],
+        }, headers=self._auth_header(token))
+        self.assertEqual(resp.status_code, 200)
+        data = resp.json()
+        self.assertEqual(data["total_duration_s"], 20.0)
+        self.assertEqual(len(data["entries"]), 2)
+
+
 if __name__ == "__main__":
     unittest.main()
